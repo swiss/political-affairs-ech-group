@@ -2,7 +2,7 @@
 
 Datenstandard für die Akteure des politischen Betriebs: **Personen**, **Gruppen und Organe**
 (Parlamente, Regierungen, Kommissionen, Fraktionen, Parteien), ihre **Mitgliedschaften**
-sowie die **Interessenbindungen** zu Organisationen ausserhalb dieses Schemas.
+sowie die **Interessenbindungen** zu Organisationen ausserhalb des publizierenden Organs.
 
 Massgeblich ist `input/schema.yaml` — eine LinkML-Definition, aus der alle weiteren
 Artefakte erzeugt werden: JSON Schema, OWL/RDF, XML Schema (XSD) mit Schematron, die Dokumentation und das Word-Dokument
