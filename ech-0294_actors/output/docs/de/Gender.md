@@ -3,7 +3,7 @@
 ## Klasse: Gender 
 
 
-_Geschlecht einer Person mit Angabe eines Geschlechtscodes und der zeitlichen Gültigkeit._
+_Geschlecht einer Person mit Angabe eines Geschlechtscodes und der zeitlichen Gültigkeit. Eine Person kann über die Zeit mehrere Geschlechtseinträge haben, pro Zeitraum aber nur einen._
 
 
 

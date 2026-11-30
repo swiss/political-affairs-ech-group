@@ -681,8 +681,8 @@ La forme juridique ne relève pas de ce vocabulaire, mais de `legal_form`.</xs:d
   </xs:simpleType>
   <xs:simpleType name="GenderCodeEnum">
     <xs:annotation>
-      <xs:documentation xml:lang="de">Geschlechtscodes für Personen. Wenn das Geschlecht nicht bekannt ist, soll kein Geschlechtseintrag hinzugefügt werden. Der Code `non_binary` soll zusammen mit einer Bezeichnung verwendet werden, um weitere Angaben zum selbst deklarierten Geschlecht bereitzustellen.</xs:documentation>
-      <xs:documentation xml:lang="fr">Codes de sexe pour les personnes. Si le sexe n'est pas connu, aucune entrée de sexe ne doit être ajoutée. Le code `non_binary` doit être utilisé avec un libellé afin de fournir de plus amples détails sur le sexe auto-déclaré.</xs:documentation>
+      <xs:documentation xml:lang="de">Geschlechtscodes für Personen. `male` und `female` entsprechen den Werten der Registerharmonisierung und verweisen über `meaning` auf die I14Y-Konzepte `sex/1` und `sex/2`. Für `non_binary` gibt es dort bewusst keine Entsprechung: Die amtliche Codeliste kennt als dritten Wert nur „unbestimmt", was etwas anderes bedeutet als eine positive Angabe jenseits von männlich und weiblich. Wenn das Geschlecht nicht bekannt ist, soll kein Geschlechtseintrag hinzugefügt werden — ein fehlender Eintrag und `non_binary` sind klar zu unterscheiden. Der Code `non_binary` soll zusammen mit einer Bezeichnung verwendet werden, um weitere Angaben zum selbst deklarierten Geschlecht bereitzustellen.</xs:documentation>
+      <xs:documentation xml:lang="fr">Codes de sexe pour les personnes. `male` et `female` correspondent aux valeurs de l'harmonisation des registres et renvoient, au moyen de `meaning`, aux concepts I14Y `sex/1` et `sex/2`. Pour `non_binary`, il n'existe délibérément aucune correspondance : la liste de codes officielle ne connaît comme troisième valeur que « indéterminé », ce qui signifie autre chose qu'une indication positive au-delà du masculin et du féminin. Si le sexe n'est pas connu, aucune entrée de sexe ne doit être ajoutée — une entrée absente et `non_binary` doivent être clairement distinguées. Le code `non_binary` doit être utilisé avec un libellé afin de fournir de plus amples détails sur le sexe auto-déclaré.</xs:documentation>
     </xs:annotation>
     <xs:restriction base="xs:string">
       <xs:enumeration value="male">
@@ -1455,8 +1455,8 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
     <xs:sequence>
       <xs:element name="label" minOccurs="1" maxOccurs="1" type="xs:string">
         <xs:annotation>
-          <xs:documentation xml:lang="de">Obligatorischer Kurzname zur Identifikation der Person innerhalb der Organisation (z.B. mit Geburtsjahr zur Unterscheidung von Personen mit gleichem Namen). Bevorzugt: PersonOfficialName (amtlicher Name) kombiniert mit PersonCallFirstName (Rufname).</xs:documentation>
-          <xs:documentation xml:lang="fr">Nom d'affichage court et obligatoire permettant d'identifier la personne au sein de l'organisation (p. ex. avec l'ajout de l'année de naissance afin de distinguer des personnes portant le même nom). Recommandé : PersonOfficialName combiné avec PersonCallFirstName.</xs:documentation>
+          <xs:documentation xml:lang="de">Obligatorischer Kurzname zur Identifikation der Person innerhalb der Organisation (z.B. mit Geburtsjahr zur Unterscheidung von Personen mit gleichem Namen). Er dient vor allem als Anzeigename in Systemen, auf Websites und in Dokumenten. Bevorzugt: PersonOfficialName (amtlicher Name) kombiniert mit PersonCallFirstName (Rufname).</xs:documentation>
+          <xs:documentation xml:lang="fr">Nom d'affichage court et obligatoire permettant d'identifier la personne au sein de l'organisation (p. ex. avec l'ajout de l'année de naissance afin de distinguer des personnes portant le même nom). Il sert avant tout de nom affiché dans les systèmes, sur les sites web et dans les documents. Recommandé : PersonOfficialName combiné avec PersonCallFirstName.</xs:documentation>
         </xs:annotation>
       </xs:element>
       <xs:element name="label_long" minOccurs="0" maxOccurs="1" type="xs:string">
@@ -1491,8 +1491,8 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
       </xs:element>
       <xs:element name="names" minOccurs="0" maxOccurs="unbounded" type="Name">
         <xs:annotation>
-          <xs:documentation xml:lang="de">Namen der Person mit Typ und Wert.</xs:documentation>
-          <xs:documentation xml:lang="fr">Noms de la personne avec type et valeur.</xs:documentation>
+          <xs:documentation xml:lang="de">Namen der Person mit Typ und Wert. `names` ermöglicht die strukturierte Erfassung des Namens und präzisiert den Anzeigenamen (`label`): Erfasst werden die bekannten Namensvarianten, die gesichert sind. Das `label` hingegen ist schlicht der geläufige Name für den Gebrauch.</xs:documentation>
+          <xs:documentation xml:lang="fr">Noms de la personne avec type et valeur. `names` permet de saisir le nom de manière structurée et précise le nom d'affichage (`label`) : on y consigne les variantes de nom connues et attestées. Le `label`, en revanche, est simplement le nom courant destiné à l'usage.</xs:documentation>
         </xs:annotation>
       </xs:element>
       <xs:element name="addresses" minOccurs="0" maxOccurs="unbounded" type="Address">
@@ -1515,8 +1515,8 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
       </xs:element>
       <xs:element name="genders" minOccurs="0" maxOccurs="unbounded" type="Gender">
         <xs:annotation>
-          <xs:documentation xml:lang="de">Geschlecht der Person.</xs:documentation>
-          <xs:documentation xml:lang="fr">Sexe de la personne.</xs:documentation>
+          <xs:documentation xml:lang="de">Geschlecht der Person. Mehrere Einträge sind möglich, weil das Geschlecht über die Zeit mehrfach erfasst werden kann; pro Zeitraum darf aber nur ein Eintrag gültig sein.</xs:documentation>
+          <xs:documentation xml:lang="fr">Sexe de la personne. Plusieurs entrées sont possibles, car le sexe peut être saisi plusieurs fois au fil du temps ; pour une période donnée, une seule entrée doit toutefois être valable.</xs:documentation>
         </xs:annotation>
       </xs:element>
       <xs:element name="occupations" minOccurs="0" maxOccurs="unbounded" type="Occupation">
@@ -1745,8 +1745,8 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
   </xs:complexType>
   <xs:complexType name="Membership">
     <xs:annotation>
-      <xs:documentation xml:lang="de">Eine Mitgliedschaftsbeziehung zwischen einer Person und einer Gruppe, die eine formale Zugehörigkeit darstellt (z.B. Parteimitglied, Kommissionsmitglied, Parlamentarier/in). Im Unterschied zu InterestLink, der externe Interessenbindungen und Interessenkonflikte zu Organisationen ausserhalb des Akteur-Schemas abbildet.</xs:documentation>
-      <xs:documentation xml:lang="fr">Une relation d'affiliation entre une personne et un groupe, représentant une appartenance formelle (p. ex. membre d'un parti, membre d'une commission, parlementaire). À distinguer de InterestLink, qui recouvre les liens d'intérêts externes et les conflits d'intérêts avec des organisations situées en dehors du schéma des acteurs.</xs:documentation>
+      <xs:documentation xml:lang="de">Eine Mitgliedschaftsbeziehung zwischen einer Person und einer Gruppe, die eine formale Zugehörigkeit darstellt (z.B. Parteimitglied, Kommissionsmitglied, Parlamentarierin oder Parlamentarier). Erfasst werden die Mitgliedschaften, die das publizierende Organ selbst führt. Im Unterschied dazu bildet InterestLink die privaten, äusseren Verbindungen einer Person (Interessenbindungen und Interessenkonflikte) zu Organisationen ausserhalb des publizierenden Organs ab.</xs:documentation>
+      <xs:documentation xml:lang="fr">Une relation d'affiliation entre une personne et un groupe, représentant une appartenance formelle (p. ex. membre d'un parti, membre d'une commission, parlementaire). Elle recouvre les affiliations que l'organe qui publie gère lui-même. À distinguer de InterestLink, qui recouvre les liens privés et externes d'une personne (liens d'intérêts et conflits d'intérêts) avec des organisations situées en dehors de l'organe qui publie.</xs:documentation>
     </xs:annotation>
     <xs:sequence>
       <xs:element name="person_reference" minOccurs="1" maxOccurs="1" type="PersonReference">
@@ -1843,8 +1843,8 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
   </xs:complexType>
   <xs:complexType name="InterestLink">
     <xs:annotation>
-      <xs:documentation xml:lang="de">Eine Interessenbindung (Interessenkonflikt, Politikfinanzierung) einer Person zu einer Organisation ausserhalb des Akteur-Schemas.</xs:documentation>
-      <xs:documentation xml:lang="fr">Un lien d'intérêts (conflit d'intérêts, financement politique) d'une personne avec une organisation située en dehors du schéma des acteurs.</xs:documentation>
+      <xs:documentation xml:lang="de">Eine Interessenbindung (Interessenkonflikt, Politikfinanzierung) einer Person zu einer Organisation ausserhalb des publizierenden Organs: eine private, äussere Verbindung, im Unterschied zu den Mitgliedschaften, die das publizierende Organ selbst führt (Membership).</xs:documentation>
+      <xs:documentation xml:lang="fr">Un lien d'intérêts (conflit d'intérêts, financement politique) d'une personne avec une organisation située en dehors de l'organe qui publie : un lien privé et externe, par opposition aux affiliations que l'organe qui publie gère lui-même (Membership).</xs:documentation>
     </xs:annotation>
     <xs:sequence>
       <xs:element name="person_reference" minOccurs="1" maxOccurs="1" type="PersonReference">
@@ -2136,8 +2136,8 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
   </xs:complexType>
   <xs:complexType name="Gender">
     <xs:annotation>
-      <xs:documentation xml:lang="de">Geschlecht einer Person mit Angabe eines Geschlechtscodes und der zeitlichen Gültigkeit.</xs:documentation>
-      <xs:documentation xml:lang="fr">Sexe d'une personne indiquant un code de sexe et la validité temporelle.</xs:documentation>
+      <xs:documentation xml:lang="de">Geschlecht einer Person mit Angabe eines Geschlechtscodes und der zeitlichen Gültigkeit. Eine Person kann über die Zeit mehrere Geschlechtseinträge haben, pro Zeitraum aber nur einen.</xs:documentation>
+      <xs:documentation xml:lang="fr">Sexe d'une personne indiquant un code de sexe et la validité temporelle. Une personne peut avoir plusieurs entrées de sexe au fil du temps, mais une seule par période.</xs:documentation>
     </xs:annotation>
     <xs:sequence>
       <xs:element name="gender_code" minOccurs="1" maxOccurs="1" type="GenderCodeEnum">

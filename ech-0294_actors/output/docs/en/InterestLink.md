@@ -3,7 +3,7 @@
 ## Class: InterestLink 
 
 
-_An interest link (conflict of interest, political financing) of a person to an organization outside the actor schema._
+_An interest link (conflict of interest, political financing) of a person to an organization outside the publishing body: a private, external connection, as opposed to the memberships the publishing body keeps itself (Membership)._
 
 
 

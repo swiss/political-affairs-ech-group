@@ -3,7 +3,7 @@
 ## Classe: Membership 
 
 
-_Une relation d'affiliation entre une personne et un groupe, représentant une appartenance formelle (p. ex. membre d'un parti, membre d'une commission, parlementaire). À distinguer de InterestLink, qui recouvre les liens d'intérêts externes et les conflits d'intérêts avec des organisations situées en dehors du schéma des acteurs._
+_Une relation d'affiliation entre une personne et un groupe, représentant une appartenance formelle (p. ex. membre d'un parti, membre d'une commission, parlementaire). Elle recouvre les affiliations que l'organe qui publie gère lui-même. À distinguer de InterestLink, qui recouvre les liens privés et externes d'une personne (liens d'intérêts et conflits d'intérêts) avec des organisations situées en dehors de l'organe qui publie._
 
 
 
@@ -143,7 +143,7 @@ memberships:
     global_uri: https://www.admin.ch/de/beat-jans
     label: Beat Jans
   group_reference:
-    global_uri: https://www.admin.ch/de/der-bundesrat
+    global_uri: https://ld.admin.ch/FC
     label: Bundesrat
   role_type:
     role_type_enum: member

@@ -3,7 +3,7 @@
 
 
 
-_Gender codes for persons. If the gender is not known, no gender entry shall be added. The `non_binary` code shall be used together with a label to provide further details about the self-identified gender._
+_Gender codes for persons. `male` and `female` correspond to the values of the register harmonisation and refer via `meaning` to the I14Y concepts `sex/1` and `sex/2`. For `non_binary` there is deliberately no counterpart: the official code list only knows "undefined" as its third value, which means something different from a positive statement beyond male and female. If the gender is not known, no gender entry shall be added — a missing entry and `non_binary` are to be clearly distinguished. The `non_binary` code shall be used together with a label to provide further details about the self-identified gender._
 
 
 

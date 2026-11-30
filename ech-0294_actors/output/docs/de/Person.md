@@ -20,17 +20,17 @@ _Eine Person mit Identifikatoren, Namen, Adressen, Staatsbürgerschaften und Ber
 | local_id | 0..1 <br/> [String](String.md) | Lokaler Identifikator. Bspw. eine UUID aus dem Ratsinformationssystem. <br/><br/>Vererbung: [HasIdentification](HasIdentification.md) |
 | global_uri | 1 <br/> [Uriorcurie](Uriorcurie.md) | Eine eindeutige, global gültige URI für die Entität. <br/><br/>Vererbung: [HasIdentification](HasIdentification.md) |
 | wikidata_uri | 0..1 <br/> [Uriorcurie](Uriorcurie.md) | Eine URI, die auf eine Wikidata-Entität verweist, z.B. http://www.wikidata.org/entity/Q813067 für Beat Jans. <br/><br/>Vererbung: [HasIdentification](HasIdentification.md) |
-| label | 1 <br/> [String](String.md) | Obligatorischer Kurzname zur Identifikation der Person innerhalb der Organisation (z.B. mit Geburtsjahr zur Unterscheidung von Personen mit gleichem Namen). Bevorzugt: PersonOfficialName (amtlicher Name) kombiniert mit PersonCallFirstName (Rufname).  |
+| label | 1 <br/> [String](String.md) | Obligatorischer Kurzname zur Identifikation der Person innerhalb der Organisation (z.B. mit Geburtsjahr zur Unterscheidung von Personen mit gleichem Namen). Er dient vor allem als Anzeigename in Systemen, auf Websites und in Dokumenten. Bevorzugt: PersonOfficialName (amtlicher Name) kombiniert mit PersonCallFirstName (Rufname).  |
 | label_long | 0..1 <br/> [String](String.md) | Optionaler langer Anzeigename mit akademischen Titeln und vollständigem amtlichem Namen (z.B. "Dr. Maria Muster-Beispiel").  |
 | birth_year | 0..1 <br/> [Integer](Integer.md) | Geburtsjahr. Nur zu verwenden, wenn kein vollständiges `birthDate` vorhanden ist.  |
 | birth_date | 0..1 <br/> [Date](Date.md) | Genaues Geburtsdatum, sofern verfügbar und öffentlich. Dieses Feld hat Vorrang vor dem Feld `birthYear`.  |
 | death_date | 0..1 <br/> [Date](Date.md) | Genaues Todesdatum.  |
 | picture | 0..1 <br/> [Uri](Uri.md) | Link zu einem Bild (bevorzugt: PNG, dann JPG, dann GIF).  |
-| names | * <br/> [Name](Name.md) | Namen der Person mit Typ und Wert.  |
+| names | * <br/> [Name](Name.md) | Namen der Person mit Typ und Wert. `names` ermöglicht die strukturierte Erfassung des Namens und präzisiert den Anzeigenamen (`label`): Erfasst werden die bekannten Namensvarianten, die gesichert sind. Das `label` hingegen ist schlicht der geläufige Name für den Gebrauch.  |
 | addresses | * <br/> [Address](Address.md) | Adressen mit Typ (privat, geschäftlich, lokal).  |
 | language_proficiencies | * <br/> [LanguageProficiency](LanguageProficiency.md) | Sprachkompetenzen der Person.  |
 | citizenships | * <br/> [Citizenship](Citizenship.md) | Staatsbürgerschaften der Person.  |
-| genders | * <br/> [Gender](Gender.md) | Geschlecht der Person.  |
+| genders | * <br/> [Gender](Gender.md) | Geschlecht der Person. Mehrere Einträge sind möglich, weil das Geschlecht über die Zeit mehrfach erfasst werden kann; pro Zeitraum darf aber nur ein Eintrag gültig sein.  |
 | occupations | * <br/> [Occupation](Occupation.md) | Berufe oder Tätigkeiten der Person.  |
 | trainings | * <br/> [Training](Training.md) | Ausbildungen oder Bildungen der Person. Richtlinie: Im Grundsatz nur die höchste Ausbildung angeben.  |
 | contacts | * <br/> [Contact](Contact.md) | Kontaktinformationen (E-Mail, Website, Social Media). Richtlinie: E-Mail ist quasi-obligatorisch und sollte wenn vorhanden immer angegeben werden.  |

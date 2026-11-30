@@ -117,11 +117,11 @@ La présente norme définit quatre classes principales :
 Le schéma Person décrit les personnes physiques dans le contexte politique.
 
 - **Personne stable, caractéristiques valables dans le temps :** la `Person` elle-même ne porte aucune validité temporelle, contrairement à ses caractéristiques – nom, nationalité, sexe, profession et formation portent chacune leurs propres `valid_from`/`valid_through`. Ainsi, l'identité de la personne reste stable, tandis que certaines indications changent au fil du temps et que l'historique est conservé (p. ex. changement de nom lors d'un mariage). La circonscription électorale, en revanche, n'est pas une caractéristique de la personne : elle est rattachée à la `Membership` (`electoral_district`) et hérite de la validité temporelle de celle-ci – un changement de circonscription se traduit donc par l'affiliation correspondante.
-- **Nom d'affichage (`label`) obligatoire, structure de noms (`names`) facultative :** chaque personne possède un nom d'affichage court. Un nom est ainsi toujours disponible, même lorsque les indications sont incomplètes. Il est recommandé de combiner le nom officiel (`PersonOfficialName`) et le prénom usuel (`PersonCallFirstName`). Les titres académiques peuvent également être représentés au moyen de `label_long`.
+- **Nom d'affichage (`label`) obligatoire, structure de noms (`names`) facultative :** chaque personne possède un nom d'affichage court, tel qu'il apparaît dans les systèmes, sur les sites web et dans les documents. Un nom est ainsi toujours disponible, même lorsque les indications sont incomplètes. Les noms attestés de la personne peuvent en outre être saisis de manière structurée.
 - **Types de noms selon la systématique officielle :** les types de noms (`NameTypeEnum`) reprennent la systématique de l'harmonisation des registres (notamment nom officiel, nom d'origine, nom d'alliance, prénom usuel ainsi que des variantes pour les pièces d'identité étrangères). La référence est le [Catalogue officiel des caractères](https://www.bfs.admin.ch/bfs/fr/home/registres/registre-personnes/harmonisation-registres/nomenclatures.assetdetail.24565577.html), publié par l'Office fédéral de la statistique en vertu de l'art. 4 de la loi sur l'harmonisation de registres (LHR, RS 431.02) ; les numéros figurant dans les descriptions des valeurs (211–224) sont les numéros de caractères de ce catalogue. Le format d'échange correspondant est défini par la norme eCH [eCH-0011 Norme concernant les données concernant les personnes](https://www.ech.ch/fr/ech/ech-0011/9.0.0), sur laquelle la présente norme s'appuie. Les noms sont ainsi compatibles avec les registres officiels des personnes et leur sémantique est claire.
 - **Date de naissance à deux niveaux de précision (`birth_year` / `birth_date`) :** si la date de naissance exacte n'est pas disponible ou n'est pas destinée à la publication, seule l'année de naissance peut être indiquée. Si une `birth_date` est disponible, elle prévaut.
 - **Valeurs multiples plutôt que valeurs uniques :** les noms, les nationalités et les indications de sexe sont modélisés sous forme de listes avec validité temporelle – par exemple pour les doubles nationalités, les changements de nom ou une indication de sexe évolutive.
-- **Sexe : codes officiels et catégorie ouverte (`GenderCodeEnum`) :** `male` et `female` correspondent aux valeurs de l'harmonisation des registres et renvoient, au moyen de `meaning`, aux concepts I14Y `sex/1` et `sex/2`. Pour `non_binary`, il n'existe délibérément aucune correspondance : la liste de codes officielle ne connaît comme troisième valeur que « indéterminé », ce qui signifie autre chose qu'une indication positive au-delà du masculin et du féminin. Si le sexe n'est pas connu, aucune entrée n'est donc créée — une entrée absente et `non_binary` doivent être clairement distinguées.
+- **Sexe : valeurs officielles et non binaire (`GenderCodeEnum`) :** masculin et féminin correspondent aux valeurs officielles de l'harmonisation des registres. Non binaire n'y a pas d'équivalent, car le « indéterminé » officiel signifie autre chose. Si le sexe n'est pas connu, rien n'est saisi.
 - **Harmonisation par-delà les niveaux fédéraux (objectif à long terme) :** la mise en relation d'une même personne à travers les niveaux fédéraux constitue un objectif important à long terme. La constitution d'une base de données centralisée des personnes dépasse les possibilités du groupe spécialisé eCH. Comme une infrastructure ouverte et éprouvée existe déjà à cet effet, **Wikidata est recommandé comme identifiant transversal** (`wikidata_uri`) ; conjointement à des identifiants globalement univoques (URI), l'attribution peut ainsi être harmonisée progressivement à travers les systèmes.
 
 
@@ -147,17 +147,17 @@ _Une personne avec des identifiants, des noms, des adresses, des nationalités e
 | local_id | 0..1 <br/> String | Identifiant local. Par exemple, un UUID issu du système d'information du conseil. <br/><br/>Héritage : [HasIdentification](#HasIdentification) |
 | global_uri | 1 <br/> Uriorcurie | Une URI unique et globalement valide pour l'entité. <br/><br/>Héritage : [HasIdentification](#HasIdentification) |
 | wikidata_uri | 0..1 <br/> Uriorcurie | Une URI qui renvoie à une entité Wikidata, par ex. http://www.wikidata.org/entity/Q813067 pour Beat Jans. <br/><br/>Héritage : [HasIdentification](#HasIdentification) |
-| label | 1 <br/> String | Nom d'affichage court et obligatoire permettant d'identifier la personne au sein de l'organisation (p. ex. avec l'ajout de l'année de naissance afin de distinguer des personnes portant le même nom). Recommandé : PersonOfficialName combiné avec PersonCallFirstName.  |
+| label | 1 <br/> String | Nom d'affichage court et obligatoire permettant d'identifier la personne au sein de l'organisation (p. ex. avec l'ajout de l'année de naissance afin de distinguer des personnes portant le même nom). Il sert avant tout de nom affiché dans les systèmes, sur les sites web et dans les documents. Recommandé : PersonOfficialName combiné avec PersonCallFirstName.  |
 | label_long | 0..1 <br/> String | Nom d'affichage long et facultatif comprenant les titres académiques et le nom officiel complet (p. ex. « Dr. Maria Muster-Beispiel »).  |
 | birth_year | 0..1 <br/> Integer | Année de naissance. À utiliser uniquement lorsqu'aucune `birthDate` complète n'est disponible.  |
 | birth_date | 0..1 <br/> Date | Date de naissance exacte si disponible et publique. Ce champ prime sur le champ `birthYear`.  |
 | death_date | 0..1 <br/> Date | Date de décès exacte.  |
 | picture | 0..1 <br/> Uri | Lien vers une image (de préférence : PNG, puis JPG, puis GIF).  |
-| names | * <br/> [Name](#Name) | Noms de la personne avec type et valeur.  |
+| names | * <br/> [Name](#Name) | Noms de la personne avec type et valeur. `names` permet de saisir le nom de manière structurée et précise le nom d'affichage (`label`) : on y consigne les variantes de nom connues et attestées. Le `label`, en revanche, est simplement le nom courant destiné à l'usage.  |
 | addresses | * <br/> [Address](#Address) | Adresses avec type (privée, professionnelle, locale).  |
 | language_proficiencies | * <br/> [LanguageProficiency](#LanguageProficiency) | Compétences linguistiques de la personne.  |
 | citizenships | * <br/> [Citizenship](#Citizenship) | Nationalités de la personne.  |
-| genders | * <br/> [Gender](#Gender) | Sexe de la personne.  |
+| genders | * <br/> [Gender](#Gender) | Sexe de la personne. Plusieurs entrées sont possibles, car le sexe peut être saisi plusieurs fois au fil du temps ; pour une période donnée, une seule entrée doit toutefois être valable.  |
 | occupations | * <br/> [Occupation](#Occupation) | Métiers ou professions de la personne.  |
 | trainings | * <br/> [Training](#Training) | Formations ou éducations de la personne. Directive : n'indiquer en principe que la qualification la plus élevée obtenue.  |
 | contacts | * <br/> [Contact](#Contact) | Informations de contact (e-mail, site web, réseaux sociaux). Directive : l'e-mail est quasi obligatoire et devrait toujours être fourni lorsqu'il est disponible.  |
@@ -553,7 +553,7 @@ _Nationalité (également utilisée pour la citoyenneté) d'une personne indiqua
 ## Classe: Gender []{#Gender}
 
 
-_Sexe d'une personne indiquant un code de sexe et la validité temporelle._
+_Sexe d'une personne indiquant un code de sexe et la validité temporelle. Une personne peut avoir plusieurs entrées de sexe au fil du temps, mais une seule par période._
 
 
 
@@ -609,7 +609,7 @@ _Sexe d'une personne indiquant un code de sexe et la validité temporelle._
 
 
 
-_Codes de sexe pour les personnes. Si le sexe n'est pas connu, aucune entrée de sexe ne doit être ajoutée. Le code `non_binary` doit être utilisé avec un libellé afin de fournir de plus amples détails sur le sexe auto-déclaré._
+_Codes de sexe pour les personnes. `male` et `female` correspondent aux valeurs de l'harmonisation des registres et renvoient, au moyen de `meaning`, aux concepts I14Y `sex/1` et `sex/2`. Pour `non_binary`, il n'existe délibérément aucune correspondance : la liste de codes officielle ne connaît comme troisième valeur que « indéterminé », ce qui signifie autre chose qu'une indication positive au-delà du masculin et du féminin. Si le sexe n'est pas connu, aucune entrée de sexe ne doit être ajoutée — une entrée absente et `non_binary` doivent être clairement distinguées. Le code `non_binary` doit être utilisé avec un libellé afin de fournir de plus amples détails sur le sexe auto-déclaré._
 
 
 
@@ -1448,7 +1448,7 @@ URI: [act:GroupTypeEnum](https://ld.ech.ch/schema/0294/actors/GroupTypeEnum)
 
 Le schéma Membership représente la relation entre personnes et groupes et constitue l'élément de liaison central du schéma des acteurs.
 
-- **Délimitation par rapport aux liens d'intérêts (`InterestLink`) :** `Membership` consigne l'*appartenance formelle* d'une personne à un groupe au sein du schéma des acteurs (p. ex. affiliation à un parti, à une commission ou à un parlement). Les liens d'intérêts et les conflits d'intérêts avec des organisations *extérieures* au schéma en sont délibérément séparés et sont représentés au moyen d'`InterestLink` (voir le chapitre suivant).
+- **Délimitation par rapport aux liens d'intérêts (`InterestLink`) :** `Membership` consigne l'*appartenance formelle* d'une personne à un groupe, telle que l'organe qui publie la gère lui-même (p. ex. affiliation à un parti, à une commission ou à un parlement). Les liens privés et externes avec des organisations *extérieures* à l'organe qui publie – liens d'intérêts et conflits d'intérêts – en sont délibérément séparés et sont représentés au moyen d'`InterestLink` (voir le chapitre suivant).
 - **Référence avec instantané plutôt qu'intégration (`person_reference`/`group_reference`) :** une affiliation renvoie à la personne et au groupe et consigne à cette occasion leurs principales caractéristiques d'identification au moment de la mise en relation. L'enregistrement demeure ainsi historiquement correct, même si la personne ou le groupe change ultérieurement.
 - **Activité explicite ou déduite (`is_active`) :** le fait qu'une affiliation soit active peut être défini explicitement au moyen d'`is_active` ou déduit de la validité temporelle. Si `is_active` n'est pas défini, l'activité découle de `valid_from`/`valid_through`.
 - **Affiliation ≠ droit de vote (`authorized_to_vote`) :** le droit de vote est géré séparément de l'affiliation – typiquement `false` pour les membres suppléants (sauf lorsqu'ils sont en fonction), les personnes observatrices, le secrétariat et les invités.
@@ -1460,7 +1460,7 @@ Le schéma Membership représente la relation entre personnes et groupes et cons
 ## Classe: Membership []{#Membership}
 
 
-_Une relation d'affiliation entre une personne et un groupe, représentant une appartenance formelle (p. ex. membre d'un parti, membre d'une commission, parlementaire). À distinguer de InterestLink, qui recouvre les liens d'intérêts externes et les conflits d'intérêts avec des organisations situées en dehors du schéma des acteurs._
+_Une relation d'affiliation entre une personne et un groupe, représentant une appartenance formelle (p. ex. membre d'un parti, membre d'une commission, parlementaire). Elle recouvre les affiliations que l'organe qui publie gère lui-même. À distinguer de InterestLink, qui recouvre les liens privés et externes d'une personne (liens d'intérêts et conflits d'intérêts) avec des organisations situées en dehors de l'organe qui publie._
 
 
 
@@ -1600,7 +1600,7 @@ memberships:
     global_uri: https://www.admin.ch/de/beat-jans
     label: Beat Jans
   group_reference:
-    global_uri: https://www.admin.ch/de/der-bundesrat
+    global_uri: https://ld.admin.ch/FC
     label: Bundesrat
   role_type:
     role_type_enum: member
@@ -1881,7 +1881,7 @@ electoral_district:
 
 Le schéma InterestLink consigne les liens d'intérêts, les conflits d'intérêts et les imbrications des personnes avec des organisations. Il s'appuie sur les exigences de transparence applicables aux membres du parlement selon [Assemblée fédérale – Liens d'intérêts](https://www.parlament.ch/centers/documents/de/interessen-nr.pdf).
 
-- **Délimitation par rapport aux affiliations (`Membership`) :** `InterestLink` représente les liens avec des organisations *extérieures* au schéma des acteurs (conflits d'intérêts, financement de la politique) – par opposition à l'appartenance formelle *au sein* du schéma, qui est consignée au moyen de `Membership`.
+- **Délimitation par rapport aux affiliations (`Membership`) :** `Membership` représente les affiliations que l'organe qui publie gère lui-même (p. ex. conseil, commission, groupe parlementaire, parti). `InterestLink` consigne en revanche les liens privés et externes d'une personne avec des organisations *extérieures* à l'organe qui publie (conflits d'intérêts, financement de la politique).
 - **Classification obligatoire (`interest_type`) :** chaque lien est obligatoirement classé selon son type. Le vocabulaire reprend les catégories que les registres tiennent déjà aujourd'hui : « Tätigkeiten in Führungs- und Aufsichtsorganen sowie Beiräten und ähnlichen Gremien » (Lucerne) devient `governing_body`, « Leitungsfunktionen und dauernde Beratungs- oder Expertentätigkeiten für Interessengruppen und Verbände » (Lucerne) `interest_group_mandate`, « Mitwirkung in Kommissionen und anderen Organen des Bundes, eines Kantons, einer Gemeinde oder einer interkantonalen Zusammenarbeit » (Fribourg) et « Ausübung politischer Ämter in Bund, Kanton und Gemeinden (ausgenommen Landratsmandat) » (Bâle-Campagne) toutes deux `public_mandate`, « berufliche Tätigkeiten und allfällige Arbeitgeber » (Schwytz) `professional_activity`. Bâle-Ville se contente de deux catégories (« Führung und Aufsicht », « staatliche Kommission »), la ville de Zoug en compte six — la même trame, découpée plus ou moins finement.
 - **Une seule valeur pour la sphère publique (`public_mandate`) :** une fonction dans une autorité et un siège dans une commission étatique restent délibérément réunis dans une seule valeur. Sur 24 registres exploitables, quatre seulement tiennent les deux catégories séparément (Fribourg, Neuchâtel, la ville de Berne et une commune vaudoise) ; sept ne connaissent que les « politische Ämter », treize uniquement les « Kommissionen und andere Organe » — laquelle des deux relève du hasard du modèle cantonal. Une bipartition devrait donc être devinée lors de la reprise des données, et chaque canton devinerait autrement.
 - **C'est l'interlocuteur qui décide, non la fonction :** `governing_body` et `interest_group_mandate` ne se distinguent pas par la fonction, car une présidence de fédération est formellement les deux. Ce qui compte, c'est le type d'organisation en face : si elle poursuit un but propre (entreprise, établissement, fondation), `governing_body` s'applique ; si son but est la représentation d'intérêts elle-même (fédération de branche, association professionnelle, association de locataires), c'est `interest_group_mandate` — même lorsque la fonction consiste en un siège au comité. Fribourg classe précisément ainsi la présidence de l'ASLOCA, bien que l'entrée porte la mention « Comité ». Cette bipartition n'est pas une invention des cantons : elle figure déjà à l'article 11 de la loi sur l'Assemblée fédérale.
@@ -1898,7 +1898,7 @@ Le schéma InterestLink consigne les liens d'intérêts, les conflits d'intérê
 ## Classe: InterestLink []{#InterestLink}
 
 
-_Un lien d'intérêts (conflit d'intérêts, financement politique) d'une personne avec une organisation située en dehors du schéma des acteurs._
+_Un lien d'intérêts (conflit d'intérêts, financement politique) d'une personne avec une organisation située en dehors de l'organe qui publie : un lien privé et externe, par opposition aux affiliations que l'organe qui publie gère lui-même (Membership)._
 
 
 

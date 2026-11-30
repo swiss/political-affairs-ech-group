@@ -147,7 +147,7 @@
     </person_reference>
     <group_reference>
       <label>Bundesrat</label>
-      <global_uri>https://www.admin.ch/de/der-bundesrat</global_uri>
+      <global_uri>https://ld.admin.ch/FC</global_uri>
     </group_reference>
     <role_type>
       <role_type_enum>member</role_type_enum>

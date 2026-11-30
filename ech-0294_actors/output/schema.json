@@ -272,7 +272,7 @@
         },
         "Gender": {
             "additionalProperties": false,
-            "description": "Gender of a person indicating a gender code and temporal validity.",
+            "description": "Gender of a person indicating a gender code and temporal validity. A person can have several gender entries over time, but only one per period.",
             "properties": {
                 "gender_code": {
                     "$ref": "#/$defs/GenderCodeEnum",
@@ -326,7 +326,7 @@
             "type": "object"
         },
         "GenderCodeEnum": {
-            "description": "Gender codes for persons. If the gender is not known, no gender entry shall be added. The `non_binary` code shall be used together with a label to provide further details about the self-identified gender.",
+            "description": "Gender codes for persons. `male` and `female` correspond to the values of the register harmonisation and refer via `meaning` to the I14Y concepts `sex/1` and `sex/2`. For `non_binary` there is deliberately no counterpart: the official code list only knows \"undefined\" as its third value, which means something different from a positive statement beyond male and female. If the gender is not known, no gender entry shall be added \u2014 a missing entry and `non_binary` are to be clearly distinguished. The `non_binary` code shall be used together with a label to provide further details about the self-identified gender.",
             "enum": [
                 "male",
                 "female",
@@ -819,7 +819,7 @@
                     ]
                 }
             ],
-            "description": "An interest link (conflict of interest, political financing) of a person to an organization outside the actor schema.",
+            "description": "An interest link (conflict of interest, political financing) of a person to an organization outside the publishing body: a private, external connection, as opposed to the memberships the publishing body keeps itself (Membership).",
             "properties": {
                 "committee": {
                     "description": "Committee or board within the organization (e.g., Verwaltungsrat, Stiftungsrat, Vorstand, Aufsichtsrat, Beirat, Gesch\u00e4ftsleitung), with the language it is published in; one entry is recorded per language.\n",
@@ -1283,7 +1283,7 @@
         },
         "Membership": {
             "additionalProperties": false,
-            "description": "A membership relationship between a person and a group, representing formal affiliation (e.g., party member, commission member, parliamentarian). Distinct from InterestLink, which covers external interest bindings and conflicts of interest to organizations outside the actor schema.",
+            "description": "A membership relationship between a person and a group, representing formal affiliation (e.g., party member, commission member, parliamentarian). It covers the memberships kept by the publishing body itself. Distinct from InterestLink, which covers a person's private, external connections (interest bindings and conflicts of interest) to organizations outside the publishing body.",
             "properties": {
                 "authorized_to_vote": {
                     "description": "Indicates if the person is authorized to vote in the group. Typically false for substitute members (when not deputizing), observers, secretaries, and guests.\n",
@@ -1706,7 +1706,7 @@
                     ]
                 },
                 "genders": {
-                    "description": "Gender of the person.\n",
+                    "description": "Gender of the person. Several entries are possible because the gender can be recorded more than once over time; for any given period, only one entry shall be valid.\n",
                     "items": {
                         "$ref": "#/$defs/Gender"
                     },
@@ -1730,7 +1730,7 @@
                     ]
                 },
                 "label": {
-                    "description": "Mandatory short display name to identify the person within the organisation (e.g. with added birth year to distinguish persons with the same name). Preferred: PersonOfficialName combined with PersonCallFirstName.\n",
+                    "description": "Mandatory short display name to identify the person within the organisation (e.g. with added birth year to distinguish persons with the same name). It is primarily the name shown in systems, on websites and in documents. Preferred: PersonOfficialName combined with PersonCallFirstName.\n",
                     "type": "string"
                 },
                 "label_long": {
@@ -1758,7 +1758,7 @@
                     ]
                 },
                 "names": {
-                    "description": "Names of the person with type and value.\n",
+                    "description": "Names of the person with type and value. `names` allows the name to be recorded in structured form and specifies the display name (`label`) in detail: it records the known name variants that are verified. The `label`, by contrast, is simply the commonly used name for everyday use.\n",
                     "items": {
                         "$ref": "#/$defs/Name"
                     },

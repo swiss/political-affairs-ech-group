@@ -3,7 +3,7 @@
 ## Classe: InterestLink 
 
 
-_Un lien d'intérêts (conflit d'intérêts, financement politique) d'une personne avec une organisation située en dehors du schéma des acteurs._
+_Un lien d'intérêts (conflit d'intérêts, financement politique) d'une personne avec une organisation située en dehors de l'organe qui publie : un lien privé et externe, par opposition aux affiliations que l'organe qui publie gère lui-même (Membership)._
 
 
 

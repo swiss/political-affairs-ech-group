@@ -20,17 +20,17 @@ _A person with identifiers, names, addresses, citizenships, and occupations._
 | local_id | 0..1 <br/> [String](String.md) | Local identifier. For example, a UUID from the council information system. <br/><br/>Inheritance: [HasIdentification](HasIdentification.md) |
 | global_uri | 1 <br/> [Uriorcurie](Uriorcurie.md) | A unique, globally valid URI for the entity. <br/><br/>Inheritance: [HasIdentification](HasIdentification.md) |
 | wikidata_uri | 0..1 <br/> [Uriorcurie](Uriorcurie.md) | A URI that refers to a Wikidata entity, e.g. http://www.wikidata.org/entity/Q813067 for Beat Jans. <br/><br/>Inheritance: [HasIdentification](HasIdentification.md) |
-| label | 1 <br/> [String](String.md) | Mandatory short display name to identify the person within the organisation (e.g. with added birth year to distinguish persons with the same name). Preferred: PersonOfficialName combined with PersonCallFirstName.  |
+| label | 1 <br/> [String](String.md) | Mandatory short display name to identify the person within the organisation (e.g. with added birth year to distinguish persons with the same name). It is primarily the name shown in systems, on websites and in documents. Preferred: PersonOfficialName combined with PersonCallFirstName.  |
 | label_long | 0..1 <br/> [String](String.md) | Optional long display name including academic titles and full official name (e.g. "Dr. Maria Muster-Beispiel").  |
 | birth_year | 0..1 <br/> [Integer](Integer.md) | Year of birth. Only to be used, if there is no full `birthDate` available.  |
 | birth_date | 0..1 <br/> [Date](Date.md) | Exact date of birth if available and public. This field has precedence over the field `birthYear`.  |
 | death_date | 0..1 <br/> [Date](Date.md) | Exact date of death.  |
 | picture | 0..1 <br/> [Uri](Uri.md) | Link to an image (preferred: PNG, then JPG, then GIF).  |
-| names | * <br/> [Name](Name.md) | Names of the person with type and value.  |
+| names | * <br/> [Name](Name.md) | Names of the person with type and value. `names` allows the name to be recorded in structured form and specifies the display name (`label`) in detail: it records the known name variants that are verified. The `label`, by contrast, is simply the commonly used name for everyday use.  |
 | addresses | * <br/> [Address](Address.md) | Addresses with type (private, business, local).  |
 | language_proficiencies | * <br/> [LanguageProficiency](LanguageProficiency.md) | Language proficiencies of the person.  |
 | citizenships | * <br/> [Citizenship](Citizenship.md) | Citizenships of the person.  |
-| genders | * <br/> [Gender](Gender.md) | Gender of the person.  |
+| genders | * <br/> [Gender](Gender.md) | Gender of the person. Several entries are possible because the gender can be recorded more than once over time; for any given period, only one entry shall be valid.  |
 | occupations | * <br/> [Occupation](Occupation.md) | Occupations or professions of the person.  |
 | trainings | * <br/> [Training](Training.md) | Trainings or educations of the person. Guideline: generally only provide the highest qualification obtained.  |
 | contacts | * <br/> [Contact](Contact.md) | Contact information (email, website, social media). Guideline: email is quasi-mandatory and should always be provided where available.  |

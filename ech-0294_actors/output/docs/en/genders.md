@@ -6,7 +6,7 @@ search:
 # Slot: genders 
 
 
-_Gender of the person._
+_Gender of the person. Several entries are possible because the gender can be recorded more than once over time; for any given period, only one entry shall be valid._
 
 
 
@@ -68,15 +68,21 @@ name: genders
 annotations:
   description_de:
     tag: description_de
-    value: 'Geschlecht der Person.
+    value: 'Geschlecht der Person. Mehrere Einträge sind möglich, weil das Geschlecht
+      über die Zeit mehrfach erfasst werden kann; pro Zeitraum darf aber nur ein Eintrag
+      gültig sein.
 
       '
   description_fr:
     tag: description_fr
-    value: 'Sexe de la personne.
+    value: 'Sexe de la personne. Plusieurs entrées sont possibles, car le sexe peut
+      être saisi plusieurs fois au fil du temps ; pour une période donnée, une seule
+      entrée doit toutefois être valable.
 
       '
-description: 'Gender of the person.
+description: 'Gender of the person. Several entries are possible because the gender
+  can be recorded more than once over time; for any given period, only one entry shall
+  be valid.
 
   '
 from_schema: https://ld.ech.ch/schema/0294/actors

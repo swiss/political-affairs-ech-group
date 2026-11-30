@@ -157,7 +157,7 @@
       },
       "group_reference": {
         "label": "Bundesrat",
-        "global_uri": "https://www.admin.ch/de/der-bundesrat"
+        "global_uri": "https://ld.admin.ch/FC"
       },
       "role_type": {
         "role_type_enum": "member"

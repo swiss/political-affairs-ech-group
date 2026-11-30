@@ -3,7 +3,7 @@
 ## Class: Membership 
 
 
-_A membership relationship between a person and a group, representing formal affiliation (e.g., party member, commission member, parliamentarian). Distinct from InterestLink, which covers external interest bindings and conflicts of interest to organizations outside the actor schema._
+_A membership relationship between a person and a group, representing formal affiliation (e.g., party member, commission member, parliamentarian). It covers the memberships kept by the publishing body itself. Distinct from InterestLink, which covers a person's private, external connections (interest bindings and conflicts of interest) to organizations outside the publishing body._
 
 
 
@@ -143,7 +143,7 @@ memberships:
     global_uri: https://www.admin.ch/de/beat-jans
     label: Beat Jans
   group_reference:
-    global_uri: https://www.admin.ch/de/der-bundesrat
+    global_uri: https://ld.admin.ch/FC
     label: Bundesrat
   role_type:
     role_type_enum: member

@@ -118,11 +118,11 @@ This standard defines four main classes:
 The person schema describes natural persons in the political context.
 
 - **Stable person, temporally valid attributes:** The `Person` itself carries no temporal validity, but its attributes do – name, citizenship, gender, occupation and training each carry their own `valid_from`/`valid_through`. This keeps the identity of the person stable while individual details change over time and the history is preserved (e.g. a change of name upon marriage). The electoral district, by contrast, is not an attribute of the person: it is attached to the `Membership` (`electoral_district`) and inherits its temporal validity – a change of electoral district is therefore reflected in the respective membership.
-- **Display name (`label`) mandatory, name structure (`names`) optional:** Every person has a short display name. This means a name is always available, even when the details are incomplete. The recommended combination is the official name (`PersonOfficialName`) and the call name (`PersonCallFirstName`). Academic titles can also be represented via `label_long`.
+- **Display name (`label`) mandatory, name structure (`names`) optional:** Every person has a short display name, as it appears in systems, on websites and in documents. This means a name is always available, even when the details are incomplete. The verified names of the person can additionally be recorded in structured form.
 - **Name types according to the official taxonomy:** The name types (`NameTypeEnum`) adopt the taxonomy of the register harmonisation (including official name, original name, alliance name, call name, as well as variants for foreign identity documents). The authoritative reference is the [official catalogue of attributes](https://www.bfs.admin.ch/bfs/de/home/register/personenregister/registerharmonisierung/nomenklaturen.assetdetail.24565576.html), published by the Federal Statistical Office under Art. 4 of the Register Harmonisation Act (RHG, SR 431.02); the numbers in the value descriptions (211–224) are the attribute numbers of that catalogue. The corresponding exchange format is defined by the eCH standard [eCH-0011 Personal Data Standard](https://www.ech.ch/de/ech/ech-0011/9.0.0), on which this standard builds. This makes the names compatible with the official person registers and their semantics clear.
 - **Date of birth at two levels of precision (`birth_year` / `birth_date`):** If the exact date of birth is not available or not intended for publication, only the year of birth may be given. If a `birth_date` is available, it takes precedence.
 - **Multiple values instead of single values:** Names, citizenships and gender entries are modelled as lists with temporal validity – for example for dual citizenships, changes of name or a changing gender entry.
-- **Gender: official codes plus an open category (`GenderCodeEnum`):** `male` and `female` correspond to the values of the register harmonisation and refer via `meaning` to the I14Y concepts `sex/1` and `sex/2`. For `non_binary` there is deliberately no counterpart: the official code list only knows "undefined" as its third value, which means something different from a positive statement beyond male and female. If the gender is not known, no entry is created at all — a missing entry and `non_binary` are to be clearly distinguished.
+- **Gender: official values plus non-binary (`GenderCodeEnum`):** Male and female correspond to the official values of the register harmonisation. Non-binary has no counterpart there, as the official "undefined" means something different. If the gender is not known, nothing is recorded.
 - **Harmonisation across federal levels (long-term goal):** Linking the same person across the federal levels is an important long-term goal. Building a central person database is beyond the means of the eCH specialist group. Since an open, established infrastructure already exists for this purpose, **Wikidata is recommended as a cross-cutting identifier** (`wikidata_uri`); together with globally unique identifiers (URIs), the mapping can thus be harmonised step by step across the systems.
 
 
@@ -148,17 +148,17 @@ _A person with identifiers, names, addresses, citizenships, and occupations._
 | local_id | 0..1 <br/> String | Local identifier. For example, a UUID from the council information system. <br/><br/>Inheritance: [HasIdentification](#HasIdentification) |
 | global_uri | 1 <br/> Uriorcurie | A unique, globally valid URI for the entity. <br/><br/>Inheritance: [HasIdentification](#HasIdentification) |
 | wikidata_uri | 0..1 <br/> Uriorcurie | A URI that refers to a Wikidata entity, e.g. http://www.wikidata.org/entity/Q813067 for Beat Jans. <br/><br/>Inheritance: [HasIdentification](#HasIdentification) |
-| label | 1 <br/> String | Mandatory short display name to identify the person within the organisation (e.g. with added birth year to distinguish persons with the same name). Preferred: PersonOfficialName combined with PersonCallFirstName.  |
+| label | 1 <br/> String | Mandatory short display name to identify the person within the organisation (e.g. with added birth year to distinguish persons with the same name). It is primarily the name shown in systems, on websites and in documents. Preferred: PersonOfficialName combined with PersonCallFirstName.  |
 | label_long | 0..1 <br/> String | Optional long display name including academic titles and full official name (e.g. "Dr. Maria Muster-Beispiel").  |
 | birth_year | 0..1 <br/> Integer | Year of birth. Only to be used, if there is no full `birthDate` available.  |
 | birth_date | 0..1 <br/> Date | Exact date of birth if available and public. This field has precedence over the field `birthYear`.  |
 | death_date | 0..1 <br/> Date | Exact date of death.  |
 | picture | 0..1 <br/> Uri | Link to an image (preferred: PNG, then JPG, then GIF).  |
-| names | * <br/> [Name](#Name) | Names of the person with type and value.  |
+| names | * <br/> [Name](#Name) | Names of the person with type and value. `names` allows the name to be recorded in structured form and specifies the display name (`label`) in detail: it records the known name variants that are verified. The `label`, by contrast, is simply the commonly used name for everyday use.  |
 | addresses | * <br/> [Address](#Address) | Addresses with type (private, business, local).  |
 | language_proficiencies | * <br/> [LanguageProficiency](#LanguageProficiency) | Language proficiencies of the person.  |
 | citizenships | * <br/> [Citizenship](#Citizenship) | Citizenships of the person.  |
-| genders | * <br/> [Gender](#Gender) | Gender of the person.  |
+| genders | * <br/> [Gender](#Gender) | Gender of the person. Several entries are possible because the gender can be recorded more than once over time; for any given period, only one entry shall be valid.  |
 | occupations | * <br/> [Occupation](#Occupation) | Occupations or professions of the person.  |
 | trainings | * <br/> [Training](#Training) | Trainings or educations of the person. Guideline: generally only provide the highest qualification obtained.  |
 | contacts | * <br/> [Contact](#Contact) | Contact information (email, website, social media). Guideline: email is quasi-mandatory and should always be provided where available.  |
@@ -554,7 +554,7 @@ _Citizenship (also used for Nationality) of a person indicating the country and 
 ## Class: Gender []{#Gender}
 
 
-_Gender of a person indicating a gender code and temporal validity._
+_Gender of a person indicating a gender code and temporal validity. A person can have several gender entries over time, but only one per period._
 
 
 
@@ -610,7 +610,7 @@ _Gender of a person indicating a gender code and temporal validity._
 
 
 
-_Gender codes for persons. If the gender is not known, no gender entry shall be added. The `non_binary` code shall be used together with a label to provide further details about the self-identified gender._
+_Gender codes for persons. `male` and `female` correspond to the values of the register harmonisation and refer via `meaning` to the I14Y concepts `sex/1` and `sex/2`. For `non_binary` there is deliberately no counterpart: the official code list only knows "undefined" as its third value, which means something different from a positive statement beyond male and female. If the gender is not known, no gender entry shall be added — a missing entry and `non_binary` are to be clearly distinguished. The `non_binary` code shall be used together with a label to provide further details about the self-identified gender._
 
 
 
@@ -1450,7 +1450,7 @@ URI: [act:GroupTypeEnum](https://ld.ech.ch/schema/0294/actors/GroupTypeEnum)
 
 The membership schema represents the relationship between persons and groups and is the central connecting element in the actor schema.
 
-- **Distinction from interest links (`InterestLink`):** `Membership` records the *formal affiliation* of a person to a group within the actor schema (e.g. party, commission or parliament membership). Interest links and conflicts of interest with organisations *outside* the schema are deliberately kept separate and are represented via `InterestLink` (see the following chapter).
+- **Distinction from interest links (`InterestLink`):** `Membership` records the *formal affiliation* of a person to a group as kept by the publishing body itself (e.g. party, commission or parliament membership). The private, external connections to organisations *outside* the publishing body – interest links and conflicts of interest – are deliberately kept separate and are represented via `InterestLink` (see the following chapter).
 - **Reference with snapshot instead of embedding (`person_reference`/`group_reference`):** A membership refers to a person and a group and thereby records their most important identifying attributes at the time of linking. This keeps the entry historically correct even if the person or group changes later.
 - **Activity explicit or derived (`is_active`):** Whether a membership is active can be set explicitly via `is_active` or derived from the temporal validity. If `is_active` is not set, activity is derived from `valid_from`/`valid_through`.
 - **Membership ≠ voting right (`authorized_to_vote`):** The voting right is recorded separately from the membership – typically `false` for substitute members (except when on duty), observers, the secretariat and guests.
@@ -1462,7 +1462,7 @@ The membership schema represents the relationship between persons and groups and
 ## Class: Membership []{#Membership}
 
 
-_A membership relationship between a person and a group, representing formal affiliation (e.g., party member, commission member, parliamentarian). Distinct from InterestLink, which covers external interest bindings and conflicts of interest to organizations outside the actor schema._
+_A membership relationship between a person and a group, representing formal affiliation (e.g., party member, commission member, parliamentarian). It covers the memberships kept by the publishing body itself. Distinct from InterestLink, which covers a person's private, external connections (interest bindings and conflicts of interest) to organizations outside the publishing body._
 
 
 
@@ -1602,7 +1602,7 @@ memberships:
     global_uri: https://www.admin.ch/de/beat-jans
     label: Beat Jans
   group_reference:
-    global_uri: https://www.admin.ch/de/der-bundesrat
+    global_uri: https://ld.admin.ch/FC
     label: Bundesrat
   role_type:
     role_type_enum: member
@@ -1884,7 +1884,7 @@ electoral_district:
 
 The InterestLink schema records interest links, conflicts of interest and entanglements of persons with organisations. It is based on the transparency requirements for members of parliament according to [Federal Assembly – Interest Links](https://www.parlament.ch/centers/documents/de/interessen-nr.pdf).
 
-- **Distinction from memberships (`Membership`):** `InterestLink` represents links to organisations *outside* the actor schema (conflicts of interest, political financing) – in contrast to the formal affiliation *within* the schema, which is recorded via `Membership`.
+- **Distinction from memberships (`Membership`):** `Membership` represents the memberships kept by the publishing body itself (e.g. council, committee, parliamentary group, party). `InterestLink`, by contrast, records a person's private, external connections to organisations *outside* the publishing body (conflicts of interest, political financing).
 - **Mandatory classification (`interest_type`):** Every link is mandatorily categorised by type. The vocabulary follows the categories the registers already maintain today: "Tätigkeiten in Führungs- und Aufsichtsorganen sowie Beiräten und ähnlichen Gremien" (Lucerne) becomes `governing_body`, "Leitungsfunktionen und dauernde Beratungs- oder Expertentätigkeiten für Interessengruppen und Verbände" (Lucerne) becomes `interest_group_mandate`, "Mitwirkung in Kommissionen und anderen Organen des Bundes, eines Kantons, einer Gemeinde oder einer interkantonalen Zusammenarbeit" (Fribourg) and "Ausübung politischer Ämter in Bund, Kanton und Gemeinden (ausgenommen Landratsmandat)" (Basel-Landschaft) both become `public_mandate`, and "berufliche Tätigkeiten und allfällige Arbeitgeber" (Schwyz) becomes `professional_activity`. Basel-Stadt makes do with two categories ("Führung und Aufsicht", "staatliche Kommission"), the city of Zug names six — the same grid, cut more or less finely.
 - **One value for the public sector (`public_mandate`):** An office in an authority and a seat on a state committee deliberately stay in one value. Of 24 registers that can be evaluated, only four keep the two categories apart (Fribourg, Neuchâtel, the city of Bern and one Vaud commune); seven know only "politische Ämter", thirteen only "Kommissionen und andere Organe" — which of the two is an accident of the cantonal template. A split would therefore have to be guessed when taking over the data, and every canton would guess differently.
 - **The counterpart decides, not the function:** `governing_body` and `interest_group_mandate` cannot be told apart by the function, since a federation presidency is formally both. What matters is the kind of organisation on the other side: where it pursues a purpose of its own (company, institution, foundation), `governing_body` applies; where its purpose is the representation of interests itself (trade, professional or tenants' association), `interest_group_mandate` applies — even when the function is a seat on the committee. Fribourg files the ASLOCA presidency exactly that way although the entry reads "Comité". This split is not an invention of the cantons; it is already found in Article 11 of the Parliament Act.
@@ -1901,7 +1901,7 @@ The InterestLink schema records interest links, conflicts of interest and entang
 ## Class: InterestLink []{#InterestLink}
 
 
-_An interest link (conflict of interest, political financing) of a person to an organization outside the actor schema._
+_An interest link (conflict of interest, political financing) of a person to an organization outside the publishing body: a private, external connection, as opposed to the memberships the publishing body keeps itself (Membership)._
 
 
 

@@ -3,7 +3,7 @@
 ## Class: Gender 
 
 
-_Gender of a person indicating a gender code and temporal validity._
+_Gender of a person indicating a gender code and temporal validity. A person can have several gender entries over time, but only one per period._
 
 
 

@@ -6,7 +6,7 @@ search:
 # Slot: names 
 
 
-_Names of the person with type and value._
+_Names of the person with type and value. `names` allows the name to be recorded in structured form and specifies the display name (`label`) in detail: it records the known name variants that are verified. The `label`, by contrast, is simply the commonly used name for everyday use._
 
 
 
@@ -68,15 +68,24 @@ name: names
 annotations:
   description_de:
     tag: description_de
-    value: 'Namen der Person mit Typ und Wert.
+    value: 'Namen der Person mit Typ und Wert. `names` ermöglicht die strukturierte
+      Erfassung des Namens und präzisiert den Anzeigenamen (`label`): Erfasst werden
+      die bekannten Namensvarianten, die gesichert sind. Das `label` hingegen ist
+      schlicht der geläufige Name für den Gebrauch.
 
       '
   description_fr:
     tag: description_fr
-    value: 'Noms de la personne avec type et valeur.
+    value: 'Noms de la personne avec type et valeur. `names` permet de saisir le nom
+      de manière structurée et précise le nom d''affichage (`label`) : on y consigne
+      les variantes de nom connues et attestées. Le `label`, en revanche, est simplement
+      le nom courant destiné à l''usage.
 
       '
-description: 'Names of the person with type and value.
+description: 'Names of the person with type and value. `names` allows the name to
+  be recorded in structured form and specifies the display name (`label`) in detail:
+  it records the known name variants that are verified. The `label`, by contrast,
+  is simply the commonly used name for everyday use.
 
   '
 from_schema: https://ld.ech.ch/schema/0294/actors

@@ -411,10 +411,10 @@ act:ElectoralDistrict a owl:Class ;
 act:Gender a owl:Class ;
 	rdfs:label "Gender" ;
 	rdfs:subClassOf <https://ld.ech.ch/schema/0292/meta-common/HasTemporalValidity> , _:c14n164 , _:c14n17 , _:c14n180 , _:c14n200 , _:c14n229 , _:c14n286 , _:c14n415 , _:c14n76 ;
-	skos:definition "Gender of a person indicating a gender code and temporal validity.\n" ;
+	skos:definition "Gender of a person indicating a gender code and temporal validity. A person can have several gender entries over time, but only one per period.\n" ;
 	skos:inScheme <https://ld.ech.ch/schema/0294/actors> ;
-	act:description_de "Geschlecht einer Person mit Angabe eines Geschlechtscodes und der zeitlichen Gültigkeit.\n" ;
-	act:description_fr "Sexe d'une personne indiquant un code de sexe et la validité temporelle.\n" .
+	act:description_de "Geschlecht einer Person mit Angabe eines Geschlechtscodes und der zeitlichen Gültigkeit. Eine Person kann über die Zeit mehrere Geschlechtseinträge haben, pro Zeitraum aber nur einen.\n" ;
+	act:description_fr "Sexe d'une personne indiquant un code de sexe et la validité temporelle. Une personne peut avoir plusieurs entrées de sexe au fil du temps, mais une seule par période.\n" .
 act:GenderCodeEnum\#non_binary a owl:Class ;
 	rdfs:label "non_binary" ;
 	rdfs:subClassOf act:GenderCodeEnum ;
@@ -424,10 +424,10 @@ act:GenderCodeEnum\#non_binary a owl:Class ;
 act:GenderCodeEnum a owl:Class ;
 	rdfs:label "GenderCodeEnum" ;
 	owl:unionOf _:c14n498 ;
-	skos:definition "Gender codes for persons. If the gender is not known, no gender entry shall be added. The `non_binary` code shall be used together with a label to provide further details about the self-identified gender.\n" ;
+	skos:definition "Gender codes for persons. `male` and `female` correspond to the values of the register harmonisation and refer via `meaning` to the I14Y concepts `sex/1` and `sex/2`. For `non_binary` there is deliberately no counterpart: the official code list only knows \"undefined\" as its third value, which means something different from a positive statement beyond male and female. If the gender is not known, no gender entry shall be added — a missing entry and `non_binary` are to be clearly distinguished. The `non_binary` code shall be used together with a label to provide further details about the self-identified gender.\n" ;
 	skos:inScheme <https://ld.ech.ch/schema/0294/actors> ;
-	act:description_de "Geschlechtscodes für Personen. Wenn das Geschlecht nicht bekannt ist, soll kein Geschlechtseintrag hinzugefügt werden. Der Code `non_binary` soll zusammen mit einer Bezeichnung verwendet werden, um weitere Angaben zum selbst deklarierten Geschlecht bereitzustellen.\n" ;
-	act:description_fr "Codes de sexe pour les personnes. Si le sexe n'est pas connu, aucune entrée de sexe ne doit être ajoutée. Le code `non_binary` doit être utilisé avec un libellé afin de fournir de plus amples détails sur le sexe auto-déclaré.\n" ;
+	act:description_de "Geschlechtscodes für Personen. `male` und `female` entsprechen den Werten der Registerharmonisierung und verweisen über `meaning` auf die I14Y-Konzepte `sex/1` und `sex/2`. Für `non_binary` gibt es dort bewusst keine Entsprechung: Die amtliche Codeliste kennt als dritten Wert nur „unbestimmt\", was etwas anderes bedeutet als eine positive Angabe jenseits von männlich und weiblich. Wenn das Geschlecht nicht bekannt ist, soll kein Geschlechtseintrag hinzugefügt werden — ein fehlender Eintrag und `non_binary` sind klar zu unterscheiden. Der Code `non_binary` soll zusammen mit einer Bezeichnung verwendet werden, um weitere Angaben zum selbst deklarierten Geschlecht bereitzustellen.\n" ;
+	act:description_fr "Codes de sexe pour les personnes. `male` et `female` correspondent aux valeurs de l'harmonisation des registres et renvoient, au moyen de `meaning`, aux concepts I14Y `sex/1` et `sex/2`. Pour `non_binary`, il n'existe délibérément aucune correspondance : la liste de codes officielle ne connaît comme troisième valeur que « indéterminé », ce qui signifie autre chose qu'une indication positive au-delà du masculin et du féminin. Si le sexe n'est pas connu, aucune entrée de sexe ne doit être ajoutée — une entrée absente et `non_binary` doivent être clairement distinguées. Le code `non_binary` doit être utilisé avec un libellé afin de fournir de plus amples détails sur le sexe auto-déclaré.\n" ;
 	linkml:permissible_values act:GenderCodeEnum\#non_binary , <https://register.ld.admin.ch/i14y/concept/sex/1> , <https://register.ld.admin.ch/i14y/concept/sex/2> .
 act:Group a owl:Class ;
 	rdfs:label "Group" ;
@@ -454,10 +454,10 @@ act:GroupTypeEnum a owl:Class ;
 act:InterestLink a owl:Class ;
 	rdfs:label "InterestLink" ;
 	rdfs:subClassOf <https://ld.ech.ch/schema/0292/meta-common/HasCreationModificationDates> , <https://ld.ech.ch/schema/0292/meta-common/HasIdentification> , <https://ld.ech.ch/schema/0292/meta-common/HasTemporalValidity> , _:c14n113 , _:c14n128 , _:c14n129 , _:c14n13 , _:c14n137 , _:c14n145 , _:c14n214 , _:c14n233 , _:c14n234 , _:c14n245 , _:c14n294 , _:c14n335 , _:c14n344 , _:c14n347 , _:c14n353 , _:c14n359 , _:c14n39 , _:c14n396 , _:c14n400 , _:c14n42 , _:c14n44 , _:c14n476 , _:c14n5 , _:c14n502 , _:c14n52 , _:c14n54 , _:c14n78 , _:c14n96 ;
-	skos:definition "An interest link (conflict of interest, political financing) of a person to an organization outside the actor schema.\n" ;
+	skos:definition "An interest link (conflict of interest, political financing) of a person to an organization outside the publishing body: a private, external connection, as opposed to the memberships the publishing body keeps itself (Membership).\n" ;
 	skos:inScheme <https://ld.ech.ch/schema/0294/actors> ;
-	act:description_de "Eine Interessenbindung (Interessenkonflikt, Politikfinanzierung) einer Person zu einer Organisation ausserhalb des Akteur-Schemas.\n" ;
-	act:description_fr "Un lien d'intérêts (conflit d'intérêts, financement politique) d'une personne avec une organisation située en dehors du schéma des acteurs.\n" .
+	act:description_de "Eine Interessenbindung (Interessenkonflikt, Politikfinanzierung) einer Person zu einer Organisation ausserhalb des publizierenden Organs: eine private, äussere Verbindung, im Unterschied zu den Mitgliedschaften, die das publizierende Organ selbst führt (Membership).\n" ;
+	act:description_fr "Un lien d'intérêts (conflit d'intérêts, financement politique) d'une personne avec une organisation située en dehors de l'organe qui publie : un lien privé et externe, par opposition aux affiliations que l'organe qui publie gère lui-même (Membership).\n" .
 act:InterestTypeEnum a owl:Class ;
 	rdfs:label "InterestTypeEnum" ;
 	owl:unionOf _:c14n58 ;
@@ -484,10 +484,10 @@ act:LegalFormEnum a owl:Class ;
 act:Membership a owl:Class ;
 	rdfs:label "Membership" ;
 	rdfs:subClassOf <https://ld.ech.ch/schema/0292/meta-common/HasCreationModificationDates> , <https://ld.ech.ch/schema/0292/meta-common/HasIdentification> , <https://ld.ech.ch/schema/0292/meta-common/HasTemporalValidity> , _:c14n178 , _:c14n182 , _:c14n187 , _:c14n218 , _:c14n225 , _:c14n232 , _:c14n269 , _:c14n304 , _:c14n340 , _:c14n366 , _:c14n383 , _:c14n395 , _:c14n399 , _:c14n422 , _:c14n490 , _:c14n510 , _:c14n68 , _:c14n7 ;
-	skos:definition "A membership relationship between a person and a group, representing formal affiliation (e.g., party member, commission member, parliamentarian). Distinct from InterestLink, which covers external interest bindings and conflicts of interest to organizations outside the actor schema.\n" ;
+	skos:definition "A membership relationship between a person and a group, representing formal affiliation (e.g., party member, commission member, parliamentarian). It covers the memberships kept by the publishing body itself. Distinct from InterestLink, which covers a person's private, external connections (interest bindings and conflicts of interest) to organizations outside the publishing body.\n" ;
 	skos:inScheme <https://ld.ech.ch/schema/0294/actors> ;
-	act:description_de "Eine Mitgliedschaftsbeziehung zwischen einer Person und einer Gruppe, die eine formale Zugehörigkeit darstellt (z.B. Parteimitglied, Kommissionsmitglied, Parlamentarier/in). Im Unterschied zu InterestLink, der externe Interessenbindungen und Interessenkonflikte zu Organisationen ausserhalb des Akteur-Schemas abbildet.\n" ;
-	act:description_fr "Une relation d'affiliation entre une personne et un groupe, représentant une appartenance formelle (p. ex. membre d'un parti, membre d'une commission, parlementaire). À distinguer de InterestLink, qui recouvre les liens d'intérêts externes et les conflits d'intérêts avec des organisations situées en dehors du schéma des acteurs.\n" .
+	act:description_de "Eine Mitgliedschaftsbeziehung zwischen einer Person und einer Gruppe, die eine formale Zugehörigkeit darstellt (z.B. Parteimitglied, Kommissionsmitglied, Parlamentarierin oder Parlamentarier). Erfasst werden die Mitgliedschaften, die das publizierende Organ selbst führt. Im Unterschied dazu bildet InterestLink die privaten, äusseren Verbindungen einer Person (Interessenbindungen und Interessenkonflikte) zu Organisationen ausserhalb des publizierenden Organs ab.\n" ;
+	act:description_fr "Une relation d'affiliation entre une personne et un groupe, représentant une appartenance formelle (p. ex. membre d'un parti, membre d'une commission, parlementaire). Elle recouvre les affiliations que l'organe qui publie gère lui-même. À distinguer de InterestLink, qui recouvre les liens privés et externes d'une personne (liens d'intérêts et conflits d'intérêts) avec des organisations situées en dehors de l'organe qui publie.\n" .
 act:Name a owl:Class ;
 	rdfs:label "Name" ;
 	rdfs:subClassOf <https://ld.ech.ch/schema/0292/meta-common/HasTemporalValidity> , _:c14n160 , _:c14n275 , _:c14n277 , _:c14n322 , _:c14n48 , _:c14n65 ;
@@ -846,10 +846,10 @@ act:functionRole a owl:ObjectProperty ;
 act:gender a owl:ObjectProperty ;
 	rdfs:label "genders" ;
 	rdfs:range act:Gender ;
-	skos:definition "Gender of the person.\n" ;
+	skos:definition "Gender of the person. Several entries are possible because the gender can be recorded more than once over time; for any given period, only one entry shall be valid.\n" ;
 	skos:inScheme <https://ld.ech.ch/schema/0294/actors> ;
-	act:description_de "Geschlecht der Person.\n" ;
-	act:description_fr "Sexe de la personne.\n" .
+	act:description_de "Geschlecht der Person. Mehrere Einträge sind möglich, weil das Geschlecht über die Zeit mehrfach erfasst werden kann; pro Zeitraum darf aber nur ein Eintrag gültig sein.\n" ;
+	act:description_fr "Sexe de la personne. Plusieurs entrées sont possibles, car le sexe peut être saisi plusieurs fois au fil du temps ; pour une période donnée, une seule entrée doit toutefois être valable.\n" .
 act:genderCode a owl:ObjectProperty ;
 	rdfs:label "gender_code" ;
 	rdfs:range act:GenderCodeEnum ;
@@ -958,10 +958,10 @@ act:membership a owl:ObjectProperty ;
 act:name a owl:ObjectProperty ;
 	rdfs:label "names" ;
 	rdfs:range act:Name ;
-	skos:definition "Names of the person with type and value.\n" ;
+	skos:definition "Names of the person with type and value. `names` allows the name to be recorded in structured form and specifies the display name (`label`) in detail: it records the known name variants that are verified. The `label`, by contrast, is simply the commonly used name for everyday use.\n" ;
 	skos:inScheme <https://ld.ech.ch/schema/0294/actors> ;
-	act:description_de "Namen der Person mit Typ und Wert.\n" ;
-	act:description_fr "Noms de la personne avec type et valeur.\n" .
+	act:description_de "Namen der Person mit Typ und Wert. `names` ermöglicht die strukturierte Erfassung des Namens und präzisiert den Anzeigenamen (`label`): Erfasst werden die bekannten Namensvarianten, die gesichert sind. Das `label` hingegen ist schlicht der geläufige Name für den Gebrauch.\n" ;
+	act:description_fr "Noms de la personne avec type et valeur. `names` permet de saisir le nom de manière structurée et précise le nom d'affichage (`label`) : on y consigne les variantes de nom connues et attestées. Le `label`, en revanche, est simplement le nom courant destiné à l'usage.\n" .
 act:nameType a owl:ObjectProperty ;
 	rdfs:label "name_type" ;
 	rdfs:range act:NameTypeEnum ;

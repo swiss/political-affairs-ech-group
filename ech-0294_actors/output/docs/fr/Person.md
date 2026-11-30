@@ -20,17 +20,17 @@ _Une personne avec des identifiants, des noms, des adresses, des nationalités e
 | local_id | 0..1 <br/> [String](String.md) | Identifiant local. Par exemple, un UUID issu du système d'information du conseil. <br/><br/>Héritage : [HasIdentification](HasIdentification.md) |
 | global_uri | 1 <br/> [Uriorcurie](Uriorcurie.md) | Une URI unique et globalement valide pour l'entité. <br/><br/>Héritage : [HasIdentification](HasIdentification.md) |
 | wikidata_uri | 0..1 <br/> [Uriorcurie](Uriorcurie.md) | Une URI qui renvoie à une entité Wikidata, par ex. http://www.wikidata.org/entity/Q813067 pour Beat Jans. <br/><br/>Héritage : [HasIdentification](HasIdentification.md) |
-| label | 1 <br/> [String](String.md) | Nom d'affichage court et obligatoire permettant d'identifier la personne au sein de l'organisation (p. ex. avec l'ajout de l'année de naissance afin de distinguer des personnes portant le même nom). Recommandé : PersonOfficialName combiné avec PersonCallFirstName.  |
+| label | 1 <br/> [String](String.md) | Nom d'affichage court et obligatoire permettant d'identifier la personne au sein de l'organisation (p. ex. avec l'ajout de l'année de naissance afin de distinguer des personnes portant le même nom). Il sert avant tout de nom affiché dans les systèmes, sur les sites web et dans les documents. Recommandé : PersonOfficialName combiné avec PersonCallFirstName.  |
 | label_long | 0..1 <br/> [String](String.md) | Nom d'affichage long et facultatif comprenant les titres académiques et le nom officiel complet (p. ex. « Dr. Maria Muster-Beispiel »).  |
 | birth_year | 0..1 <br/> [Integer](Integer.md) | Année de naissance. À utiliser uniquement lorsqu'aucune `birthDate` complète n'est disponible.  |
 | birth_date | 0..1 <br/> [Date](Date.md) | Date de naissance exacte si disponible et publique. Ce champ prime sur le champ `birthYear`.  |
 | death_date | 0..1 <br/> [Date](Date.md) | Date de décès exacte.  |
 | picture | 0..1 <br/> [Uri](Uri.md) | Lien vers une image (de préférence : PNG, puis JPG, puis GIF).  |
-| names | * <br/> [Name](Name.md) | Noms de la personne avec type et valeur.  |
+| names | * <br/> [Name](Name.md) | Noms de la personne avec type et valeur. `names` permet de saisir le nom de manière structurée et précise le nom d'affichage (`label`) : on y consigne les variantes de nom connues et attestées. Le `label`, en revanche, est simplement le nom courant destiné à l'usage.  |
 | addresses | * <br/> [Address](Address.md) | Adresses avec type (privée, professionnelle, locale).  |
 | language_proficiencies | * <br/> [LanguageProficiency](LanguageProficiency.md) | Compétences linguistiques de la personne.  |
 | citizenships | * <br/> [Citizenship](Citizenship.md) | Nationalités de la personne.  |
-| genders | * <br/> [Gender](Gender.md) | Sexe de la personne.  |
+| genders | * <br/> [Gender](Gender.md) | Sexe de la personne. Plusieurs entrées sont possibles, car le sexe peut être saisi plusieurs fois au fil du temps ; pour une période donnée, une seule entrée doit toutefois être valable.  |
 | occupations | * <br/> [Occupation](Occupation.md) | Métiers ou professions de la personne.  |
 | trainings | * <br/> [Training](Training.md) | Formations ou éducations de la personne. Directive : n'indiquer en principe que la qualification la plus élevée obtenue.  |
 | contacts | * <br/> [Contact](Contact.md) | Informations de contact (e-mail, site web, réseaux sociaux). Directive : l'e-mail est quasi obligatoire et devrait toujours être fourni lorsqu'il est disponible.  |

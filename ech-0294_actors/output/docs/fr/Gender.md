@@ -3,7 +3,7 @@
 ## Classe: Gender 
 
 
-_Sexe d'une personne indiquant un code de sexe et la validité temporelle._
+_Sexe d'une personne indiquant un code de sexe et la validité temporelle. Une personne peut avoir plusieurs entrées de sexe au fil du temps, mais une seule par période._
 
 
 

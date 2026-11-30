@@ -3,7 +3,7 @@
 ## Klasse: InterestLink 
 
 
-_Eine Interessenbindung (Interessenkonflikt, Politikfinanzierung) einer Person zu einer Organisation ausserhalb des Akteur-Schemas._
+_Eine Interessenbindung (Interessenkonflikt, Politikfinanzierung) einer Person zu einer Organisation ausserhalb des publizierenden Organs: eine private, äussere Verbindung, im Unterschied zu den Mitgliedschaften, die das publizierende Organ selbst führt (Membership)._
 
 
 
