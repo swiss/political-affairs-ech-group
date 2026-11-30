@@ -1,5 +1,5 @@
 groups:
-- local_id: 3
+- local_id: '3'
   global_uri: >-
     https://ar.ch/kantonsrat/kommissionen/staendige-kommissionen-des-kantonsrates/geschaeftspruefungskommission/
   label:
@@ -15,11 +15,11 @@ groups:
       language: de
   spatial: https://ld.admin.ch/canton/15
   parent_groups:
-  - local_id: 34
+  - local_id: '34'
     global_uri: https://www.ar.ch/kantonsrat/
     label: Kantonsrat Appenzell Ausserrhoden
 
-- local_id: 34
+- local_id: '34'
   global_uri: https://www.ar.ch/kantonsrat/
   label:
   - value: Kantonsrat Appenzell Ausserrhoden

@@ -82,7 +82,7 @@ occupations:
     language: de
   - value: Politicien
     language: fr
-  valid_from: 1964-01-01
+  valid_from: '1964-01-01'
   is_active: true
 
 ```

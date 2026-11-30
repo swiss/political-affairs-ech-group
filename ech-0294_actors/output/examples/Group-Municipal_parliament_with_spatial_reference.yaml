@@ -1,5 +1,5 @@
 groups:
-- local_id: 700
+- local_id: '700'
   global_uri: >-
     https://www.stadt.sg.ch/home/verwaltung-politik/demokratie-politik/stadtparlament.html
   label:

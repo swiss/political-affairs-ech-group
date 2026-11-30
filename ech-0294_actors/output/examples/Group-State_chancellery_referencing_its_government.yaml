@@ -1,5 +1,5 @@
 groups:
-- local_id: 7172
+- local_id: '7172'
   global_uri: https://www.bs.ch/regierungsrat/staatskanzlei
   label:
   - value: Staatskanzlei Basel-Stadt
@@ -11,11 +11,11 @@ groups:
       language: de
   spatial: https://ld.admin.ch/canton/12
   parent_groups:
-  - local_id: 1300
+  - local_id: '1300'
     global_uri: https://www.regierungsrat.bs.ch/
     label: Regierungsrat Basel-Stadt
 
-- local_id: 1300
+- local_id: '1300'
   global_uri: https://www.regierungsrat.bs.ch/
   label:
   - value: Regierungsrat Basel-Stadt

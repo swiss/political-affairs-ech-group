@@ -137,7 +137,7 @@ interest_links:
   # Annahme zu treffen.
   - global_uri: act:il_beretta_001
     person_reference:
-      local_id: 1269
+      local_id: "1269"
       global_uri: "https://www4.ti.ch/poteri/gc/parlamento/composizione-del-parlamento/composizione-nelle-ultime-legislature/dettaglio-deputati/?user_gcparlamento_pi3%5BcanID%5D=1269"
       label: Gerri Beretta-Piccoli
     interest_type: governing_body
@@ -301,11 +301,11 @@ memberships:
   # Stelle; so sähe ein eindeutiger Identifikator des Wahlkreises dort aus.
   - global_uri: act:ms_jans_grossrat_bs
     person_reference:
-      local_id: 4032
+      local_id: "4032"
       global_uri: https://www.admin.ch/de/beat-jans
       label: Beat Jans
     group_reference:
-      local_id: 33
+      local_id: "33"
       global_uri: https://www.grosserrat.bs.ch/
       label: Grosser Rat Basel-Stadt
     electoral_district:
@@ -316,8 +316,8 @@ memberships:
     role_type:
       role_type_enum: member
     authorized_to_vote: true
-    valid_from: 2001-02-07
-    valid_through: 2011-04-30
+    valid_from: "2001-02-07"
+    valid_through: "2011-04-30"
     is_active: false
 
   # Fraktionsmitgliedschaft parallel zum Ratsmandat, mit derselben Dauer. Sie
@@ -328,7 +328,7 @@ memberships:
   # bezeichnet.
   - global_uri: act:ms_jans_fraktion_sp_bs
     person_reference:
-      local_id: 4032
+      local_id: "4032"
       global_uri: https://www.admin.ch/de/beat-jans
       label: Beat Jans
     group_reference:
@@ -337,8 +337,8 @@ memberships:
     role_type:
       role_type_enum: member
     authorized_to_vote: true
-    valid_from: 2001-02-07
-    valid_through: 2011-04-30
+    valid_from: "2001-02-07"
+    valid_through: "2011-04-30"
     is_active: false
 
   # Kommissionsmitgliedschaft: dritte gleichzeitige Mitgliedschaft derselben
@@ -347,7 +347,7 @@ memberships:
   # ebenfalls, und nur ihre Verbindung ist befristet.
   - global_uri: act:ms_jans_wak_bs
     person_reference:
-      local_id: 4032
+      local_id: "4032"
       global_uri: https://www.admin.ch/de/beat-jans
       label: Beat Jans
     group_reference:
@@ -356,8 +356,8 @@ memberships:
     role_type:
       role_type_enum: member
     authorized_to_vote: true
-    valid_from: 2003-02-12
-    valid_through: 2011-04-30
+    valid_from: "2003-02-12"
+    valid_through: "2011-04-30"
     is_active: false
 
   # Eidgenössisches Mandat derselben Person, zeitlich überlappend mit dem
@@ -373,7 +373,7 @@ memberships:
   # verteilt auf vier solche Einträge.
   - global_uri: act:ms_jans_nationalrat
     person_reference:
-      local_id: 4032
+      local_id: "4032"
       global_uri: https://www.admin.ch/de/beat-jans
       label: Beat Jans
     group_reference:
@@ -392,8 +392,8 @@ memberships:
         - value: Membro
           language: it
     authorized_to_vote: true
-    valid_from: 2010-05-31
-    valid_through: 2011-12-04
+    valid_from: "2010-05-31"
+    valid_through: "2011-12-04"
     is_active: false
 
   # Exekutivmandat, ebenfalls in dieser Lieferung auflösbar (Regierungsrat
@@ -403,11 +403,11 @@ memberships:
   # Gesamtkanton gewählt.
   - global_uri: act:ms_jans_regierungsrat_bs
     person_reference:
-      local_id: 4032
+      local_id: "4032"
       global_uri: https://www.admin.ch/de/beat-jans
       label: Beat Jans
     group_reference:
-      local_id: 1300
+      local_id: "1300"
       global_uri: https://www.regierungsrat.bs.ch/
       label: Regierungsrat Basel-Stadt
     role_type:
@@ -416,8 +416,8 @@ memberships:
         - value: Regierungspräsident
           language: de
     authorized_to_vote: true
-    valid_from: 2021-02-03
-    valid_through: 2023-12-31
+    valid_from: "2021-02-03"
+    valid_through: "2023-12-31"
     is_active: false
 
   # Parteimitgliedschaft. Sie ist von der Fraktionsmitgliedschaft getrennt
@@ -427,7 +427,7 @@ memberships:
   # `valid_from`/`valid_through` abgeleitet.
   - global_uri: act:ms_jans_partei_sp
     person_reference:
-      local_id: 4032
+      local_id: "4032"
       global_uri: https://www.admin.ch/de/beat-jans
       label: Beat Jans
     group_reference:
@@ -443,7 +443,7 @@ memberships:
   # Mitglieds ist keine Wahlkreiszuteilung.
   - global_uri: act:ms_jans_bundesrat
     person_reference:
-      local_id: 4032
+      local_id: "4032"
       global_uri: https://www.admin.ch/de/beat-jans
       label: Beat Jans
     group_reference:
@@ -452,7 +452,7 @@ memberships:
     role_type:
       role_type_enum: member
     authorized_to_vote: true
-    valid_from: 2024-01-01
+    valid_from: "2024-01-01"
     is_active: true
 
   # Die Departementsleitung ist eine eigene Mitgliedschaft, nicht ein Merkmal
@@ -462,7 +462,7 @@ memberships:
   # und die Bezeichnung muss im `role_label` stehen.
   - global_uri: act:ms_jans_ejpd
     person_reference:
-      local_id: 4032
+      local_id: "4032"
       global_uri: https://www.admin.ch/de/beat-jans
       label: Beat Jans
     group_reference:
@@ -473,7 +473,7 @@ memberships:
       role_label:
         - value: Departementsvorsteher
           language: de
-    valid_from: 2024-01-01
+    valid_from: "2024-01-01"
     is_active: true
 
 ```
@@ -500,7 +500,7 @@ groups:
   # parlamentarischen Gruppen nur gesammelt in einem PDF und vergibt je Gruppe
   # keine eigene Adresse. So saehe ein eindeutiger Identifikator in ihrem
   # Namensraum aus; das Sammel-PDF steht als `landing_page`.
-  - local_id: 6627
+  - local_id: "6627"
     global_uri: https://www.parlament.ch/de/organe/gruppen/konsumenteninformation-und-schutz
     label:
       - value: Konsumenteninformation und -schutz
@@ -530,7 +530,7 @@ groups:
       - address_type: businessAddress
         address_uri: https://geo.ld.admin.ch/location/address/101009806
         street_address: Fédération romande des consommateurs, Rue de Genève 17, case postale 585
-        postal_code: "1001"
+        postal_code: 1001
         postal_locality: Lausanne
         country: CH
     group_type:
@@ -543,8 +543,7 @@ groups:
         - value: Gruppo d'interesse
           language: it
     spatial: https://ld.admin.ch/country/CHE
-    valid_from: 2012-01-01
-
+    valid_from: "2012-01-01"
   # Zivilgesellschaftliche Organisation — sie führt das Sekretariat der
   # vorangehenden parlamentarischen Gruppe. Anders als parlamentarische Organe
   # ist sie eine im Handelsregister eingetragene juristische Person und trägt
@@ -567,7 +566,7 @@ groups:
     spatial: https://ld.admin.ch/canton/22
 
   # Gemeindeparlament — `spatial` verweist auf die BFS-Gemeindenummer
-  - local_id: 700
+  - local_id: "700"
     global_uri: https://www.stadt.sg.ch/home/verwaltung-politik/demokratie-politik/stadtparlament.html
     label:
       - value: Stadtparlament St. Gallen
@@ -615,7 +614,7 @@ groups:
 
   # Kantonsparlament — dient den beiden folgenden Einträgen als übergeordnete
   # Gruppe (`parent_groups`).
-  - local_id: 33
+  - local_id: "33"
     global_uri: https://www.grosserrat.bs.ch/
     label:
       - value: Grosser Rat Basel-Stadt
@@ -631,7 +630,7 @@ groups:
   # Stabsstelle. Das Paar zeigt, dass `council_secretariat` nicht auf das
   # Parlament beschränkt ist: Die Staatskanzlei bedient die Exekutive, die
   # Parlamentsdienste die Legislative — derselbe Typ, verschiedene Räte.
-  - local_id: 1300
+  - local_id: "1300"
     global_uri: https://www.regierungsrat.bs.ch/
     label:
       - value: Regierungsrat Basel-Stadt
@@ -643,7 +642,7 @@ groups:
           language: de
     spatial: https://ld.admin.ch/canton/12
 
-  - local_id: 7172
+  - local_id: "7172"
     global_uri: https://www.bs.ch/regierungsrat/staatskanzlei
     label:
       - value: Staatskanzlei Basel-Stadt
@@ -655,7 +654,7 @@ groups:
           language: de
     spatial: https://ld.admin.ch/canton/12
     parent_groups:
-      - local_id: 1300
+      - local_id: "1300"
         global_uri: https://www.regierungsrat.bs.ch/
         label: Regierungsrat Basel-Stadt
 
@@ -692,7 +691,7 @@ groups:
   # Über-/Unterordnung und darum kein `parent_groups`-Verweis. Diese Beziehung
   # bildet der Standard bewusst nicht ab; hier benennt sie einzig der Name der
   # Fraktion.
-  - local_id: 1266
+  - local_id: "1266"
     global_uri: https://grosserrat.bs.ch/gremien/parteien-und-fraktionen/mitte-evp
     label:
       - value: Die Mitte / Evangelische Volkspartei
@@ -704,12 +703,12 @@ groups:
           language: de
     spatial: https://ld.admin.ch/canton/12
     parent_groups:
-      - local_id: 33
+      - local_id: "33"
         global_uri: https://www.grosserrat.bs.ch/
         label: Grosser Rat Basel-Stadt
 
   # Kantonsparlament — übergeordnete Gruppe der folgenden Kommission
-  - local_id: 34
+  - local_id: "34"
     global_uri: https://www.ar.ch/kantonsrat/
     label:
       - value: Kantonsrat Appenzell Ausserrhoden
@@ -724,7 +723,7 @@ groups:
   # Ständige Kommission mit gebräuchlicher Abkürzung. Erst der Verweis auf den
   # Kantonsrat macht sichtbar, welchem Rat sie zugehört — der Typ allein sagt
   # das nicht.
-  - local_id: 3
+  - local_id: "3"
     global_uri: https://ar.ch/kantonsrat/kommissionen/staendige-kommissionen-des-kantonsrates/geschaeftspruefungskommission/
     label:
       - value: Geschäftsprüfungskommission
@@ -739,12 +738,12 @@ groups:
           language: de
     spatial: https://ld.admin.ch/canton/15
     parent_groups:
-      - local_id: 34
+      - local_id: "34"
         global_uri: https://www.ar.ch/kantonsrat/
         label: Kantonsrat Appenzell Ausserrhoden
 
   # Ratsbüro
-  - local_id: 50
+  - local_id: "50"
     global_uri: https://grosserrat.bs.ch/gremien/praesidium-und-buero
     label:
       - value: Büro des Grossen Rates
@@ -756,12 +755,12 @@ groups:
           language: de
     spatial: https://ld.admin.ch/canton/12
     parent_groups:
-      - local_id: 33
+      - local_id: "33"
         global_uri: https://www.grosserrat.bs.ch/
         label: Grosser Rat Basel-Stadt
 
   # Delegation in ein interkantonales Gremium
-  - local_id: 5000
+  - local_id: "5000"
     global_uri: https://www.fr.ch/parlinfo/app/organizations/a1acb0c030d54b3baed840fe8bbed6b5
     label:
       - value: Freiburger Delegation IPK strafrechtliche Einschliessung
@@ -797,28 +796,27 @@ groups:
         - value: Délégation
           language: fr
     spatial: https://ld.admin.ch/canton/10
-    valid_from: 2007-12-12
-
+    valid_from: "2007-12-12"
 ```
 #### Example Container: swiss politicians
 
 ```yaml
 global_uri: act:swiss_politicians_example
 persons:
-  - local_id: 4032
+  - local_id: "4032"
     global_uri: https://www.admin.ch/de/beat-jans
     wikidata_uri: http://www.wikidata.org/entity/Q813067
     label: Beat Jans
     label_long: Beat Jans, dipl. nat. ETH
     birth_year: 1964
-    birth_date: 1964-07-12
+    birth_date: "1964-07-12"
     picture: https://commons.wikimedia.org/wiki/File:Beat_Jans_(2026)_(cropped).jpg
     names:
       - name_type: PersonFirstName
         value: Beat
       - name_type: PersonOfficialName
         value: Jans
-        valid_from: 1964-07-12
+        valid_from: "1964-07-12"
     addresses:
       - address_type: businessAddress
         postal_locality: Basel-Stadt
@@ -828,17 +826,17 @@ persons:
         is_native: true
     citizenships:
       - country: CH
-        valid_from: 1964-07-12
+        valid_from: "1964-07-12"
     genders:
       - gender_code: male
-        valid_from: 1964-07-12
+        valid_from: "1964-07-12"
     occupations:
       - label:
           - value: Politiker
             language: de
           - value: Politicien
             language: fr
-        valid_from: 1964-01-01
+        valid_from: "1964-01-01"
         is_active: true
     trainings:
       - training_type: "3223"  # Master Universität, ETH (inklusive Lizentiat / Diplom)
@@ -852,7 +850,7 @@ persons:
   # Use case Namensverwendung — Gleichnamigkeit: Im Kanton Uri gibt es zwei
   # verschiedene Personen mit identischem Namen "Alois Arnold". Das obligatorische
   # `label` unterscheidet sie über das Geburtsjahr.
-  - local_id: 6447
+  - local_id: "6447"
     global_uri: https://www.ur.ch/behoerdenmitglieder/6447
     label: Alois Arnold (1981)
     birth_year: 1981
@@ -862,7 +860,7 @@ persons:
       - name_type: PersonOfficialName
         value: Arnold
 
-  - local_id: 6370
+  - local_id: "6370"
     global_uri: https://www.ur.ch/behoerdenmitglieder/6370
     label: Alois Arnold (1965)
     birth_year: 1965
@@ -875,7 +873,7 @@ persons:
   # Use case Namensverwendung — Rufname: Der amtliche Vorname ("Fausto",
   # PersonFirstName) weicht vom Rufnamen ("Gerri", PersonCallFirstName) ab;
   # das `label` nutzt den Rufnamen.
-  - local_id: 1269
+  - local_id: "1269"
     global_uri: "https://www4.ti.ch/poteri/gc/parlamento/composizione-del-parlamento/composizione-nelle-ultime-legislature/dettaglio-deputati/?user_gcparlamento_pi3%5BcanID%5D=1269"
     label: Gerri Beretta-Piccoli
     names:
@@ -890,7 +888,7 @@ persons:
   # Winterthur): "Cristina Bozzi-Brunel" wird auch als "Cristina Brunel" geführt.
   # Der amtliche Doppelname und der Ledigname werden über typisierte `names`
   # abgebildet (Annahme: Brunel = Ledigname/PersonOriginalName — bei Bedarf anpassen).
-  - local_id: 280958
+  - local_id: "280958"
     global_uri: https://parlament.winterthur.ch/behoerdenmitglieder/280958
     label: Cristina Bozzi-Brunel
     names:

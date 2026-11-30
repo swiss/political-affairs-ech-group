@@ -1,5 +1,5 @@
 groups:
-- local_id: 6627
+- local_id: '6627'
   global_uri: https://www.parlament.ch/de/organe/gruppen/konsumenteninformation-und-schutz
   label:
   - value: Konsumenteninformation und -schutz
@@ -30,7 +30,7 @@ groups:
     address_uri: https://geo.ld.admin.ch/location/address/101009806
     street_address: Fédération romande des consommateurs, Rue de Genève 17, case postale
       585
-    postal_code: '1001'
+    postal_code: 1001
     postal_locality: Lausanne
     country: CH
   group_type:
@@ -43,4 +43,4 @@ groups:
     - value: Gruppo d'interesse
       language: it
   spatial: https://ld.admin.ch/country/CHE
-  valid_from: 2012-01-01
+  valid_from: '2012-01-01'

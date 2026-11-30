@@ -196,7 +196,7 @@ _A person with identifiers, names, addresses, citizenships, and occupations._
 
 ```yaml
 persons:
-- local_id: 6370
+- local_id: '6370'
   global_uri: https://www.ur.ch/behoerdenmitglieder/6370
   label: Alois Arnold (1965)
   birth_year: 1965
@@ -211,7 +211,7 @@ persons:
 
 ```yaml
 persons:
-- local_id: 6447
+- local_id: '6447'
   global_uri: https://www.ur.ch/behoerdenmitglieder/6447
   label: Alois Arnold (1981)
   birth_year: 1981
@@ -226,7 +226,7 @@ persons:
 
 ```yaml
 persons:
-- local_id: 280958
+- local_id: '280958'
   global_uri: https://parlament.winterthur.ch/behoerdenmitglieder/280958
   label: Cristina Bozzi-Brunel
   names:
@@ -242,7 +242,7 @@ persons:
 
 ```yaml
 persons:
-- local_id: 1269
+- local_id: '1269'
   global_uri: >-
     https://www4.ti.ch/poteri/gc/parlamento/composizione-del-parlamento/composizione-nelle-ultime-legislature/dettaglio-deputati/?user_gcparlamento_pi3%5BcanID%5D=1269
   label: Gerri Beretta-Piccoli
@@ -259,20 +259,20 @@ persons:
 
 ```yaml
 persons:
-- local_id: 4032
+- local_id: '4032'
   global_uri: https://www.admin.ch/de/beat-jans
   wikidata_uri: http://www.wikidata.org/entity/Q813067
   label: Beat Jans
   label_long: Beat Jans, dipl. nat. ETH
   birth_year: 1964
-  birth_date: 1964-07-12
+  birth_date: '1964-07-12'
   picture: https://commons.wikimedia.org/wiki/File:Beat_Jans_(2026)_(cropped).jpg
   names:
   - name_type: PersonFirstName
     value: Beat
   - name_type: PersonOfficialName
     value: Jans
-    valid_from: 1964-07-12
+    valid_from: '1964-07-12'
   addresses:
   - address_type: businessAddress
     postal_locality: Basel-Stadt
@@ -282,17 +282,17 @@ persons:
     is_native: true
   citizenships:
   - country: CH
-    valid_from: 1964-07-12
+    valid_from: '1964-07-12'
   genders:
   - gender_code: male
-    valid_from: 1964-07-12
+    valid_from: '1964-07-12'
   occupations:
   - label:
     - value: Politiker
       language: de
     - value: Politicien
       language: fr
-    valid_from: 1964-01-01
+    valid_from: '1964-01-01'
     is_active: true
   trainings:
   - training_type: '3223'
@@ -720,7 +720,7 @@ occupations:
     language: de
   - value: Politicien
     language: fr
-  valid_from: 1964-01-01
+  valid_from: '1964-01-01'
   is_active: true
 
 ```
@@ -1019,7 +1019,7 @@ groups:
 
 ```yaml
 groups:
-- local_id: 50
+- local_id: '50'
   global_uri: https://grosserrat.bs.ch/gremien/praesidium-und-buero
   label:
   - value: Büro des Grossen Rates
@@ -1031,11 +1031,11 @@ groups:
       language: de
   spatial: https://ld.admin.ch/canton/12
   parent_groups:
-  - local_id: 33
+  - local_id: '33'
     global_uri: https://www.grosserrat.bs.ch/
     label: Grosser Rat Basel-Stadt
 
-- local_id: 33
+- local_id: '33'
   global_uri: https://www.grosserrat.bs.ch/
   label:
   - value: Grosser Rat Basel-Stadt
@@ -1073,7 +1073,7 @@ groups:
 
 ```yaml
 groups:
-- local_id: 7172
+- local_id: '7172'
   global_uri: https://www.bs.ch/regierungsrat/staatskanzlei
   label:
   - value: Staatskanzlei Basel-Stadt
@@ -1085,11 +1085,11 @@ groups:
       language: de
   spatial: https://ld.admin.ch/canton/12
   parent_groups:
-  - local_id: 1300
+  - local_id: '1300'
     global_uri: https://www.regierungsrat.bs.ch/
     label: Regierungsrat Basel-Stadt
 
-- local_id: 1300
+- local_id: '1300'
   global_uri: https://www.regierungsrat.bs.ch/
   label:
   - value: Regierungsrat Basel-Stadt
@@ -1106,7 +1106,7 @@ groups:
 
 ```yaml
 groups:
-- local_id: 6627
+- local_id: '6627'
   global_uri: https://www.parlament.ch/de/organe/gruppen/konsumenteninformation-und-schutz
   label:
   - value: Konsumenteninformation und -schutz
@@ -1137,7 +1137,7 @@ groups:
     address_uri: https://geo.ld.admin.ch/location/address/101009806
     street_address: Fédération romande des consommateurs, Rue de Genève 17, case postale
       585
-    postal_code: '1001'
+    postal_code: 1001
     postal_locality: Lausanne
     country: CH
   group_type:
@@ -1150,14 +1150,14 @@ groups:
     - value: Gruppo d'interesse
       language: it
   spatial: https://ld.admin.ch/country/CHE
-  valid_from: 2012-01-01
+  valid_from: '2012-01-01'
 
 ```
 #### Example Group: Parliamentary group referencing the parliament it belongs to
 
 ```yaml
 groups:
-- local_id: 1266
+- local_id: '1266'
   global_uri: https://grosserrat.bs.ch/gremien/parteien-und-fraktionen/mitte-evp
   label:
   - value: Die Mitte / Evangelische Volkspartei
@@ -1169,7 +1169,7 @@ groups:
       language: de
   spatial: https://ld.admin.ch/canton/12
   parent_groups:
-  - local_id: 33
+  - local_id: '33'
     global_uri: https://www.grosserrat.bs.ch/
     label: Grosser Rat Basel-Stadt
 
@@ -1178,7 +1178,7 @@ groups:
 
 ```yaml
 groups:
-- local_id: 5000
+- local_id: '5000'
   global_uri: https://www.fr.ch/parlinfo/app/organizations/a1acb0c030d54b3baed840fe8bbed6b5
   label:
   - value: Freiburger Delegation IPK strafrechtliche Einschliessung
@@ -1214,14 +1214,14 @@ groups:
     - value: Délégation
       language: fr
   spatial: https://ld.admin.ch/canton/10
-  valid_from: 2007-12-12
+  valid_from: '2007-12-12'
 
 ```
 #### Example Group: Committee referencing its cantonal council
 
 ```yaml
 groups:
-- local_id: 3
+- local_id: '3'
   global_uri: >-
     https://ar.ch/kantonsrat/kommissionen/staendige-kommissionen-des-kantonsrates/geschaeftspruefungskommission/
   label:
@@ -1237,11 +1237,11 @@ groups:
       language: de
   spatial: https://ld.admin.ch/canton/15
   parent_groups:
-  - local_id: 34
+  - local_id: '34'
     global_uri: https://www.ar.ch/kantonsrat/
     label: Kantonsrat Appenzell Ausserrhoden
 
-- local_id: 34
+- local_id: '34'
   global_uri: https://www.ar.ch/kantonsrat/
   label:
   - value: Kantonsrat Appenzell Ausserrhoden
@@ -1292,7 +1292,7 @@ groups:
 
 ```yaml
 groups:
-- local_id: 700
+- local_id: '700'
   global_uri: >-
     https://www.stadt.sg.ch/home/verwaltung-politik/demokratie-politik/stadtparlament.html
   label:
@@ -1522,11 +1522,11 @@ _A membership relationship between a person and a group, representing formal aff
 memberships:
 - global_uri: act:ms_jans_grossrat_bs
   person_reference:
-    local_id: 4032
+    local_id: '4032'
     global_uri: https://www.admin.ch/de/beat-jans
     label: Beat Jans
   group_reference:
-    local_id: 33
+    local_id: '33'
     global_uri: https://www.grosserrat.bs.ch/
     label: Grosser Rat Basel-Stadt
   electoral_district:
@@ -1537,8 +1537,8 @@ memberships:
   role_type:
     role_type_enum: member
   authorized_to_vote: true
-  valid_from: 2001-02-07
-  valid_through: 2011-04-30
+  valid_from: '2001-02-07'
+  valid_through: '2011-04-30'
   is_active: false
 
 ```
@@ -1548,7 +1548,7 @@ memberships:
 memberships:
 - global_uri: act:ms_jans_fraktion_sp_bs
   person_reference:
-    local_id: 4032
+    local_id: '4032'
     global_uri: https://www.admin.ch/de/beat-jans
     label: Beat Jans
   group_reference:
@@ -1557,8 +1557,8 @@ memberships:
   role_type:
     role_type_enum: member
   authorized_to_vote: true
-  valid_from: 2001-02-07
-  valid_through: 2011-04-30
+  valid_from: '2001-02-07'
+  valid_through: '2011-04-30'
   is_active: false
 
 ```
@@ -1568,7 +1568,7 @@ memberships:
 memberships:
 - global_uri: act:ms_jans_nationalrat
   person_reference:
-    local_id: 4032
+    local_id: '4032'
     global_uri: https://www.admin.ch/de/beat-jans
     label: Beat Jans
   group_reference:
@@ -1587,8 +1587,8 @@ memberships:
     - value: Membro
       language: it
   authorized_to_vote: true
-  valid_from: 2010-05-31
-  valid_through: 2011-12-04
+  valid_from: '2010-05-31'
+  valid_through: '2011-12-04'
   is_active: false
 
 ```
@@ -1598,7 +1598,7 @@ memberships:
 memberships:
 - global_uri: act:ms_jans_bundesrat
   person_reference:
-    local_id: 4032
+    local_id: '4032'
     global_uri: https://www.admin.ch/de/beat-jans
     label: Beat Jans
   group_reference:
@@ -1607,7 +1607,7 @@ memberships:
   role_type:
     role_type_enum: member
   authorized_to_vote: true
-  valid_from: 2024-01-01
+  valid_from: '2024-01-01'
   is_active: true
 
 ```
@@ -1617,7 +1617,7 @@ memberships:
 memberships:
 - global_uri: act:ms_jans_partei_sp
   person_reference:
-    local_id: 4032
+    local_id: '4032'
     global_uri: https://www.admin.ch/de/beat-jans
     label: Beat Jans
   group_reference:
@@ -1634,7 +1634,7 @@ memberships:
 memberships:
 - global_uri: act:ms_jans_wak_bs
   person_reference:
-    local_id: 4032
+    local_id: '4032'
     global_uri: https://www.admin.ch/de/beat-jans
     label: Beat Jans
   group_reference:
@@ -1643,8 +1643,8 @@ memberships:
   role_type:
     role_type_enum: member
   authorized_to_vote: true
-  valid_from: 2003-02-12
-  valid_through: 2011-04-30
+  valid_from: '2003-02-12'
+  valid_through: '2011-04-30'
   is_active: false
 
 ```
@@ -1654,11 +1654,11 @@ memberships:
 memberships:
 - global_uri: act:ms_jans_regierungsrat_bs
   person_reference:
-    local_id: 4032
+    local_id: '4032'
     global_uri: https://www.admin.ch/de/beat-jans
     label: Beat Jans
   group_reference:
-    local_id: 1300
+    local_id: '1300'
     global_uri: https://www.regierungsrat.bs.ch/
     label: Regierungsrat Basel-Stadt
   role_type:
@@ -1667,8 +1667,8 @@ memberships:
     - value: Regierungspräsident
       language: de
   authorized_to_vote: true
-  valid_from: 2021-02-03
-  valid_through: 2023-12-31
+  valid_from: '2021-02-03'
+  valid_through: '2023-12-31'
   is_active: false
 
 ```
@@ -1678,7 +1678,7 @@ memberships:
 memberships:
 - global_uri: act:ms_jans_ejpd
   person_reference:
-    local_id: 4032
+    local_id: '4032'
     global_uri: https://www.admin.ch/de/beat-jans
     label: Beat Jans
   group_reference:
@@ -1689,7 +1689,7 @@ memberships:
     role_label:
     - value: Departementsvorsteher
       language: de
-  valid_from: 2024-01-01
+  valid_from: '2024-01-01'
   is_active: true
 
 ```
@@ -2004,7 +2004,7 @@ interest_links:
 interest_links:
 - global_uri: act:il_beretta_001
   person_reference:
-    local_id: 1269
+    local_id: '1269'
     global_uri: >-
       https://www4.ti.ch/poteri/gc/parlamento/composizione-del-parlamento/composizione-nelle-ultime-legislature/dettaglio-deputati/?user_gcparlamento_pi3%5BcanID%5D=1269
     label: Gerri Beretta-Piccoli
@@ -2574,7 +2574,7 @@ addresses:
   address_uri: https://geo.ld.admin.ch/location/address/101009806
   street_address: Fédération romande des consommateurs, Rue de Genève 17, case postale
     585
-  postal_code: '1001'
+  postal_code: 1001
   postal_locality: Lausanne
   country: CH
 

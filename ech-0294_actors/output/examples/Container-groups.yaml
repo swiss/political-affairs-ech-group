@@ -18,7 +18,7 @@ groups:
   # parlamentarischen Gruppen nur gesammelt in einem PDF und vergibt je Gruppe
   # keine eigene Adresse. So saehe ein eindeutiger Identifikator in ihrem
   # Namensraum aus; das Sammel-PDF steht als `landing_page`.
-  - local_id: 6627
+  - local_id: "6627"
     global_uri: https://www.parlament.ch/de/organe/gruppen/konsumenteninformation-und-schutz
     label:
       - value: Konsumenteninformation und -schutz
@@ -48,7 +48,7 @@ groups:
       - address_type: businessAddress
         address_uri: https://geo.ld.admin.ch/location/address/101009806
         street_address: Fédération romande des consommateurs, Rue de Genève 17, case postale 585
-        postal_code: "1001"
+        postal_code: 1001
         postal_locality: Lausanne
         country: CH
     group_type:
@@ -61,8 +61,7 @@ groups:
         - value: Gruppo d'interesse
           language: it
     spatial: https://ld.admin.ch/country/CHE
-    valid_from: 2012-01-01
-
+    valid_from: "2012-01-01"
   # Zivilgesellschaftliche Organisation — sie führt das Sekretariat der
   # vorangehenden parlamentarischen Gruppe. Anders als parlamentarische Organe
   # ist sie eine im Handelsregister eingetragene juristische Person und trägt
@@ -85,7 +84,7 @@ groups:
     spatial: https://ld.admin.ch/canton/22
 
   # Gemeindeparlament — `spatial` verweist auf die BFS-Gemeindenummer
-  - local_id: 700
+  - local_id: "700"
     global_uri: https://www.stadt.sg.ch/home/verwaltung-politik/demokratie-politik/stadtparlament.html
     label:
       - value: Stadtparlament St. Gallen
@@ -133,7 +132,7 @@ groups:
 
   # Kantonsparlament — dient den beiden folgenden Einträgen als übergeordnete
   # Gruppe (`parent_groups`).
-  - local_id: 33
+  - local_id: "33"
     global_uri: https://www.grosserrat.bs.ch/
     label:
       - value: Grosser Rat Basel-Stadt
@@ -149,7 +148,7 @@ groups:
   # Stabsstelle. Das Paar zeigt, dass `council_secretariat` nicht auf das
   # Parlament beschränkt ist: Die Staatskanzlei bedient die Exekutive, die
   # Parlamentsdienste die Legislative — derselbe Typ, verschiedene Räte.
-  - local_id: 1300
+  - local_id: "1300"
     global_uri: https://www.regierungsrat.bs.ch/
     label:
       - value: Regierungsrat Basel-Stadt
@@ -161,7 +160,7 @@ groups:
           language: de
     spatial: https://ld.admin.ch/canton/12
 
-  - local_id: 7172
+  - local_id: "7172"
     global_uri: https://www.bs.ch/regierungsrat/staatskanzlei
     label:
       - value: Staatskanzlei Basel-Stadt
@@ -173,7 +172,7 @@ groups:
           language: de
     spatial: https://ld.admin.ch/canton/12
     parent_groups:
-      - local_id: 1300
+      - local_id: "1300"
         global_uri: https://www.regierungsrat.bs.ch/
         label: Regierungsrat Basel-Stadt
 
@@ -210,7 +209,7 @@ groups:
   # Über-/Unterordnung und darum kein `parent_groups`-Verweis. Diese Beziehung
   # bildet der Standard bewusst nicht ab; hier benennt sie einzig der Name der
   # Fraktion.
-  - local_id: 1266
+  - local_id: "1266"
     global_uri: https://grosserrat.bs.ch/gremien/parteien-und-fraktionen/mitte-evp
     label:
       - value: Die Mitte / Evangelische Volkspartei
@@ -222,12 +221,12 @@ groups:
           language: de
     spatial: https://ld.admin.ch/canton/12
     parent_groups:
-      - local_id: 33
+      - local_id: "33"
         global_uri: https://www.grosserrat.bs.ch/
         label: Grosser Rat Basel-Stadt
 
   # Kantonsparlament — übergeordnete Gruppe der folgenden Kommission
-  - local_id: 34
+  - local_id: "34"
     global_uri: https://www.ar.ch/kantonsrat/
     label:
       - value: Kantonsrat Appenzell Ausserrhoden
@@ -242,7 +241,7 @@ groups:
   # Ständige Kommission mit gebräuchlicher Abkürzung. Erst der Verweis auf den
   # Kantonsrat macht sichtbar, welchem Rat sie zugehört — der Typ allein sagt
   # das nicht.
-  - local_id: 3
+  - local_id: "3"
     global_uri: https://ar.ch/kantonsrat/kommissionen/staendige-kommissionen-des-kantonsrates/geschaeftspruefungskommission/
     label:
       - value: Geschäftsprüfungskommission
@@ -257,12 +256,12 @@ groups:
           language: de
     spatial: https://ld.admin.ch/canton/15
     parent_groups:
-      - local_id: 34
+      - local_id: "34"
         global_uri: https://www.ar.ch/kantonsrat/
         label: Kantonsrat Appenzell Ausserrhoden
 
   # Ratsbüro
-  - local_id: 50
+  - local_id: "50"
     global_uri: https://grosserrat.bs.ch/gremien/praesidium-und-buero
     label:
       - value: Büro des Grossen Rates
@@ -274,12 +273,12 @@ groups:
           language: de
     spatial: https://ld.admin.ch/canton/12
     parent_groups:
-      - local_id: 33
+      - local_id: "33"
         global_uri: https://www.grosserrat.bs.ch/
         label: Grosser Rat Basel-Stadt
 
   # Delegation in ein interkantonales Gremium
-  - local_id: 5000
+  - local_id: "5000"
     global_uri: https://www.fr.ch/parlinfo/app/organizations/a1acb0c030d54b3baed840fe8bbed6b5
     label:
       - value: Freiburger Delegation IPK strafrechtliche Einschliessung
@@ -315,4 +314,4 @@ groups:
         - value: Délégation
           language: fr
     spatial: https://ld.admin.ch/canton/10
-    valid_from: 2007-12-12
+    valid_from: "2007-12-12"

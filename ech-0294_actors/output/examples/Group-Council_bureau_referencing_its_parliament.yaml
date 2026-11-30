@@ -1,5 +1,5 @@
 groups:
-- local_id: 50
+- local_id: '50'
   global_uri: https://grosserrat.bs.ch/gremien/praesidium-und-buero
   label:
   - value: Büro des Grossen Rates
@@ -11,11 +11,11 @@ groups:
       language: de
   spatial: https://ld.admin.ch/canton/12
   parent_groups:
-  - local_id: 33
+  - local_id: '33'
     global_uri: https://www.grosserrat.bs.ch/
     label: Grosser Rat Basel-Stadt
 
-- local_id: 33
+- local_id: '33'
   global_uri: https://www.grosserrat.bs.ch/
   label:
   - value: Grosser Rat Basel-Stadt

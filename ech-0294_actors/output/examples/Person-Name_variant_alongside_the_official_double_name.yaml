@@ -1,5 +1,5 @@
 persons:
-- local_id: 280958
+- local_id: '280958'
   global_uri: https://parlament.winterthur.ch/behoerdenmitglieder/280958
   label: Cristina Bozzi-Brunel
   names:

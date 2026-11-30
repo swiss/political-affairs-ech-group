@@ -94,7 +94,7 @@ groups:
 
 ```yaml
 groups:
-- local_id: 50
+- local_id: '50'
   global_uri: https://grosserrat.bs.ch/gremien/praesidium-und-buero
   label:
   - value: Büro des Grossen Rates
@@ -106,11 +106,11 @@ groups:
       language: de
   spatial: https://ld.admin.ch/canton/12
   parent_groups:
-  - local_id: 33
+  - local_id: '33'
     global_uri: https://www.grosserrat.bs.ch/
     label: Grosser Rat Basel-Stadt
 
-- local_id: 33
+- local_id: '33'
   global_uri: https://www.grosserrat.bs.ch/
   label:
   - value: Grosser Rat Basel-Stadt
@@ -148,7 +148,7 @@ groups:
 
 ```yaml
 groups:
-- local_id: 7172
+- local_id: '7172'
   global_uri: https://www.bs.ch/regierungsrat/staatskanzlei
   label:
   - value: Staatskanzlei Basel-Stadt
@@ -160,11 +160,11 @@ groups:
       language: de
   spatial: https://ld.admin.ch/canton/12
   parent_groups:
-  - local_id: 1300
+  - local_id: '1300'
     global_uri: https://www.regierungsrat.bs.ch/
     label: Regierungsrat Basel-Stadt
 
-- local_id: 1300
+- local_id: '1300'
   global_uri: https://www.regierungsrat.bs.ch/
   label:
   - value: Regierungsrat Basel-Stadt
@@ -181,7 +181,7 @@ groups:
 
 ```yaml
 groups:
-- local_id: 6627
+- local_id: '6627'
   global_uri: https://www.parlament.ch/de/organe/gruppen/konsumenteninformation-und-schutz
   label:
   - value: Konsumenteninformation und -schutz
@@ -212,7 +212,7 @@ groups:
     address_uri: https://geo.ld.admin.ch/location/address/101009806
     street_address: Fédération romande des consommateurs, Rue de Genève 17, case postale
       585
-    postal_code: '1001'
+    postal_code: 1001
     postal_locality: Lausanne
     country: CH
   group_type:
@@ -225,14 +225,14 @@ groups:
     - value: Gruppo d'interesse
       language: it
   spatial: https://ld.admin.ch/country/CHE
-  valid_from: 2012-01-01
+  valid_from: '2012-01-01'
 
 ```
 #### Exemple Group : Parliamentary group referencing the parliament it belongs to
 
 ```yaml
 groups:
-- local_id: 1266
+- local_id: '1266'
   global_uri: https://grosserrat.bs.ch/gremien/parteien-und-fraktionen/mitte-evp
   label:
   - value: Die Mitte / Evangelische Volkspartei
@@ -244,7 +244,7 @@ groups:
       language: de
   spatial: https://ld.admin.ch/canton/12
   parent_groups:
-  - local_id: 33
+  - local_id: '33'
     global_uri: https://www.grosserrat.bs.ch/
     label: Grosser Rat Basel-Stadt
 
@@ -253,7 +253,7 @@ groups:
 
 ```yaml
 groups:
-- local_id: 5000
+- local_id: '5000'
   global_uri: https://www.fr.ch/parlinfo/app/organizations/a1acb0c030d54b3baed840fe8bbed6b5
   label:
   - value: Freiburger Delegation IPK strafrechtliche Einschliessung
@@ -289,14 +289,14 @@ groups:
     - value: Délégation
       language: fr
   spatial: https://ld.admin.ch/canton/10
-  valid_from: 2007-12-12
+  valid_from: '2007-12-12'
 
 ```
 #### Exemple Group : Committee referencing its cantonal council
 
 ```yaml
 groups:
-- local_id: 3
+- local_id: '3'
   global_uri: >-
     https://ar.ch/kantonsrat/kommissionen/staendige-kommissionen-des-kantonsrates/geschaeftspruefungskommission/
   label:
@@ -312,11 +312,11 @@ groups:
       language: de
   spatial: https://ld.admin.ch/canton/15
   parent_groups:
-  - local_id: 34
+  - local_id: '34'
     global_uri: https://www.ar.ch/kantonsrat/
     label: Kantonsrat Appenzell Ausserrhoden
 
-- local_id: 34
+- local_id: '34'
   global_uri: https://www.ar.ch/kantonsrat/
   label:
   - value: Kantonsrat Appenzell Ausserrhoden
@@ -367,7 +367,7 @@ groups:
 
 ```yaml
 groups:
-- local_id: 700
+- local_id: '700'
   global_uri: >-
     https://www.stadt.sg.ch/home/verwaltung-politik/demokratie-politik/stadtparlament.html
   label:

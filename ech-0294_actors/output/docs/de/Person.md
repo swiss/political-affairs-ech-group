@@ -68,7 +68,7 @@ _Eine Person mit Identifikatoren, Namen, Adressen, Staatsbürgerschaften und Ber
 
 ```yaml
 persons:
-- local_id: 6370
+- local_id: '6370'
   global_uri: https://www.ur.ch/behoerdenmitglieder/6370
   label: Alois Arnold (1965)
   birth_year: 1965
@@ -83,7 +83,7 @@ persons:
 
 ```yaml
 persons:
-- local_id: 6447
+- local_id: '6447'
   global_uri: https://www.ur.ch/behoerdenmitglieder/6447
   label: Alois Arnold (1981)
   birth_year: 1981
@@ -98,7 +98,7 @@ persons:
 
 ```yaml
 persons:
-- local_id: 280958
+- local_id: '280958'
   global_uri: https://parlament.winterthur.ch/behoerdenmitglieder/280958
   label: Cristina Bozzi-Brunel
   names:
@@ -114,7 +114,7 @@ persons:
 
 ```yaml
 persons:
-- local_id: 1269
+- local_id: '1269'
   global_uri: >-
     https://www4.ti.ch/poteri/gc/parlamento/composizione-del-parlamento/composizione-nelle-ultime-legislature/dettaglio-deputati/?user_gcparlamento_pi3%5BcanID%5D=1269
   label: Gerri Beretta-Piccoli
@@ -131,20 +131,20 @@ persons:
 
 ```yaml
 persons:
-- local_id: 4032
+- local_id: '4032'
   global_uri: https://www.admin.ch/de/beat-jans
   wikidata_uri: http://www.wikidata.org/entity/Q813067
   label: Beat Jans
   label_long: Beat Jans, dipl. nat. ETH
   birth_year: 1964
-  birth_date: 1964-07-12
+  birth_date: '1964-07-12'
   picture: https://commons.wikimedia.org/wiki/File:Beat_Jans_(2026)_(cropped).jpg
   names:
   - name_type: PersonFirstName
     value: Beat
   - name_type: PersonOfficialName
     value: Jans
-    valid_from: 1964-07-12
+    valid_from: '1964-07-12'
   addresses:
   - address_type: businessAddress
     postal_locality: Basel-Stadt
@@ -154,17 +154,17 @@ persons:
     is_native: true
   citizenships:
   - country: CH
-    valid_from: 1964-07-12
+    valid_from: '1964-07-12'
   genders:
   - gender_code: male
-    valid_from: 1964-07-12
+    valid_from: '1964-07-12'
   occupations:
   - label:
     - value: Politiker
       language: de
     - value: Politicien
       language: fr
-    valid_from: 1964-01-01
+    valid_from: '1964-01-01'
     is_active: true
   trainings:
   - training_type: '3223'
