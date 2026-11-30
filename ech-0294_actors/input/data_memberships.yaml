@@ -34,11 +34,11 @@ memberships:
   # Stelle; so sähe ein eindeutiger Identifikator des Wahlkreises dort aus.
   - global_uri: act:ms_jans_grossrat_bs
     person_reference:
-      local_id: 4032
+      local_id: "4032"
       global_uri: https://www.admin.ch/de/beat-jans
       label: Beat Jans
     group_reference:
-      local_id: 33
+      local_id: "33"
       global_uri: https://www.grosserrat.bs.ch/
       label: Grosser Rat Basel-Stadt
     electoral_district:
@@ -49,8 +49,8 @@ memberships:
     role_type:
       role_type_enum: member
     authorized_to_vote: true
-    valid_from: 2001-02-07
-    valid_through: 2011-04-30
+    valid_from: "2001-02-07"
+    valid_through: "2011-04-30"
     is_active: false
 
   # Fraktionsmitgliedschaft parallel zum Ratsmandat, mit derselben Dauer. Sie
@@ -61,7 +61,7 @@ memberships:
   # bezeichnet.
   - global_uri: act:ms_jans_fraktion_sp_bs
     person_reference:
-      local_id: 4032
+      local_id: "4032"
       global_uri: https://www.admin.ch/de/beat-jans
       label: Beat Jans
     group_reference:
@@ -70,8 +70,8 @@ memberships:
     role_type:
       role_type_enum: member
     authorized_to_vote: true
-    valid_from: 2001-02-07
-    valid_through: 2011-04-30
+    valid_from: "2001-02-07"
+    valid_through: "2011-04-30"
     is_active: false
 
   # Kommissionsmitgliedschaft: dritte gleichzeitige Mitgliedschaft derselben
@@ -80,7 +80,7 @@ memberships:
   # ebenfalls, und nur ihre Verbindung ist befristet.
   - global_uri: act:ms_jans_wak_bs
     person_reference:
-      local_id: 4032
+      local_id: "4032"
       global_uri: https://www.admin.ch/de/beat-jans
       label: Beat Jans
     group_reference:
@@ -89,8 +89,8 @@ memberships:
     role_type:
       role_type_enum: member
     authorized_to_vote: true
-    valid_from: 2003-02-12
-    valid_through: 2011-04-30
+    valid_from: "2003-02-12"
+    valid_through: "2011-04-30"
     is_active: false
 
   # Eidgenössisches Mandat derselben Person, zeitlich überlappend mit dem
@@ -106,7 +106,7 @@ memberships:
   # verteilt auf vier solche Einträge.
   - global_uri: act:ms_jans_nationalrat
     person_reference:
-      local_id: 4032
+      local_id: "4032"
       global_uri: https://www.admin.ch/de/beat-jans
       label: Beat Jans
     group_reference:
@@ -125,8 +125,8 @@ memberships:
         - value: Membro
           language: it
     authorized_to_vote: true
-    valid_from: 2010-05-31
-    valid_through: 2011-12-04
+    valid_from: "2010-05-31"
+    valid_through: "2011-12-04"
     is_active: false
 
   # Exekutivmandat, ebenfalls in dieser Lieferung auflösbar (Regierungsrat
@@ -136,11 +136,11 @@ memberships:
   # Gesamtkanton gewählt.
   - global_uri: act:ms_jans_regierungsrat_bs
     person_reference:
-      local_id: 4032
+      local_id: "4032"
       global_uri: https://www.admin.ch/de/beat-jans
       label: Beat Jans
     group_reference:
-      local_id: 1300
+      local_id: "1300"
       global_uri: https://www.regierungsrat.bs.ch/
       label: Regierungsrat Basel-Stadt
     role_type:
@@ -149,8 +149,8 @@ memberships:
         - value: Regierungspräsident
           language: de
     authorized_to_vote: true
-    valid_from: 2021-02-03
-    valid_through: 2023-12-31
+    valid_from: "2021-02-03"
+    valid_through: "2023-12-31"
     is_active: false
 
   # Parteimitgliedschaft. Sie ist von der Fraktionsmitgliedschaft getrennt
@@ -160,7 +160,7 @@ memberships:
   # `valid_from`/`valid_through` abgeleitet.
   - global_uri: act:ms_jans_partei_sp
     person_reference:
-      local_id: 4032
+      local_id: "4032"
       global_uri: https://www.admin.ch/de/beat-jans
       label: Beat Jans
     group_reference:
@@ -176,7 +176,7 @@ memberships:
   # Mitglieds ist keine Wahlkreiszuteilung.
   - global_uri: act:ms_jans_bundesrat
     person_reference:
-      local_id: 4032
+      local_id: "4032"
       global_uri: https://www.admin.ch/de/beat-jans
       label: Beat Jans
     group_reference:
@@ -185,7 +185,7 @@ memberships:
     role_type:
       role_type_enum: member
     authorized_to_vote: true
-    valid_from: 2024-01-01
+    valid_from: "2024-01-01"
     is_active: true
 
   # Die Departementsleitung ist eine eigene Mitgliedschaft, nicht ein Merkmal
@@ -195,7 +195,7 @@ memberships:
   # und die Bezeichnung muss im `role_label` stehen.
   - global_uri: act:ms_jans_ejpd
     person_reference:
-      local_id: 4032
+      local_id: "4032"
       global_uri: https://www.admin.ch/de/beat-jans
       label: Beat Jans
     group_reference:
@@ -206,5 +206,5 @@ memberships:
       role_label:
         - value: Departementsvorsteher
           language: de
-    valid_from: 2024-01-01
+    valid_from: "2024-01-01"
     is_active: true
