@@ -27,6 +27,8 @@ prefixes:
   linkml: https://w3id.org/linkml/
   chpaf: https://ch.paf.link/
   aff: https://ch.paf.link/schema/affairs/
+  ops: https://ch.paf.link/schema/operations/
+  actor: https://ld.ech.ch/schema/0294/actors/
 imports:
   - linkml:types
   - ../../ech-0292_meta/input/schema_common
