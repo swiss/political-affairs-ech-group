@@ -211,38 +211,48 @@ classes:
       - council
       - committee_decision
       - spokesperson
-      - meeting_refs
+      - meeting_references
 
   PlenaryDebate:
     description: |
-      [en] Treatment in the council (Behandlung im Rat). Contains the
-      chronologically ordered debate events (speeches, propositions,
-      votes).
-      [de] Behandlung im Rat. Enthält die chronologisch geordneten
-      Debatten-Ereignisse (Reden, Anträge, Abstimmungen).
+      [en] Treatment in the council (Behandlung im Rat). References the
+      agenda item and meeting (eCH-0293) in which the affair was dealt
+      with and contains the chronologically ordered debate events
+      (speeches, propositions, votes).
+      [de] Behandlung im Rat. Verweist auf das Traktandum und die Sitzung
+      (eCH-0293), in denen das Geschäft behandelt wurde, und enthält die
+      chronologisch geordneten Debatten-Ereignisse (Reden, Anträge,
+      Abstimmungen).
     mixins:
       - IsProcessStep
     slots:
       - council
       - debate_type
-      - meeting_ref
+      - meeting_reference
+      - agenda_item_reference
       - debate_events
 
   PlenaryDebateEvent:
     description: |
       [en] A single event within a plenary debate: a speech, a
-      proposition, or a vote — with sequence and timestamp.
+      proposition, or a vote — with sequence and timestamp. Speeches and
+      votes are not described here but referenced (with date and time);
+      their content (speech text, vote counts, individual votes) is
+      defined in eCH-0293.
       [de] Ein einzelnes Ereignis innerhalb einer plenaren Debatte: eine
       Rede, ein Antrag oder eine Abstimmung — mit Reihenfolge und
-      Zeitstempel.
+      Zeitstempel. Wortmeldungen und Abstimmungen werden hier nicht
+      beschrieben, sondern (mit Datum und Uhrzeit) referenziert; ihr
+      Inhalt (Redetext, Stimmenzahlen, Einzelstimmen) ist in eCH-0293
+      definiert.
     mixins:
       - HasIdentification
     slots:
       - sequence_number
       - event_type
-      - speech
+      - speech_reference
       - proposition
-      - vote
+      - voting_reference
       - timestamp
       - deadline
 
@@ -335,42 +345,6 @@ classes:
       - excused
       - discussed_affairs
 
-  Vote:
-    description: |
-      [en] A formal vote in the plenary, including semantics, counts and
-      optional named (roll-call) individual votes.
-      [de] Eine formelle Abstimmung im Plenum, inklusive Semantik,
-      Stimmenzahlen und optional namentlichen Einzelstimmen.
-    mixins:
-      - HasIdentification
-    slots:
-      - vote_registration_number
-      - vote_type
-      - text
-      - vote_outcome
-      - vote_meaning_yes
-      - vote_meaning_no
-      - count_yes
-      - count_no
-      - count_abstain
-      - count_excused
-      - count_not_present
-      - named_votes
-    slot_usage:
-      text:
-        range: TextBlock
-        inlined: true
-
-  NamedVote:
-    description: |
-      [en] An individual vote cast by a named person in a roll-call vote.
-      [de] Eine Einzelstimme einer namentlich genannten Person bei einer
-      namentlichen Abstimmung.
-    slots:
-      - voter
-      - individual_vote
-      - remark
-
   Proposition:
     description: |
       [en] A formal proposition (motion to accept, reject, or amend)
@@ -380,19 +354,6 @@ classes:
     slots:
       - proposer
       - proposition_type
-      - text
-    slot_usage:
-      text:
-        range: TextBlock
-        inlined: true
-
-  Speech:
-    description: |
-      [en] A speech or statement made during a plenary debate.
-      [de] Eine Wortmeldung während einer plenaren Debatte.
-    slots:
-      - speaker
-      - debate_role
       - text
     slot_usage:
       text:
@@ -665,11 +626,11 @@ slots:
   reasoning_in_council:
     slot_uri: aff:reasoningInCouncil
     description: |
-      [en] Optional reference to the speech in council where the affair
-      was orally substantiated.
-      [de] Optionaler Verweis auf die Rede im Rat, in der das Geschäft
-      mündlich begründet wurde.
-    range: PlenaryDebate
+      [en] Optional reference to the speech in council (eCH-0293) in which
+      the affair was orally substantiated.
+      [de] Optionaler Verweis auf die Wortmeldung im Rat (eCH-0293), in der
+      das Geschäft mündlich begründet wurde.
+    range: SpeechReference
     inlined: true
 
   # ---- Validation step --------------------------------------------
@@ -787,23 +748,16 @@ slots:
     range: Person
     inlined: true
 
-  meeting_refs:
-    slot_uri: aff:meetingRef
+  meeting_references:
+    slot_uri: aff:meetingReference
     description: |
-      [en] References to committee meetings (link to ech-0293 operations
-      meetings).
-      [de] Verweise auf Kommissionssitzungen (Link zu ech-0293
-      Operations-Sitzungen).
-    range: uriorcurie
+      [en] References to the committee meetings (eCH-0293) in which the
+      affair was deliberated, each with date and time.
+      [de] Verweise auf die Kommissionssitzungen (eCH-0293), in denen das
+      Geschäft beraten wurde, je mit Datum und Uhrzeit.
+    range: MeetingReference
     multivalued: true
-
-  meeting_ref:
-    slot_uri: aff:meetingRef
-    description: |
-      [en] Reference to a single meeting (link to ech-0293 operations).
-      [de] Verweis auf eine einzelne Sitzung (Link zu ech-0293
-      Operations).
-    range: uriorcurie
+    inlined_as_list: true
 
   # ---- Plenary debate ---------------------------------------------
 
@@ -837,14 +791,6 @@ slots:
       [de] Art des Debatten-Ereignisses (Rede, Antrag, Abstimmung).
     range: PlenaryDebateEventTypeEnum
 
-  speech:
-    slot_uri: aff:speech
-    description: |
-      [en] The speech, if this event is a speech.
-      [de] Die Rede, falls dieses Ereignis eine Rede ist.
-    range: Speech
-    inlined: true
-
   proposition:
     slot_uri: aff:proposition
     description: |
@@ -853,15 +799,6 @@ slots:
       [de] Der Antrag, falls dieses Ereignis einen formellen Antrag oder
       Änderungs­antrag betrifft.
     range: Proposition
-    inlined: true
-
-  vote:
-    slot_uri: aff:vote
-    description: |
-      [en] The vote, if this event is or follows with a vote.
-      [de] Die Abstimmung, falls dieses Ereignis eine Abstimmung ist
-      oder einer folgt.
-    range: Vote
     inlined: true
 
   timestamp:
@@ -1060,107 +997,7 @@ slots:
     range: uriorcurie
     multivalued: true
 
-  # ---- Vote --------------------------------------------------------
-
-  vote_registration_number:
-    slot_uri: aff:voteRegistrationNumber
-    description: |
-      [en] Official ID/number of the vote (e.g., from the voting system).
-      [de] Offizielle ID/Nummer der Abstimmung (z. B. aus dem
-      Abstimmungs­system).
-
-  vote_type:
-    slot_uri: aff:voteType
-    description: |
-      [en] Type of vote (final, amendment, procedural, other).
-      [de] Art der Abstimmung (Schlussabstimmung, Änderungsantrag,
-      Verfahrens­frage, andere).
-    range: VoteTypeEnum
-
-  vote_outcome:
-    slot_uri: aff:voteOutcome
-    description: |
-      [en] Final outcome of the vote (adopted, rejected, etc.).
-      [de] Endgültiges Ergebnis der Abstimmung (angenommen, abgelehnt
-      usw.).
-    range: VoteOutcomeEnum
-
-  vote_meaning_yes:
-    slot_uri: aff:voteMeaningYes
-    description: |
-      [en] What a YES vote means in this context (e.g., "accept the
-      motion").
-      [de] Was eine JA-Stimme in diesem Kontext bedeutet (z. B.
-      "Motion annehmen").
-
-  vote_meaning_no:
-    slot_uri: aff:voteMeaningNo
-    description: |
-      [en] What a NO vote means in this context.
-      [de] Was eine NEIN-Stimme in diesem Kontext bedeutet.
-
-  count_yes:
-    slot_uri: aff:countYes
-    description: |
-      [en] Total number of YES votes.
-      [de] Gesamtzahl der JA-Stimmen.
-    range: integer
-
-  count_no:
-    slot_uri: aff:countNo
-    description: |
-      [en] Total number of NO votes.
-      [de] Gesamtzahl der NEIN-Stimmen.
-    range: integer
-
-  count_abstain:
-    slot_uri: aff:countAbstain
-    description: |
-      [en] Total number of abstentions.
-      [de] Gesamtzahl der Enthaltungen.
-    range: integer
-
-  count_excused:
-    slot_uri: aff:countExcused
-    description: |
-      [en] Total number of excused members.
-      [de] Gesamtzahl entschuldigter Mitglieder.
-    range: integer
-
-  count_not_present:
-    slot_uri: aff:countNotPresent
-    description: |
-      [en] Total number of members absent without excuse.
-      [de] Gesamtzahl unentschuldigt abwesender Mitglieder.
-    range: integer
-
-  named_votes:
-    slot_uri: aff:namedVote
-    description: |
-      [en] Individual votes in a named/roll-call procedure.
-      [de] Einzelstimmen in einer namentlichen Abstimmung.
-    range: NamedVote
-    multivalued: true
-    inlined_as_list: true
-
-  voter:
-    slot_uri: aff:voter
-    description: |
-      [en] The person casting the individual vote.
-      [de] Die Person, die die Einzelstimme abgibt.
-    range: Person
-    inlined: true
-
-  individual_vote:
-    slot_uri: aff:individualVote
-    description: |
-      [en] The vote cast (yes, no, abstain, excused, not_present).
-      [de] Die abgegebene Stimme (Ja, Nein, Enthaltung, entschuldigt,
-      abwesend).
-    range: IndividualVoteEnum
-    required: true
-
-  # ---- Proposition / Speech ---------------------------------------
+  # ---- Proposition -------------------------------------------------
 
   proposer:
     slot_uri: aff:proposer
@@ -1177,23 +1014,6 @@ slots:
       [en] Type of proposition (accept, reject, amend, etc.).
       [de] Art des Antrags (Annahme, Ablehnung, Änderung usw.).
     range: string
-
-  speaker:
-    slot_uri: aff:speaker
-    description: |
-      [en] The person speaking.
-      [de] Die sprechende Person.
-    range: Person
-    inlined: true
-
-  debate_role:
-    slot_uri: aff:debateRole
-    description: |
-      [en] The role in which the speaker speaks (MP, committee
-      spokesperson, etc.).
-      [de] Die Rolle, in der die Person spricht (MP, Kommissions­
-      sprecher:in usw.).
-    range: DebateRoleEnum
 
   # ---- TextBlock ---------------------------------------------------
 
@@ -1520,28 +1340,6 @@ enums:
           [en] No explicit recommendation provided.
           [de] Keine explizite Empfehlung abgegeben.
 
-  DebateRoleEnum:
-    description: |
-      [en] Role of a speaker in a plenary debate.
-      [de] Rolle einer sprechenden Person in einer plenaren Debatte.
-    permissible_values:
-      mp:
-        description: |
-          [en] Regular member of parliament.
-          [de] Reguläres Ratsmitglied.
-      committee_spokesperson:
-        description: |
-          [en] Speaking on behalf of a committee.
-          [de] Spricht im Namen einer Kommission.
-      parliamentary_group_representative:
-        description: |
-          [en] Speaking for a parliamentary group / faction.
-          [de] Spricht für eine Fraktion.
-      government_representative:
-        description: |
-          [en] Speaking as a member of the executive.
-          [de] Spricht als Mitglied der Exekutive.
-
   PlenaryDebateTypeEnum:
     description: |
       [en] Classification of debate type in the plenary.
@@ -1593,84 +1391,6 @@ enums:
         description: |
           [en] A vote taken in the plenary.
           [de] Eine Abstimmung im Plenum.
-
-  VoteTypeEnum:
-    description: |
-      [en] Type of plenary vote.
-      [de] Art einer plenaren Abstimmung.
-    permissible_values:
-      final:
-        description: |
-          [en] Final decision on the affair.
-          [de] Schlussabstimmung zum Geschäft.
-      amendment:
-        description: |
-          [en] Vote on a proposed amendment.
-          [de] Abstimmung über einen Änderungs­antrag.
-      procedural:
-        description: |
-          [en] Vote on process or rules.
-          [de] Abstimmung über Verfahren oder Geschäfts­ordnung.
-      other:
-        description: |
-          [en] Other type of vote.
-          [de] Andere Abstimmungsart.
-
-  VoteOutcomeEnum:
-    description: |
-      [en] Outcome of a vote.
-      [de] Ergebnis einer Abstimmung.
-    permissible_values:
-      adopted:
-        description: |
-          [en] The proposal was accepted.
-          [de] Der Antrag wurde angenommen.
-      rejected:
-        description: |
-          [en] The proposal was not accepted.
-          [de] Der Antrag wurde abgelehnt.
-      tied:
-        description: |
-          [en] The vote was tied.
-          [de] Die Abstimmung war unentschieden.
-      not_held:
-        description: |
-          [en] The vote was canceled or not held.
-          [de] Die Abstimmung wurde nicht durchgeführt.
-      invalid:
-        description: |
-          [en] The vote was ruled invalid.
-          [de] Die Abstimmung wurde als ungültig erklärt.
-      withdrawn:
-        description: |
-          [en] The proposal was withdrawn before the vote.
-          [de] Der Antrag wurde vor der Abstimmung zurückgezogen.
-
-  IndividualVoteEnum:
-    description: |
-      [en] An individual vote in a named/roll-call procedure.
-      [de] Eine Einzelstimme in einer namentlichen Abstimmung.
-    permissible_values:
-      "yes":
-        description: |
-          [en] Voted in favor.
-          [de] Ja-Stimme.
-      "no":
-        description: |
-          [en] Voted against.
-          [de] Nein-Stimme.
-      abstain:
-        description: |
-          [en] Abstained.
-          [de] Enthaltung.
-      excused:
-        description: |
-          [en] Officially excused.
-          [de] Offiziell entschuldigt.
-      not_present:
-        description: |
-          [en] Absent without excuse.
-          [de] Unentschuldigt abwesend.
 
   StatusEnum:
     description: |

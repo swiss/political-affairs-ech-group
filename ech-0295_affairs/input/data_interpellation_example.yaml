@@ -25,6 +25,10 @@ affairs:
       global_uri: aff:interpellation/24.demo/submission
       submission_date: "2024-03-04"
       date_begin_actual: "2024-03-04"
+      reasoning_in_council:
+        global_uri: ops:speech/CHE/nr/2024-06-12/12/1
+        label: "Demo MP (Interpellantin)"
+        datetime_actual: "2024-06-12T10:16:00+02:00"
 
       sponsorship:
         - actor:
@@ -61,6 +65,37 @@ affairs:
             text_type: response
             text_origin: original
             text_date: "2024-05-22"
+
+    plenary_debates:
+      - global_uri: aff:interpellation/24.demo/plenary/nr
+        date_begin_actual: "2024-06-12"
+        council: nationalrat
+        debate_type: beantwortung
+        # Traktandum und Sitzung werden nur referenziert (eCH-0293);
+        # Datum und Uhrzeit sind Teil der Referenz.
+        meeting_reference:
+          global_uri: ops:meeting/CHE/nr/2024-06-12
+          label: "Nationalrat, Sommersession 2024, 7. Sitzung"
+          datetime_actual: "2024-06-12T08:00:00+02:00"
+        agenda_item_reference:
+          global_uri: ops:agenda-item/CHE/nr/2024-06-12/12
+          label: "12. 24.DEMO Demo-Interpellation zur Verkehrslage"
+          datetime_actual: "2024-06-12T10:15:00+02:00"
+        debate_events:
+          - global_uri: aff:interpellation/24.demo/plenary/nr/event/1
+            sequence_number: 1
+            event_type: speech
+            speech_reference:
+              global_uri: ops:speech/CHE/nr/2024-06-12/12/1
+              label: "Demo MP (Interpellantin)"
+              datetime_actual: "2024-06-12T10:16:00+02:00"
+          - global_uri: aff:interpellation/24.demo/plenary/nr/event/2
+            sequence_number: 2
+            event_type: vote
+            voting_reference:
+              global_uri: ops:voting/CHE/nr/2024-06-12/12/1
+              label: "Antrag auf Diskussion"
+              datetime_actual: "2024-06-12T10:24:00+02:00"
 
     lifecycle_flags:
       - flag_date: "2024-03-04"

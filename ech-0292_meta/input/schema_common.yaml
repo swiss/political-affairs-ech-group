@@ -297,6 +297,113 @@ classes:
           global_uri:
             required: true
 
+  IsEventReference:
+    mixin: true
+    description: |
+      A mixin class for lightweight references to an event of parliamentary operations (eCH-0293): meeting, agenda item, voting or speech. Besides the identification of the referenced event it holds only its label and its date and time at time of linking. The content of the event itself (vote counts, individual votes, speech text etc.) is not repeated in the reference but remains in the standard that defines it.
+    annotations:
+      description_de: |
+        Eine Mixin-Klasse für Kurzreferenzen auf ein Ereignis des Ratsbetriebs (eCH-0293): Sitzung, Traktandum, Abstimmung oder Wortmeldung. Neben der Identifikation des referenzierten Ereignisses hält sie nur dessen Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung fest. Der Inhalt des Ereignisses selbst (Stimmenzahlen, Einzelstimmen, Redetext usw.) wird in der Referenz nicht wiederholt, sondern bleibt in dem Standard, der ihn definiert.
+      description_fr: |
+        Une classe mixin pour les références abrégées à un événement de l'activité parlementaire (eCH-0293) : séance, point de l'ordre du jour, vote ou intervention. Outre l'identification de l'événement référencé, elle ne retient que sa désignation ainsi que sa date et son heure au moment de la liaison. Le contenu de l'événement lui-même (nombre de voix, voix individuelles, texte de l'intervention, etc.) n'est pas repris dans la référence, mais reste dans le standard qui le définit.
+    slots:
+      - label
+      - datetime_actual
+    slot_usage:
+      label:
+        description: |
+          Short designation of the referenced event at time of linking (e.g. agenda item number and title, subject of the voting, speaker).
+        annotations:
+          description_de: |
+            Kurzbezeichnung des referenzierten Ereignisses zum Zeitpunkt der Verknüpfung (z.B. Traktandennummer und Titel, Abstimmungsgegenstand, sprechende Person).
+          description_fr: |
+            Désignation abrégée de l'événement référencé au moment de la liaison (p. ex. numéro et titre du point de l'ordre du jour, objet du vote, orateur ou oratrice).
+      datetime_actual:
+        description: |
+          Date and time at which the referenced event actually took place (for meetings and agenda items: their actual begin). Mandatory, so that a reference can be placed in time and ordered without resolving it.
+        annotations:
+          description_de: |
+            Datum und Uhrzeit, zu denen das referenzierte Ereignis tatsächlich stattfand (bei Sitzungen und Traktanden: deren tatsächlicher Beginn). Obligatorisch, damit eine Referenz ohne Auflösen zeitlich eingeordnet und sortiert werden kann.
+          description_fr: |
+            Date et heure auxquelles l'événement référencé a effectivement eu lieu (pour les séances et les points de l'ordre du jour : leur début effectif). Obligatoire, afin qu'une référence puisse être située dans le temps et triée sans devoir la résoudre.
+        required: true
+
+  MeetingReference:
+    description: |
+      Lightweight reference to a meeting (eCH-0293 Meeting) with its label and date and time at time of linking. The referenced meeting is identified by `local_id` or `global_uri`; at least one of the two is required.
+    annotations:
+      description_de: |
+        Kurzreferenz auf eine Sitzung (eCH-0293 Meeting) mit Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung. Die referenzierte Sitzung wird über `local_id` oder `global_uri` bezeichnet; mindestens eines von beiden ist erforderlich.
+      description_fr: |
+        Référence abrégée à une séance (eCH-0293 Meeting) avec sa désignation ainsi que sa date et son heure au moment de la liaison. La séance référencée est désignée par `local_id` ou `global_uri` ; au moins l'un des deux est requis.
+    mixins:
+      - HasReferenceIdentification
+      - IsEventReference
+    any_of:
+      - slot_conditions:
+          local_id:
+            required: true
+      - slot_conditions:
+          global_uri:
+            required: true
+
+  AgendaItemReference:
+    description: |
+      Lightweight reference to an agenda item (eCH-0293 AgendaItem or ProtocolItem) with its label and date and time at time of linking. The referenced agenda item is identified by `local_id` or `global_uri`; at least one of the two is required.
+    annotations:
+      description_de: |
+        Kurzreferenz auf ein Traktandum (eCH-0293 AgendaItem oder ProtocolItem) mit Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung. Das referenzierte Traktandum wird über `local_id` oder `global_uri` bezeichnet; mindestens eines von beiden ist erforderlich.
+      description_fr: |
+        Référence abrégée à un point de l'ordre du jour (eCH-0293 AgendaItem ou ProtocolItem) avec sa désignation ainsi que sa date et son heure au moment de la liaison. Le point référencé est désigné par `local_id` ou `global_uri` ; au moins l'un des deux est requis.
+    mixins:
+      - HasReferenceIdentification
+      - IsEventReference
+    any_of:
+      - slot_conditions:
+          local_id:
+            required: true
+      - slot_conditions:
+          global_uri:
+            required: true
+
+  VotingReference:
+    description: |
+      Lightweight reference to a voting (eCH-0293 Voting) with its label and date and time at time of linking. Vote counts and individual votes are not repeated here; they remain in eCH-0293. The referenced voting is identified by `local_id` or `global_uri`; at least one of the two is required.
+    annotations:
+      description_de: |
+        Kurzreferenz auf eine Abstimmung (eCH-0293 Voting) mit Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung. Stimmenzahlen und Einzelstimmen werden hier nicht wiederholt; sie bleiben in eCH-0293. Die referenzierte Abstimmung wird über `local_id` oder `global_uri` bezeichnet; mindestens eines von beiden ist erforderlich.
+      description_fr: |
+        Référence abrégée à un vote (eCH-0293 Voting) avec sa désignation ainsi que sa date et son heure au moment de la liaison. Le nombre de voix et les voix individuelles ne sont pas repris ici ; ils restent dans eCH-0293. Le vote référencé est désigné par `local_id` ou `global_uri` ; au moins l'un des deux est requis.
+    mixins:
+      - HasReferenceIdentification
+      - IsEventReference
+    any_of:
+      - slot_conditions:
+          local_id:
+            required: true
+      - slot_conditions:
+          global_uri:
+            required: true
+
+  SpeechReference:
+    description: |
+      Lightweight reference to a speech (eCH-0293 Speech) with its label and date and time at time of linking. The speech text is not repeated here; it remains in eCH-0293. The referenced speech is identified by `local_id` or `global_uri`; at least one of the two is required.
+    annotations:
+      description_de: |
+        Kurzreferenz auf eine Wortmeldung (eCH-0293 Speech) mit Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung. Der Redetext wird hier nicht wiederholt; er bleibt in eCH-0293. Die referenzierte Wortmeldung wird über `local_id` oder `global_uri` bezeichnet; mindestens eines von beiden ist erforderlich.
+      description_fr: |
+        Référence abrégée à une intervention (eCH-0293 Speech) avec sa désignation ainsi que sa date et son heure au moment de la liaison. Le texte de l'intervention n'est pas repris ici ; il reste dans eCH-0293. L'intervention référencée est désignée par `local_id` ou `global_uri` ; au moins l'un des deux est requis.
+    mixins:
+      - HasReferenceIdentification
+      - IsEventReference
+    any_of:
+      - slot_conditions:
+          local_id:
+            required: true
+      - slot_conditions:
+          global_uri:
+            required: true
+
 # SLOTS
 # ----------------------------------------------------------------
 
@@ -629,3 +736,48 @@ slots:
         Abkürzung (kann mehrsprachig sein).
       description_fr: |
         Abréviation (peut être multilingue).
+
+  meeting_reference:
+    slot_uri: mcm:meetingReference
+    range: MeetingReference
+    inlined: true
+    description: |
+      Reference to a meeting (eCH-0293), with its label and date and time at time of linking.
+    annotations:
+      description_de: |
+        Referenz auf eine Sitzung (eCH-0293), mit Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung.
+      description_fr: |
+        Référence à une séance (eCH-0293), avec sa désignation ainsi que sa date et son heure au moment de la liaison.
+  agenda_item_reference:
+    slot_uri: mcm:agendaItemReference
+    range: AgendaItemReference
+    inlined: true
+    description: |
+      Reference to an agenda item (eCH-0293), with its label and date and time at time of linking.
+    annotations:
+      description_de: |
+        Referenz auf ein Traktandum (eCH-0293), mit Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung.
+      description_fr: |
+        Référence à un point de l'ordre du jour (eCH-0293), avec sa désignation ainsi que sa date et son heure au moment de la liaison.
+  voting_reference:
+    slot_uri: mcm:votingReference
+    range: VotingReference
+    inlined: true
+    description: |
+      Reference to a voting (eCH-0293), with its label and date and time at time of linking.
+    annotations:
+      description_de: |
+        Referenz auf eine Abstimmung (eCH-0293), mit Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung.
+      description_fr: |
+        Référence à un vote (eCH-0293), avec sa désignation ainsi que sa date et son heure au moment de la liaison.
+  speech_reference:
+    slot_uri: mcm:speechReference
+    range: SpeechReference
+    inlined: true
+    description: |
+      Reference to a speech (eCH-0293), with its label and date and time at time of linking.
+    annotations:
+      description_de: |
+        Referenz auf eine Wortmeldung (eCH-0293), mit Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung.
+      description_fr: |
+        Référence à une intervention (eCH-0293), avec sa désignation ainsi que sa date et son heure au moment de la liaison.
