@@ -211,7 +211,16 @@ classes:
       - council
       - committee_decision
       - spokesperson
-      - meeting_references
+      - meeting_reference
+    slot_usage:
+      meeting_reference:
+        description: |
+          [en] References to the committee meetings (eCH-0293) in which
+          the affair was deliberated, each with date and time.
+          [de] Verweise auf die Kommissionssitzungen (eCH-0293), in denen
+          das Geschäft beraten wurde, je mit Datum und Uhrzeit.
+        multivalued: true
+        inlined_as_list: true
 
   PlenaryDebate:
     description: |
@@ -747,17 +756,6 @@ slots:
       Kommission.
     range: Person
     inlined: true
-
-  meeting_references:
-    slot_uri: aff:meetingReference
-    description: |
-      [en] References to the committee meetings (eCH-0293) in which the
-      affair was deliberated, each with date and time.
-      [de] Verweise auf die Kommissionssitzungen (eCH-0293), in denen das
-      Geschäft beraten wurde, je mit Datum und Uhrzeit.
-    range: MeetingReference
-    multivalued: true
-    inlined_as_list: true
 
   # ---- Plenary debate ---------------------------------------------
 
