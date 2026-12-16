@@ -14,6 +14,7 @@ Name: operations
 | Class | Description |
 | --- | --- |
 | [AgendaItem](AgendaItem.md) | An agenda item of a meeting as planned beforehand |
+| [AgendaItemReference](AgendaItemReference.md) | Lightweight reference to an agenda item (eCH-0293 AgendaItem or ProtocolItem)... |
 | [Attendance](Attendance.md) | Aggregated attendance record for a meeting (number of members present, absent... |
 | [Container](Container.md) | Container for the records of public council operations: legislatures, session... |
 | [Election](Election.md) | An election in which a parliamentary body appoints one or several persons to ... |
@@ -26,6 +27,7 @@ Name: operations
 | [IndividualAttendance](IndividualAttendance.md) | Individual attendance record for a specific person at a meeting (linked via t... |
 | [IndividualVote](IndividualVote.md) | The vote cast by an individual member in a voting |
 | [IsAgendaItem](IsAgendaItem.md) | A mixin class that provides the elements of an agenda item: designation, type... |
+| [IsEventReference](IsEventReference.md) | A mixin class for lightweight references to an event of parliamentary operati... |
 | [IsEventWithDuration](IsEventWithDuration.md) | A mixin class that provides slots for modeling events or occurrences with tim... |
 | [IsInstantaneousEvent](IsInstantaneousEvent.md) | A mixin class that provides slots for modeling instantaneous events or occurr... |
 | [IsProcessStep](IsProcessStep.md) | A mixin class for a single step in a multi-stage process (e |
@@ -34,6 +36,7 @@ Name: operations
 | [Manifestation](Manifestation.md) | FRBR Manifestation: a concrete file format of an Expression, addressable via ... |
 | [Media](Media.md) | Media files or documents (including protocols in PDF/HTML/WORD or links to au... |
 | [Meeting](Meeting.md) | The individual sitting of a body — the level at which agenda items are delibe... |
+| [MeetingReference](MeetingReference.md) | Lightweight reference to a meeting (eCH-0293 Meeting) with its label and date... |
 | [Motion](Motion.md) | A formal proposal submitted during the proceedings, such as an amendment to a... |
 | [MultilingualString](MultilingualString.md) | A string that can contain text in multiple languages |
 | [MultilingualUri](MultilingualUri.md) | A URI together with the language of the resource it points to |
@@ -44,9 +47,11 @@ Name: operations
 | [Resolution](Resolution.md) | The formal decision taken on an agenda item, including the voting procedures ... |
 | [Session](Session.md) | A session: a contiguous period of sittings within a legislature |
 | [Speech](Speech.md) | A speech or statement made during a meeting (also called Votum or speaker seg... |
+| [SpeechReference](SpeechReference.md) | Lightweight reference to a speech (eCH-0293 Speech) with its label and date a... |
 | [TextSegment](TextSegment.md) | A text segment such as cross-references or subtitles |
 | [TotalOther](TotalOther.md) | Vote count for one option of a multiple-choice voting |
 | [Voting](Voting.md) | A voting on a substantive question: the subject (question), the procedure, th... |
+| [VotingReference](VotingReference.md) | Lightweight reference to a voting (eCH-0293 Voting) with its label and date a... |
 | [Work](Work.md) | FRBR Work: the abstract document as such, independent of a concrete language ... |
 | [WorkContainer](WorkContainer.md) | Container for the documents (FRBR Works) of this schema |
 
@@ -66,6 +71,7 @@ Name: operations
 | [agenda_item_ids](agenda_item_ids.md) | The agenda items associated with the voting |
 | [agenda_item_number](agenda_item_number.md) | Number of the agenda item on the agenda, e |
 | [agenda_item_position](agenda_item_position.md) | Integer position of the agenda item in the meeting sequence, used for sorting... |
+| [agenda_item_reference](agenda_item_reference.md) | Reference to an agenda item (eCH-0293), with its label and date and time at t... |
 | [agenda_item_title](agenda_item_title.md) | Title of the agenda item |
 | [agenda_item_type](agenda_item_type.md) | Type of agenda item, distinguishing individual items from groups |
 | [agenda_items](agenda_items.md) | Agenda items planned for this meeting or session, embedded as a list |
@@ -133,6 +139,7 @@ Name: operations
 | [media_type](media_type.md) | Type of media (audio, video, document) |
 | [media_url](media_url.md) | URL to media file (audio/video) |
 | [meeting_abbreviation](meeting_abbreviation.md) | Short designation of the session or meeting (e |
+| [meeting_reference](meeting_reference.md) | Reference to a meeting (eCH-0293), with its label and date and time at time o... |
 | [meetings](meetings.md) | Collection of meeting records |
 | [multilingual_value](multilingual_value.md) | A multilingual value with language specification |
 | [name](name.md) | Multilingual full designation |
@@ -163,6 +170,7 @@ Name: operations
 | [sessions](sessions.md) | Collection of session records |
 | [spatial](spatial.md) | Spatial reference to a LINDAS resource (fos-municipality number, fos-canton n... |
 | [speaking_actor_id](speaking_actor_id.md) | The speaker or head of the department for the agenda item |
+| [speech_reference](speech_reference.md) | Reference to a speech (eCH-0293), with its label and date and time at time of... |
 | [speeches](speeches.md) | Collection of speech records |
 | [start](start.md) | Start indicator or position |
 | [state](state.md) | Whether the meeting takes place as planned at all (planned, canceled, postpon... |
@@ -192,6 +200,7 @@ Name: operations
 | [value](value.md) | The value of an information besides other attributes such as type, language, ... |
 | [version](version.md) | Version number or identifier |
 | [vote_procedures](vote_procedures.md) | Procedures by which the vote was taken |
+| [voting_reference](voting_reference.md) | Reference to a voting (eCH-0293), with its label and date and time at time of... |
 | [voting_title](voting_title.md) | Title or question being voted on |
 | [voting_type](voting_type.md) | Type of voting procedure (preliminary, final, secret, etc |
 | [votings](votings.md) | Collection of voting records |

@@ -14,6 +14,7 @@ Name: operations
 | Klasse | Beschreibung |
 | --- | --- |
 | [AgendaItem](AgendaItem.md) | Ein vorgängig geplantes Traktandum einer Sitzung |
+| [AgendaItemReference](AgendaItemReference.md) | Kurzreferenz auf ein Traktandum (eCH-0293 AgendaItem oder ProtocolItem) mit B... |
 | [Attendance](Attendance.md) | Aggregierte Anwesenheitsliste für eine Sitzung (Anzahl Anwesende, Abwesende, ... |
 | [Container](Container.md) | Container für die Daten des öffentlichen Ratsbetriebs: Legislaturperioden, Se... |
 | [Election](Election.md) | Eine Wahl, mit der ein parlamentarisches Organ eine oder mehrere Personen für... |
@@ -26,6 +27,7 @@ Name: operations
 | [IndividualAttendance](IndividualAttendance.md) | Einzelne Anwesenheitsfeststellung einer Person an einer Sitzung (verknüpft üb... |
 | [IndividualVote](IndividualVote.md) | Die Stimme, die ein einzelnes Mitglied in einer Abstimmung abgibt |
 | [IsAgendaItem](IsAgendaItem.md) | Eine Mixin-Klasse, welche die Elemente eines Traktandums bereitstellt: Bezeic... |
+| [IsEventReference](IsEventReference.md) | Eine Mixin-Klasse für Kurzreferenzen auf ein Ereignis des Ratsbetriebs (eCH-0... |
 | [IsEventWithDuration](IsEventWithDuration.md) | Eine Mixin-Klasse, die Slots für die Modellierung von Ereignissen oder Vorkom... |
 | [IsInstantaneousEvent](IsInstantaneousEvent.md) | Eine Mixin-Klasse, die Slots für die Modellierung von instantanen Ereignissen... |
 | [IsProcessStep](IsProcessStep.md) | Eine Mixin-Klasse für einen einzelnen Schritt in einem |
@@ -34,6 +36,7 @@ Name: operations
 | [Manifestation](Manifestation.md) | FRBR Manifestation: eine konkrete Dateiform einer Expression, über eine URL a... |
 | [Media](Media.md) | Mediendateien oder Dokumente (einschliesslich Protokolle in PDF/HTML/WORD ode... |
 | [Meeting](Meeting.md) | Die einzelne Sitzung eines Organs — die Ebene, auf der Traktanden beraten, Be... |
+| [MeetingReference](MeetingReference.md) | Kurzreferenz auf eine Sitzung (eCH-0293 Meeting) mit Bezeichnung sowie Datum ... |
 | [Motion](Motion.md) | Ein formaler Antrag, der während der Beratung gestellt wird, etwa ein Änderun... |
 | [MultilingualString](MultilingualString.md) | Ein String, der Text in mehreren Sprachen enthalten kann |
 | [MultilingualUri](MultilingualUri.md) | Eine URI zusammen mit der Sprache der Ressource, auf die sie verweist |
@@ -44,9 +47,11 @@ Name: operations
 | [Resolution](Resolution.md) | Der formale Beschluss zu einem Traktandum, einschliesslich der angewandten Ab... |
 | [Session](Session.md) | Eine Session: eine zusammenhängende Sitzungsperiode innerhalb einer Legislatu... |
 | [Speech](Speech.md) | Eine Wortmeldung während einer Sitzung (auch Votum oder Redebeitrag genannt):... |
+| [SpeechReference](SpeechReference.md) | Kurzreferenz auf eine Wortmeldung (eCH-0293 Speech) mit Bezeichnung sowie Dat... |
 | [TextSegment](TextSegment.md) | Ein Textsegment wie Querverweise oder Zwischentitel |
 | [TotalOther](TotalOther.md) | Stimmenzahl für eine Option einer Auswahlabstimmung |
 | [Voting](Voting.md) | Eine Abstimmung über eine Sachfrage: der Abstimmungsgegenstand (Frage), das V... |
+| [VotingReference](VotingReference.md) | Kurzreferenz auf eine Abstimmung (eCH-0293 Voting) mit Bezeichnung sowie Datu... |
 | [Work](Work.md) | FRBR Work: das abstrakte Dokument als solches, unabhängig von einer konkreten... |
 | [WorkContainer](WorkContainer.md) | Container für die Dokumente (FRBR Works) dieses Schemas |
 
@@ -66,6 +71,7 @@ Name: operations
 | [agenda_item_ids](agenda_item_ids.md) | Die Traktanden, die mit der Abstimmung verbunden sind |
 | [agenda_item_number](agenda_item_number.md) | Nummer des Traktandums auf der Traktandenliste, z |
 | [agenda_item_position](agenda_item_position.md) | Ganzzahlige Position des Traktandums im Sitzungsablauf, massgebend für Sortie... |
+| [agenda_item_reference](agenda_item_reference.md) | Referenz auf ein Traktandum (eCH-0293), mit Bezeichnung sowie Datum und Uhrze... |
 | [agenda_item_title](agenda_item_title.md) | Titel des Traktandums |
 | [agenda_item_type](agenda_item_type.md) | Art des Traktandums, unterscheidet Einzeltraktanden von Traktandengruppen |
 | [agenda_items](agenda_items.md) | Für diese Sitzung oder Session geplante Traktanden, eingebettet als Liste |
@@ -133,6 +139,7 @@ Name: operations
 | [media_type](media_type.md) | Art des Mediums (Audio, Video, Dokument) |
 | [media_url](media_url.md) | URL zur Mediendatei (Audio/Video) |
 | [meeting_abbreviation](meeting_abbreviation.md) | Kurzbezeichnung der Session oder Sitzung (z |
+| [meeting_reference](meeting_reference.md) | Referenz auf eine Sitzung (eCH-0293), mit Bezeichnung sowie Datum und Uhrzeit... |
 | [meetings](meetings.md) | Sammlung der Sitzungen |
 | [multilingual_value](multilingual_value.md) | Ein mehrsprachiger Wert mit Angabe der Sprache |
 | [name](name.md) | Mehrsprachige vollständige Bezeichnung |
@@ -163,6 +170,7 @@ Name: operations
 | [sessions](sessions.md) | Sammlung der Sessionen |
 | [spatial](spatial.md) | Räumliche Referenz auf eine LINDAS-Ressource (BFS-Gemeindenummer, BFS-Kantons... |
 | [speaking_actor_id](speaking_actor_id.md) | Der Sprecher oder die Sprecherin bzw |
+| [speech_reference](speech_reference.md) | Referenz auf eine Wortmeldung (eCH-0293), mit Bezeichnung sowie Datum und Uhr... |
 | [speeches](speeches.md) | Sammlung der Wortmeldungen |
 | [start](start.md) | Startangabe oder Position |
 | [state](state.md) | Ob die Sitzung überhaupt wie vorgesehen stattfindet (geplant, abgesagt, versc... |
@@ -192,6 +200,7 @@ Name: operations
 | [value](value.md) | Der eigentliche Wert einer Information neben weiteren attributen wie Typ, Spr... |
 | [version](version.md) | Versionsnummer oder Versionskennung |
 | [vote_procedures](vote_procedures.md) | Verfahren, in denen abgestimmt wurde |
+| [voting_reference](voting_reference.md) | Referenz auf eine Abstimmung (eCH-0293), mit Bezeichnung sowie Datum und Uhrz... |
 | [voting_title](voting_title.md) | Abstimmungstitel bzw |
 | [voting_type](voting_type.md) | Art des Abstimmungsverfahrens (Zwischen-, Schlussabstimmung, geheim, etc |
 | [votings](votings.md) | Sammlung der Abstimmungen |

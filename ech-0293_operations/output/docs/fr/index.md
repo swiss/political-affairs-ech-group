@@ -14,6 +14,7 @@ Name: operations
 | Classe | Description |
 | --- | --- |
 | [AgendaItem](AgendaItem.md) | Un point de l'ordre du jour d'une séance, tel que planifié à l'avance |
+| [AgendaItemReference](AgendaItemReference.md) | Référence abrégée à un point de l'ordre du jour (eCH-0293 AgendaItem ou Proto... |
 | [Attendance](Attendance.md) | Liste de présence agrégée pour une séance (nombre de membres présents, absent... |
 | [Container](Container.md) | Conteneur pour les données de l'activité publique des conseils : législatures... |
 | [Election](Election.md) | Une élection par laquelle un organe parlementaire désigne une ou plusieurs pe... |
@@ -26,6 +27,7 @@ Name: operations
 | [IndividualAttendance](IndividualAttendance.md) | Constatation individuelle de la présence d'une personne à une séance (rattach... |
 | [IndividualVote](IndividualVote.md) | La voix exprimée par un membre lors d'un vote |
 | [IsAgendaItem](IsAgendaItem.md) | Une classe mixin qui fournit les éléments d'un point de l'ordre du jour : dés... |
+| [IsEventReference](IsEventReference.md) | Une classe mixin pour les références abrégées à un événement de l'activité pa... |
 | [IsEventWithDuration](IsEventWithDuration.md) | Une classe mixin qui fournit des slots pour modéliser des événements ou occur... |
 | [IsInstantaneousEvent](IsInstantaneousEvent.md) | Une classe mixin qui fournit des slots pour modéliser des événements ou occur... |
 | [IsProcessStep](IsProcessStep.md) | Une classe mixin pour une étape unique dans un processus |
@@ -34,6 +36,7 @@ Name: operations
 | [Manifestation](Manifestation.md) | FRBR Manifestation : une forme de fichier concrète d'une Expression, adressab... |
 | [Media](Media.md) | Fichiers médias ou documents (y compris les procès-verbaux en PDF/HTML/WORD o... |
 | [Meeting](Meeting.md) | La séance individuelle d'un organe — le niveau auquel les points de l'ordre d... |
+| [MeetingReference](MeetingReference.md) | Référence abrégée à une séance (eCH-0293 Meeting) avec sa désignation ainsi q... |
 | [Motion](Motion.md) | Une proposition formelle déposée au cours des délibérations, par exemple une ... |
 | [MultilingualString](MultilingualString.md) | Une chaîne de caractères pouvant contenir du texte en plusieurs langues |
 | [MultilingualUri](MultilingualUri.md) | Une URI accompagnée de la langue de la ressource vers laquelle elle renvoie |
@@ -44,9 +47,11 @@ Name: operations
 | [Resolution](Resolution.md) | La décision formelle prise sur un point de l'ordre du jour, y compris les pro... |
 | [Session](Session.md) | Une session : une période de séances continue au sein d'une législature |
 | [Speech](Speech.md) | Une intervention prononcée au cours d'une séance (également appelée prise de ... |
+| [SpeechReference](SpeechReference.md) | Référence abrégée à une intervention (eCH-0293 Speech) avec sa désignation ai... |
 | [TextSegment](TextSegment.md) | Un segment de texte tel qu'un renvoi ou un intertitre |
 | [TotalOther](TotalOther.md) | Nombre de voix pour une option d'un vote à choix multiple |
 | [Voting](Voting.md) | Un vote sur une question matérielle : l'objet du vote (la question), la procé... |
+| [VotingReference](VotingReference.md) | Référence abrégée à un vote (eCH-0293 Voting) avec sa désignation ainsi que s... |
 | [Work](Work.md) | FRBR Work : le document abstrait en tant que tel, indépendamment d'une versio... |
 | [WorkContainer](WorkContainer.md) | Conteneur pour les documents (FRBR Works) de ce schéma |
 
@@ -66,6 +71,7 @@ Name: operations
 | [agenda_item_ids](agenda_item_ids.md) | Les points de l'ordre du jour associés au vote |
 | [agenda_item_number](agenda_item_number.md) | Numéro du point sur l'ordre du jour, p |
 | [agenda_item_position](agenda_item_position.md) | Position entière du point dans le déroulement de la séance, déterminante pour... |
+| [agenda_item_reference](agenda_item_reference.md) | Référence à un point de l'ordre du jour (eCH-0293), avec sa désignation ainsi... |
 | [agenda_item_title](agenda_item_title.md) | Titre du point de l'ordre du jour |
 | [agenda_item_type](agenda_item_type.md) | Type de point de l'ordre du jour, distinguant les points isolés des groupes d... |
 | [agenda_items](agenda_items.md) | Points de l'ordre du jour planifiés pour cette séance ou cette session, imbri... |
@@ -133,6 +139,7 @@ Name: operations
 | [media_type](media_type.md) | Type de média (audio, vidéo, document) |
 | [media_url](media_url.md) | URL du fichier média (audio/vidéo) |
 | [meeting_abbreviation](meeting_abbreviation.md) | Désignation abrégée de la session ou de la séance (p |
+| [meeting_reference](meeting_reference.md) | Référence à une séance (eCH-0293), avec sa désignation ainsi que sa date et s... |
 | [meetings](meetings.md) | Ensemble des séances |
 | [multilingual_value](multilingual_value.md) | Une valeur multilingue avec indication de la langue |
 | [name](name.md) | Désignation complète multilingue |
@@ -163,6 +170,7 @@ Name: operations
 | [sessions](sessions.md) | Ensemble des sessions |
 | [spatial](spatial.md) | Référence spatiale à une ressource LINDAS (numéro OFS de commune, numéro OFS ... |
 | [speaking_actor_id](speaking_actor_id.md) | La ou le porte-parole ou la cheffe ou le chef du département pour le point de... |
+| [speech_reference](speech_reference.md) | Référence à une intervention (eCH-0293), avec sa désignation ainsi que sa dat... |
 | [speeches](speeches.md) | Ensemble des interventions |
 | [start](start.md) | Indication de début ou position |
 | [state](state.md) | Indique si la séance a lieu comme prévu (planifiée, annulée, reportée) |
@@ -192,6 +200,7 @@ Name: operations
 | [value](value.md) | La valeur proprement dite d'une information, en plus d'autres attributs tels ... |
 | [version](version.md) | Numéro ou identifiant de version |
 | [vote_procedures](vote_procedures.md) | Procédures selon lesquelles le vote a eu lieu |
+| [voting_reference](voting_reference.md) | Référence à un vote (eCH-0293), avec sa désignation ainsi que sa date et son ... |
 | [voting_title](voting_title.md) | Titre du vote, objet ou question soumise au vote |
 | [voting_type](voting_type.md) | Type de procédure de vote (vote intermédiaire, vote final, vote secret, etc |
 | [votings](votings.md) | Ensemble des votes |
