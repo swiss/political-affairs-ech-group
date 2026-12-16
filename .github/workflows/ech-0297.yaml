@@ -1,0 +1,115 @@
+name: ech-0297_consultations
+
+on:
+  # Regenerate the AKN4CH-consultation profile (schema_kav) whenever its
+  # sources or the AKN writer change. The main eCH-0297 schema (schema.yaml)
+  # is still a working draft and not part of this pipeline yet.
+  push:
+    paths:
+      - 'ech-0297_consultations/input/schema_kav*.yaml'
+      - 'ech-0297_consultations/input/data_kav_*.yaml'
+      - '.github/workflows/scripts/linkml_to_akn.py'
+      - '.github/workflows/ech-0297.yaml'
+  workflow_dispatch:
+
+# Zwei gleichzeitige Laeufe erzeugen dieselben Dateien und kollidieren beim
+# Push. Bei mehreren Pushes kurz hintereinander zaehlt ohnehin nur der letzte,
+# da er den neusten Input verarbeitet -- laufende Laeufe werden abgebrochen.
+concurrency:
+  group: ech-0297_consultations
+  cancel-in-progress: true
+
+jobs:
+
+  ech-0297_consultations:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate example data against the LinkML schema
+        run: |
+          cd ech-0297_consultations/input
+          for yaml_file in data_kav_*.yaml; do
+            linkml-validate -s schema_kav.yaml -C CommentDocument "$yaml_file"
+          done
+
+      - name: Generate XSD (schema_kav + akn4ch extension)
+        run: |
+          cd ech-0297_consultations/input
+          # Akoma Ntoso profile; the akn4ch attributes come from the imported
+          # schema and are referenced through xs:import (xs_import strategy).
+          gen-xsd schema_kav.yaml --profile akn --import-strategy xs_import \
+            -o ../output/schema_kav.xsd
+          gen-xsd schema_kav_akn4ch.yaml --profile xml \
+            -o ../output/schema_kav_akn4ch.xsd
+
+      - name: Write every example as AKN XML
+        # linkml2xsd instance cannot write AKN mixed content (text + inline
+        # elements) yet; the repository's schema-driven writer can.
+        run: |
+          for yaml_file in ech-0297_consultations/input/data_kav_*.yaml; do
+            base_name=$(basename "$yaml_file" .yaml)
+            python .github/workflows/scripts/linkml_to_akn.py \
+              ech-0297_consultations/input/schema_kav.yaml "$yaml_file" \
+              "ech-0297_consultations/output/${base_name}.xml"
+          done
+
+      - name: Validate example XML against schema_kav.xsd and akomantoso30.xsd
+        # The profile must stay a subset of Akoma Ntoso 3.0: every example has
+        # to be valid against both. Fails the run before anything is committed.
+        run: |
+          python - <<'EOF'
+          import glob, sys
+          from lxml import etree
+          profile = etree.XMLSchema(etree.parse("ech-0297_consultations/output/schema_kav.xsd"))
+          akn = etree.XMLSchema(etree.parse("ech-0296_laws/references/Fedlex Schematron/akomantoso30.xsd"))
+          failed = False
+          for path in sorted(glob.glob("ech-0297_consultations/output/data_kav_*.xml")):
+              doc = etree.parse(path)
+              for label, schema in (("schema_kav.xsd", profile), ("akomantoso30.xsd", akn)):
+                  if schema.validate(doc):
+                      print(f"ok      {path} against {label}")
+                  else:
+                      failed = True
+                      print(f"INVALID {path} against {label}")
+                      for error in schema.error_log:
+                          print(f"  line {error.line}: {error.message}")
+          sys.exit(1 if failed else 0)
+          EOF
+
+      - name: Commit and push changes
+        env:
+            GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+            # Commit only when generated output has changed. Only the kav
+            # artefacts are staged; the rest of output/ is not generated here.
+            KAV_OUTPUT="ech-0297_consultations/output/schema_kav*.xsd ech-0297_consultations/output/data_kav_*.xml"
+            git config --global user.name "github-actions"
+            git config --global user.email "github-actions@github.com"
+            git add $KAV_OUTPUT
+            git diff --staged --quiet || git commit -m "Auto-generated ech-0297_consultations files"
+            REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+            # Retry on rejection: move onto the new upstream tip and place the
+            # freshly generated files on top of it unchanged.
+            for attempt in 1 2 3 4 5; do
+              git push "$REMOTE" HEAD:${{ github.ref }} && exit 0
+              echo "Push rejected (attempt $attempt) — re-applying kav output onto ${{ github.ref_name }}"
+              git fetch "$REMOTE" ${{ github.ref_name }} || exit 1
+              git reset --soft FETCH_HEAD || exit 1
+              git reset || exit 1
+              git add $KAV_OUTPUT
+              git diff --staged --quiet && echo "Nothing left to commit" && exit 0
+              git commit -m "Auto-generated ech-0297_consultations files" || exit 1
+              sleep $((RANDOM % 5 + 2))
+            done
+            echo "::error::Auto-generated push failed after 5 attempts" && exit 1
