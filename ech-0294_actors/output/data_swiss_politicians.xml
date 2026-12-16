@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Container xmlns="https://ld.ech.ch/schema/0294/actors/">
+<Container xmlns="https://ld.ech.ch/schema/0294/actors">
   <persons>
     <label>Beat Jans</label>
     <label_long>Beat Jans, dipl. nat. ETH</label_long>

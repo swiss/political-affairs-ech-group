@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Container xmlns="https://ld.ech.ch/schema/0294/actors/">
+<Container xmlns="https://ld.ech.ch/schema/0294/actors">
   <memberships>
     <person_reference>
       <label>Beat Jans</label>

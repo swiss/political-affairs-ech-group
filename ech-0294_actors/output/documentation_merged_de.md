@@ -2751,7 +2751,7 @@ _Eine Mixin-Klasse, welche die Slots bereitstellt, mit denen eine Referenz die E
 
 ### Mixin-Verwendung
 
-[PersonReference](#PersonReference), [GroupReference](#GroupReference)
+[PersonReference](#PersonReference), [GroupReference](#GroupReference), MeetingReference, AgendaItemReference, VotingReference, SpeechReference
 
 
 

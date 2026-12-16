@@ -35,6 +35,11 @@ URI: [mcm:label](https://ld.ech.ch/schema/0292/meta-common/label)
 | [GroupType](GroupType.md) | Type de groupe (p |  yes  |
 | [PersonReference](PersonReference.md) | Référence abrégée à une personne avec les principales données d'identificatio... |  yes  |
 | [GroupReference](GroupReference.md) | Référence abrégée à un groupe avec les principales données d'identification a... |  no  |
+| [IsEventReference](IsEventReference.md) | Une classe mixin pour les références abrégées à un événement de l'activité pa... |  yes  |
+| [MeetingReference](MeetingReference.md) | Référence abrégée à une séance (eCH-0293 Meeting) avec sa désignation ainsi q... |  no  |
+| [AgendaItemReference](AgendaItemReference.md) | Référence abrégée à un point de l'ordre du jour (eCH-0293 AgendaItem ou Proto... |  no  |
+| [VotingReference](VotingReference.md) | Référence abrégée à un vote (eCH-0293 Voting) avec sa désignation ainsi que s... |  no  |
+| [SpeechReference](SpeechReference.md) | Référence abrégée à une intervention (eCH-0293 Speech) avec sa désignation ai... |  no  |
 
 
 
@@ -48,7 +53,7 @@ URI: [mcm:label](https://ld.ech.ch/schema/0292/meta-common/label)
 | Propriété | Valeur |
 | --- | --- |
 | Plage | [String](String.md) |
-| Domaine de | [Person](Person.md), [Group](Group.md), [Gender](Gender.md), [Occupation](Occupation.md), [Contact](Contact.md), [ElectoralDistrict](ElectoralDistrict.md), [GroupType](GroupType.md), [PersonReference](PersonReference.md), [GroupReference](GroupReference.md) |
+| Domaine de | [Person](Person.md), [Group](Group.md), [Gender](Gender.md), [Occupation](Occupation.md), [Contact](Contact.md), [ElectoralDistrict](ElectoralDistrict.md), [GroupType](GroupType.md), [PersonReference](PersonReference.md), [GroupReference](GroupReference.md), [IsEventReference](IsEventReference.md) |
 | URI du slot | [mcm:label](https://ld.ech.ch/schema/0292/meta-common/label) |
 
 ### Cardinalité et exigences
@@ -102,6 +107,7 @@ domain_of:
 - GroupType
 - PersonReference
 - GroupReference
+- IsEventReference
 range: string
 
 ```

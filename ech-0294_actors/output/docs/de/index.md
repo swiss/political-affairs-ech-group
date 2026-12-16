@@ -14,6 +14,7 @@ Name: actors-schema
 | Klasse | Beschreibung |
 | --- | --- |
 | [Address](Address.md) | Eine Adresse mit einem Typ (z |
+| [AgendaItemReference](AgendaItemReference.md) | Kurzreferenz auf ein Traktandum (eCH-0293 AgendaItem oder ProtocolItem) mit B... |
 | [Citizenship](Citizenship.md) | Staatsangehörigkeit (wird auch für Nationalität verwendet) einer Person unter... |
 | [Contact](Contact.md) | Kontaktinformation einer Person mit Angabe eines Typs (z |
 | [Container](Container.md) | Container für politische Akteure, Gruppen und Beziehungen |
@@ -27,10 +28,12 @@ Name: actors-schema
 | [HasReferenceIdentification](HasReferenceIdentification.md) | Eine Mixin-Klasse, welche die Slots bereitstellt, mit denen eine Referenz die... |
 | [HasTemporalValidity](HasTemporalValidity.md) | Eine Mixin-Klasse, die Slots für die Modellierung einer zeitlichen Gültigkeit... |
 | [InterestLink](InterestLink.md) | Eine Interessenbindung (Interessenkonflikt, Politikfinanzierung) einer Person... |
+| [IsEventReference](IsEventReference.md) | Eine Mixin-Klasse für Kurzreferenzen auf ein Ereignis des Ratsbetriebs (eCH-0... |
 | [IsEventWithDuration](IsEventWithDuration.md) | Eine Mixin-Klasse, die Slots für die Modellierung von Ereignissen oder Vorkom... |
 | [IsInstantaneousEvent](IsInstantaneousEvent.md) | Eine Mixin-Klasse, die Slots für die Modellierung von instantanen Ereignissen... |
 | [IsProcessStep](IsProcessStep.md) | Eine Mixin-Klasse für einen einzelnen Schritt in einem |
 | [LanguageProficiency](LanguageProficiency.md) | Sprachkenntnisse einer Person mit Angabe der Sprache und ob es sich um die be... |
+| [MeetingReference](MeetingReference.md) | Kurzreferenz auf eine Sitzung (eCH-0293 Meeting) mit Bezeichnung sowie Datum ... |
 | [Membership](Membership.md) | Eine Mitgliedschaftsbeziehung zwischen einer Person und einer Gruppe, die ein... |
 | [MultilingualUri](MultilingualUri.md) | Eine URI zusammen mit der Sprache der Ressource, auf die sie verweist |
 | [MultilingualValue](MultilingualValue.md) | Ein mehrsprachiger String mit Angabe der Sprache |
@@ -39,7 +42,9 @@ Name: actors-schema
 | [Person](Person.md) | Eine Person mit Identifikatoren, Namen, Adressen, Staatsbürgerschaften und Be... |
 | [PersonReference](PersonReference.md) | Kurzreferenz auf eine Person mit den wichtigsten Identifikationsmerkmalen zum... |
 | [RoleType](RoleType.md) | Rolle einer Person in einer Mitgliedschaft oder Funktion (z |
+| [SpeechReference](SpeechReference.md) | Kurzreferenz auf eine Wortmeldung (eCH-0293 Speech) mit Bezeichnung sowie Dat... |
 | [Training](Training.md) | Ausbildung oder Bildung einer Person mit Angabe eines Typs (z |
+| [VotingReference](VotingReference.md) | Kurzreferenz auf eine Abstimmung (eCH-0293 Voting) mit Bezeichnung sowie Datu... |
 
 
 
@@ -51,6 +56,7 @@ Name: actors-schema
 | [address_type](address_type.md) | Typ der Adresse |
 | [address_uri](address_uri.md) | URI der Adresse aus dem Amtlichen Gebäudeadressverzeichnis (swisstopo) |
 | [addresses](addresses.md) | Adressen mit Typ (privat, geschäftlich, lokal) |
+| [agenda_item_reference](agenda_item_reference.md) | Referenz auf ein Traktandum (eCH-0293), mit Bezeichnung sowie Datum und Uhrze... |
 | [authorized_to_vote](authorized_to_vote.md) | Gibt an, ob die Person in der Gruppe stimmberechtigt ist |
 | [birth_date](birth_date.md) | Genaues Geburtsdatum, sofern verfügbar und öffentlich |
 | [birth_year](birth_year.md) | Geburtsjahr |
@@ -101,6 +107,7 @@ Name: actors-schema
 | [language_proficiencies](language_proficiencies.md) | Sprachkompetenzen der Person |
 | [legal_form](legal_form.md) | Rechtsform der Organisation |
 | [local_id](local_id.md) | Lokaler Identifikator |
+| [meeting_reference](meeting_reference.md) | Referenz auf eine Sitzung (eCH-0293), mit Bezeichnung sowie Datum und Uhrzeit... |
 | [memberships](memberships.md) | Sammlung von Mitgliedschaften |
 | [multilingual_value](multilingual_value.md) | Ein mehrsprachiger Wert mit Angabe der Sprache |
 | [name_type](name_type.md) | Typ des Namens gemäss eCH-0011 (personNameData) |
@@ -123,6 +130,7 @@ Name: actors-schema
 | [role_type](role_type.md) | Rolle der Person in der Mitgliedschaft oder Funktion |
 | [role_type_enum](role_type_enum.md) | Rolle der Person in der Mitgliedschaft oder Funktion |
 | [spatial](spatial.md) | Räumliche Referenz auf eine LINDAS-Ressource (BFS-Gemeindenummer, BFS-Kantons... |
+| [speech_reference](speech_reference.md) | Referenz auf eine Wortmeldung (eCH-0293), mit Bezeichnung sowie Datum und Uhr... |
 | [statutes_url](statutes_url.md) | URL zu Parteistatuten (PDF oder Webseite; optional für Parteien) |
 | [street_address](street_address.md) | Strassenadresse |
 | [training_code](training_code.md) | ISCO-19 Code der Ausbildung oder Bildung |
@@ -131,6 +139,7 @@ Name: actors-schema
 | [valid_from](valid_from.md) | Das Datum, ab dem die Information gültig ist |
 | [valid_through](valid_through.md) | Das Datum, bis und mit dem die Information gültig ist |
 | [value](value.md) | Der eigentliche Wert einer Information neben weiteren attributen wie Typ, Spr... |
+| [voting_reference](voting_reference.md) | Referenz auf eine Abstimmung (eCH-0293), mit Bezeichnung sowie Datum und Uhrz... |
 | [wikidata_uri](wikidata_uri.md) | Eine URI, die auf eine Wikidata-Entität verweist, z |
 
 

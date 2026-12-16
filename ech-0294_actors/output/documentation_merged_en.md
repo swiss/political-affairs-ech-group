@@ -2755,7 +2755,7 @@ _A mixin class that provides the slots with which a reference names the entity i
 
 ### Mixin Usage
 
-[PersonReference](#PersonReference), [GroupReference](#GroupReference)
+[PersonReference](#PersonReference), [GroupReference](#GroupReference), MeetingReference, AgendaItemReference, VotingReference, SpeechReference
 
 
 

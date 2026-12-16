@@ -1,4 +1,4 @@
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="https://ld.ech.ch/schema/0294/actors/" targetNamespace="https://ld.ech.ch/schema/0294/actors/" xmlns="https://ld.ech.ch/schema/0294/actors/" elementFormDefault="qualified" attributeFormDefault="unqualified">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="https://ld.ech.ch/schema/0294/actors" targetNamespace="https://ld.ech.ch/schema/0294/actors" xmlns="https://ld.ech.ch/schema/0294/actors" elementFormDefault="qualified" attributeFormDefault="unqualified">
   <xs:annotation>
     <xs:documentation>Generated XSD for LinkML schema: actors-schema</xs:documentation>
   </xs:annotation>
@@ -7,7 +7,7 @@
       <xs:documentation xml:lang="de">Kategorien von Namenstypen gemäss eCH-0011 (personNameData) und dem Amtlichen Katalog der Merkmale der Registerharmonisierung (https://www.bfs.admin.ch/bfs/de/home/register/personenregister/registerharmonisierung/nomenklaturen.assetdetail.24565576.html), URI gemäss I14Y Identifier aber als Klasse und nicht als Attribut. Beschreibungen und Übersetzungen gemäss I14Y.</xs:documentation>
       <xs:documentation xml:lang="fr">Catégories de types de noms selon eCH-0011 (personNameData) et le Catalogue officiel des caractères de l'harmonisation de registres (https://www.bfs.admin.ch/bfs/fr/home/registres/registre-personnes/harmonisation-registres/nomenclatures.assetdetail.24565577.html), URI selon l'identifiant I14Y mais en tant que classe et non en tant qu'attribut. Descriptions et traductions selon I14Y.</xs:documentation>
     </xs:annotation>
-    <xs:restriction base="xs:string">
+    <xs:restriction base="xs:token">
       <xs:enumeration value="PersonOfficialName">
         <xs:annotation>
           <xs:documentation xml:lang="de">Name gemäss amtlichen Unterlagen. Der amtliche Name entspricht dem Namen im schweizerischen Zivilstandsregister. Bei ausländischen Personen ohne Zivilstandsereignis in der Schweiz entspricht dieser Name dem Namen im ausländischen Pass oder auf der Identitätskarte (siehe 214 sowie Weisung des SEM über die Bestimmung und Schreibweise der Namen von ausländischen Staatsangehörigen vom 1. Januar 2012. Im Ausnahmefall siehe auch "Name nach Deklaration" (z. B. Asyl), wenn keine amtlichen Dokumente vorliegen). Der amtliche Name kann aus einem oder mehreren Teilen bestehen. Gemäss amtlichen Katalog der Merkmale (Nr. 211) Registerharmonisierung.</xs:documentation>
@@ -81,7 +81,7 @@
       <xs:documentation xml:lang="de">Adresstypen.</xs:documentation>
       <xs:documentation xml:lang="fr">Types d'adresses.</xs:documentation>
     </xs:annotation>
-    <xs:restriction base="xs:string">
+    <xs:restriction base="xs:token">
       <xs:enumeration value="privateAddress">
         <xs:annotation>
           <xs:documentation xml:lang="de">Privatadresse.</xs:documentation>
@@ -107,7 +107,7 @@
       <xs:documentation xml:lang="de">Ausbildungs- oder Bildungstypen basierend auf der BFS LEVEL_EDUC Codeliste.</xs:documentation>
       <xs:documentation xml:lang="fr">Types de formation ou d'éducation basés sur la liste de codes suisse LEVEL_EDUC de l'OFS.</xs:documentation>
     </xs:annotation>
-    <xs:restriction base="xs:string">
+    <xs:restriction base="xs:token">
       <xs:enumeration value="10">
         <xs:annotation>
           <xs:documentation xml:lang="de">Maximal obligatorische Schule.</xs:documentation>
@@ -416,7 +416,7 @@
       <xs:documentation xml:lang="de">Kontaktinformationstypen.</xs:documentation>
       <xs:documentation xml:lang="fr">Types d'informations de contact.</xs:documentation>
     </xs:annotation>
-    <xs:restriction base="xs:string">
+    <xs:restriction base="xs:token">
       <xs:enumeration value="email">
         <xs:annotation>
           <xs:documentation xml:lang="de">E-Mail-Adresse.</xs:documentation>
@@ -454,7 +454,7 @@
       <xs:documentation xml:lang="de">Rollen, die eine Person im Rahmen einer Mitgliedschaft haben kann.</xs:documentation>
       <xs:documentation xml:lang="fr">Rôles qu'une personne peut occuper dans le cadre d'une affiliation.</xs:documentation>
     </xs:annotation>
-    <xs:restriction base="xs:string">
+    <xs:restriction base="xs:token">
       <xs:enumeration value="member">
         <xs:annotation>
           <xs:documentation xml:lang="de">Gewöhnliches Mitglied (Standard).</xs:documentation>
@@ -494,7 +494,7 @@ Un `group_type` doit toujours être renseigné. Ce qui compte est la fonction po
 
 La forme juridique ne relève pas de ce vocabulaire, mais de `legal_form`.</xs:documentation>
     </xs:annotation>
-    <xs:restriction base="xs:string">
+    <xs:restriction base="xs:token">
       <xs:enumeration value="party">
         <xs:annotation>
           <xs:documentation xml:lang="de">Politische Partei auf Bundes-, Kantons- oder Gemeindeebene. Jede föderale Ebene wird als eigene Gruppe geführt (z.B. Bundespartei, Kantonspartei, Gemeindesektion).</xs:documentation>
@@ -640,7 +640,7 @@ La forme juridique ne relève pas de ce vocabulaire, mais de `legal_form`.</xs:d
       <xs:documentation xml:lang="de">Typen von Interessenbindungen (Interessenkonflikte, Politikfinanzierung).</xs:documentation>
       <xs:documentation xml:lang="fr">Types de liens d'intérêts (conflits d'intérêts, financement politique).</xs:documentation>
     </xs:annotation>
-    <xs:restriction base="xs:string">
+    <xs:restriction base="xs:token">
       <xs:enumeration value="professional_activity">
         <xs:annotation>
           <xs:documentation xml:lang="de">Erwerbstätigkeit ausserhalb des politischen Mandats: Anstellung, selbstständige Tätigkeit, das eigene operativ geführte Unternehmen. Bei Angestellten werden Arbeitgeber und Funktion angegeben. Prüffrage: Verdient die Person hier ihren Lebensunterhalt?</xs:documentation>
@@ -684,7 +684,7 @@ La forme juridique ne relève pas de ce vocabulaire, mais de `legal_form`.</xs:d
       <xs:documentation xml:lang="de">Geschlechtscodes für Personen. Wenn das Geschlecht nicht bekannt ist, soll kein Geschlechtseintrag hinzugefügt werden. Der Code `non_binary` soll zusammen mit einer Bezeichnung verwendet werden, um weitere Angaben zum selbst deklarierten Geschlecht bereitzustellen.</xs:documentation>
       <xs:documentation xml:lang="fr">Codes de sexe pour les personnes. Si le sexe n'est pas connu, aucune entrée de sexe ne doit être ajoutée. Le code `non_binary` doit être utilisé avec un libellé afin de fournir de plus amples détails sur le sexe auto-déclaré.</xs:documentation>
     </xs:annotation>
-    <xs:restriction base="xs:string">
+    <xs:restriction base="xs:token">
       <xs:enumeration value="male">
         <xs:annotation>
           <xs:documentation xml:lang="de">Männlich.</xs:documentation>
@@ -710,7 +710,7 @@ La forme juridique ne relève pas de ce vocabulaire, mais de `legal_form`.</xs:d
       <xs:documentation xml:lang="de">Rechtsformen gemäss der Codeliste des Bundesamts für Statistik auf der I14Y-Plattform, konform zu eCH-0108 (Unternehmensstammdaten und Unternehmensregister). Siehe https://register.ld.admin.ch/i14y/concept/legalForm</xs:documentation>
       <xs:documentation xml:lang="fr">Formes juridiques selon la liste de codes publiée par l'Office fédéral de la statistique sur la plateforme I14Y, conforme à eCH-0108 (données de base des entreprises et registre des entreprises). Voir https://register.ld.admin.ch/i14y/concept/legalForm</xs:documentation>
     </xs:annotation>
-    <xs:restriction base="xs:string">
+    <xs:restriction base="xs:token">
       <xs:enumeration value="0101">
         <xs:annotation>
           <xs:documentation xml:lang="de">Einzelunternehmen.</xs:documentation>
@@ -1011,7 +1011,7 @@ La forme juridique ne relève pas de ce vocabulaire, mais de `legal_form`.</xs:d
       <xs:documentation xml:lang="fr">Une classe mixin qui fournit des slots pour l'identification d'une entité. Elle est utilisée pour les entités identifiées en propre ; leur `global_uri` constitue l'identifiant et est donc obligatoire.</xs:documentation>
     </xs:annotation>
     <xs:sequence>
-      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Lokaler Identifikator. Bspw. eine UUID aus dem Ratsinformationssystem.</xs:documentation>
           <xs:documentation xml:lang="fr">Identifiant local. Par exemple, un UUID issu du système d'information du conseil.</xs:documentation>
@@ -1037,7 +1037,7 @@ La forme juridique ne relève pas de ce vocabulaire, mais de `legal_form`.</xs:d
       <xs:documentation xml:lang="fr">Une classe mixin qui fournit les slots par lesquels une référence désigne l'entité vers laquelle elle pointe. Contrairement à `HasIdentification`, elle n'identifie pas l'objet référençant lui-même ; c'est pourquoi `global_uri` n'y est ni identifiant ni obligatoire : un système qui ne dispose que de l'identifiant local de l'entité référencée indique celui-ci. Une classe de référence utilisant ce mixin doit exiger au moins l'un des deux.</xs:documentation>
     </xs:annotation>
     <xs:sequence>
-      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Lokaler Identifikator der referenzierten Entität. Er wird innerhalb derselben Lieferung aufgelöst.</xs:documentation>
           <xs:documentation xml:lang="fr">Identifiant local de l'entité référencée. Il est résolu au sein de la même livraison.</xs:documentation>
@@ -1191,7 +1191,7 @@ et de durée d'événement et ajoute un slot de remarque en texte libre.
 Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au type.</xs:documentation>
     </xs:annotation>
     <xs:sequence>
-      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Lokaler Identifikator. Bspw. eine UUID aus dem Ratsinformationssystem.</xs:documentation>
           <xs:documentation xml:lang="fr">Identifiant local. Par exemple, un UUID issu du système d'information du conseil.</xs:documentation>
@@ -1257,7 +1257,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">La date et l'heure de fin planifiées d'un événement ou d'une occurrence avec durée.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="remark" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="remark" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Freitext-Bemerkung oder Notiz für Sonderfälle oder zusätzlichen Kontext zu einem Prozessschritt oder einer Entität.</xs:documentation>
           <xs:documentation xml:lang="fr">Remarque ou note en texte libre pour les cas particuliers ou pour un contexte supplémentaire relatif à une étape de processus ou à une entité.</xs:documentation>
@@ -1271,7 +1271,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
       <xs:documentation xml:lang="fr">Une chaîne de caractères multilingue avec indication de la langue.</xs:documentation>
     </xs:annotation>
     <xs:sequence>
-      <xs:element name="value" minOccurs="1" maxOccurs="1" type="xs:string">
+      <xs:element name="value" minOccurs="1" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Der eigentliche Wert einer Information neben weiteren attributen wie Typ, Sprache, etc.</xs:documentation>
           <xs:documentation xml:lang="fr">La valeur proprement dite d'une information, en plus d'autres attributs tels que le type, la langue, etc.</xs:documentation>
@@ -1283,7 +1283,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">Code de langue au format ISO 639-1 (deux lettres minuscules, par ex. « de », « fr », « it », « en »).</xs:documentation>
         </xs:annotation>
         <xs:simpleType>
-          <xs:restriction base="xs:string">
+          <xs:restriction base="xs:token">
             <xs:pattern value="[a-z]{2}"/>
           </xs:restriction>
         </xs:simpleType>
@@ -1308,7 +1308,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">Code de langue au format ISO 639-1 (deux lettres minuscules, par ex. « de », « fr », « it », « en »).</xs:documentation>
         </xs:annotation>
         <xs:simpleType>
-          <xs:restriction base="xs:string">
+          <xs:restriction base="xs:token">
             <xs:pattern value="[a-z]{2}"/>
           </xs:restriction>
         </xs:simpleType>
@@ -1321,25 +1321,25 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
       <xs:documentation xml:lang="fr">Référence abrégée à une personne avec les principales données d'identification au moment de la liaison. Préserve l'exactitude historique même si la personne change ultérieurement. La personne référencée est désignée par `local_id` ou `global_uri` ; au moins l'un des deux est requis.</xs:documentation>
     </xs:annotation>
     <xs:sequence>
-      <xs:element name="label" minOccurs="1" maxOccurs="1" type="xs:string">
+      <xs:element name="label" minOccurs="1" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Obligatorischer Kurzname zur Identifikation der Person innerhalb der Organisation (z.B. mit Geburtsjahr zur Unterscheidung von Personen mit gleichem Namen).</xs:documentation>
           <xs:documentation xml:lang="fr">Nom d'affichage court obligatoire permettant d'identifier la personne au sein de l'organisation (par ex. avec l'ajout de l'année de naissance afin de distinguer les personnes portant le même nom).</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="label_long" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="label_long" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Optionaler langer Anzeigename mit akademischen Titeln und vollständigem amtlichem Namen (z.B. "Dr. Maria Muster-Beispiel").</xs:documentation>
           <xs:documentation xml:lang="fr">Nom d'affichage long facultatif comprenant les titres académiques et le nom officiel complet (par ex. « Dr. Maria Muster-Beispiel »).</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="group_label" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="group_label" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Name des Gremiums zum Zeitpunkt der Verknüpfung.</xs:documentation>
           <xs:documentation xml:lang="fr">Nom de l'organe/du groupe au moment de la liaison.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Lokaler Identifikator der referenzierten Entität. Er wird innerhalb derselben Lieferung aufgelöst.</xs:documentation>
           <xs:documentation xml:lang="fr">Identifiant local de l'entité référencée. Il est résolu au sein de la même livraison.</xs:documentation>
@@ -1365,7 +1365,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
       <xs:documentation xml:lang="fr">Référence abrégée à un groupe avec les principales données d'identification au moment de la liaison. Le groupe référencé est désigné par `local_id` ou `global_uri` ; au moins l'un des deux est requis. Un `local_id` est résolu au sein de la même livraison, un `global_uri` également au-delà.</xs:documentation>
     </xs:annotation>
     <xs:sequence>
-      <xs:element name="label" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="label" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Möglichkeit bei einer strukturierten Information, ein Label zu vergeben (bspw. Anzeigename, Anstellung, etc.).</xs:documentation>
           <xs:documentation xml:lang="fr">Attribuer un label à une information structurée (par ex. nom d'affichage, poste, etc.).</xs:documentation>
@@ -1377,7 +1377,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">Abréviation (peut être multilingue).</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Lokaler Identifikator der referenzierten Entität. Er wird innerhalb derselben Lieferung aufgelöst.</xs:documentation>
           <xs:documentation xml:lang="fr">Identifiant local de l'entité référencée. Il est résolu au sein de la même livraison.</xs:documentation>
@@ -1393,6 +1393,178 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
         <xs:annotation>
           <xs:documentation xml:lang="de">Eine URI, die auf eine Wikidata-Entität verweist, z.B. http://www.wikidata.org/entity/Q813067 für Beat Jans.</xs:documentation>
           <xs:documentation xml:lang="fr">Une URI qui renvoie à une entité Wikidata, p. ex. http://www.wikidata.org/entity/Q813067 pour Beat Jans.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="IsEventReference">
+    <xs:annotation>
+      <xs:documentation xml:lang="de">Eine Mixin-Klasse für Kurzreferenzen auf ein Ereignis des Ratsbetriebs (eCH-0293): Sitzung, Traktandum, Abstimmung oder Wortmeldung. Neben der Identifikation des referenzierten Ereignisses hält sie nur dessen Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung fest. Der Inhalt des Ereignisses selbst (Stimmenzahlen, Einzelstimmen, Redetext usw.) wird in der Referenz nicht wiederholt, sondern bleibt in dem Standard, der ihn definiert.</xs:documentation>
+      <xs:documentation xml:lang="fr">Une classe mixin pour les références abrégées à un événement de l'activité parlementaire (eCH-0293) : séance, point de l'ordre du jour, vote ou intervention. Outre l'identification de l'événement référencé, elle ne retient que sa désignation ainsi que sa date et son heure au moment de la liaison. Le contenu de l'événement lui-même (nombre de voix, voix individuelles, texte de l'intervention, etc.) n'est pas repris dans la référence, mais reste dans le standard qui le définit.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="label" minOccurs="0" maxOccurs="1" type="xs:token">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Kurzbezeichnung des referenzierten Ereignisses zum Zeitpunkt der Verknüpfung (z.B. Traktandennummer und Titel, Abstimmungsgegenstand, sprechende Person).</xs:documentation>
+          <xs:documentation xml:lang="fr">Désignation abrégée de l'événement référencé au moment de la liaison (p. ex. numéro et titre du point de l'ordre du jour, objet du vote, orateur ou oratrice).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="datetime_actual" minOccurs="1" maxOccurs="1" type="xs:dateTime">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Datum und Uhrzeit, zu denen das referenzierte Ereignis tatsächlich stattfand (bei Sitzungen und Traktanden: deren tatsächlicher Beginn). Obligatorisch, damit eine Referenz ohne Auflösen zeitlich eingeordnet und sortiert werden kann.</xs:documentation>
+          <xs:documentation xml:lang="fr">Date et heure auxquelles l'événement référencé a effectivement eu lieu (pour les séances et les points de l'ordre du jour : leur début effectif). Obligatoire, afin qu'une référence puisse être située dans le temps et triée sans devoir la résoudre.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="MeetingReference">
+    <xs:annotation>
+      <xs:documentation xml:lang="de">Kurzreferenz auf eine Sitzung (eCH-0293 Meeting) mit Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung. Die referenzierte Sitzung wird über `local_id` oder `global_uri` bezeichnet; mindestens eines von beiden ist erforderlich.</xs:documentation>
+      <xs:documentation xml:lang="fr">Référence abrégée à une séance (eCH-0293 Meeting) avec sa désignation ainsi que sa date et son heure au moment de la liaison. La séance référencée est désignée par `local_id` ou `global_uri` ; au moins l'un des deux est requis.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:token">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Lokaler Identifikator der referenzierten Entität. Er wird innerhalb derselben Lieferung aufgelöst.</xs:documentation>
+          <xs:documentation xml:lang="fr">Identifiant local de l'entité référencée. Il est résolu au sein de la même livraison.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="global_uri" minOccurs="0" maxOccurs="1" type="xs:anyURI">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Die eindeutige, global gültige URI der referenzierten Entität. Im Unterschied zu einer local_id ist sie auch über die Lieferung hinaus auflösbar.</xs:documentation>
+          <xs:documentation xml:lang="fr">L'URI unique et globalement valide de l'entité référencée. Contrairement à un local_id, elle est également résoluble au-delà de la livraison.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="wikidata_uri" minOccurs="0" maxOccurs="1" type="xs:anyURI">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Eine URI, die auf eine Wikidata-Entität verweist, z.B. http://www.wikidata.org/entity/Q813067 für Beat Jans.</xs:documentation>
+          <xs:documentation xml:lang="fr">Une URI qui renvoie à une entité Wikidata, p. ex. http://www.wikidata.org/entity/Q813067 pour Beat Jans.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="label" minOccurs="0" maxOccurs="1" type="xs:token">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Kurzbezeichnung des referenzierten Ereignisses zum Zeitpunkt der Verknüpfung (z.B. Traktandennummer und Titel, Abstimmungsgegenstand, sprechende Person).</xs:documentation>
+          <xs:documentation xml:lang="fr">Désignation abrégée de l'événement référencé au moment de la liaison (p. ex. numéro et titre du point de l'ordre du jour, objet du vote, orateur ou oratrice).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="datetime_actual" minOccurs="1" maxOccurs="1" type="xs:dateTime">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Datum und Uhrzeit, zu denen das referenzierte Ereignis tatsächlich stattfand (bei Sitzungen und Traktanden: deren tatsächlicher Beginn). Obligatorisch, damit eine Referenz ohne Auflösen zeitlich eingeordnet und sortiert werden kann.</xs:documentation>
+          <xs:documentation xml:lang="fr">Date et heure auxquelles l'événement référencé a effectivement eu lieu (pour les séances et les points de l'ordre du jour : leur début effectif). Obligatoire, afin qu'une référence puisse être située dans le temps et triée sans devoir la résoudre.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="AgendaItemReference">
+    <xs:annotation>
+      <xs:documentation xml:lang="de">Kurzreferenz auf ein Traktandum (eCH-0293 AgendaItem oder ProtocolItem) mit Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung. Das referenzierte Traktandum wird über `local_id` oder `global_uri` bezeichnet; mindestens eines von beiden ist erforderlich.</xs:documentation>
+      <xs:documentation xml:lang="fr">Référence abrégée à un point de l'ordre du jour (eCH-0293 AgendaItem ou ProtocolItem) avec sa désignation ainsi que sa date et son heure au moment de la liaison. Le point référencé est désigné par `local_id` ou `global_uri` ; au moins l'un des deux est requis.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:token">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Lokaler Identifikator der referenzierten Entität. Er wird innerhalb derselben Lieferung aufgelöst.</xs:documentation>
+          <xs:documentation xml:lang="fr">Identifiant local de l'entité référencée. Il est résolu au sein de la même livraison.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="global_uri" minOccurs="0" maxOccurs="1" type="xs:anyURI">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Die eindeutige, global gültige URI der referenzierten Entität. Im Unterschied zu einer local_id ist sie auch über die Lieferung hinaus auflösbar.</xs:documentation>
+          <xs:documentation xml:lang="fr">L'URI unique et globalement valide de l'entité référencée. Contrairement à un local_id, elle est également résoluble au-delà de la livraison.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="wikidata_uri" minOccurs="0" maxOccurs="1" type="xs:anyURI">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Eine URI, die auf eine Wikidata-Entität verweist, z.B. http://www.wikidata.org/entity/Q813067 für Beat Jans.</xs:documentation>
+          <xs:documentation xml:lang="fr">Une URI qui renvoie à une entité Wikidata, p. ex. http://www.wikidata.org/entity/Q813067 pour Beat Jans.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="label" minOccurs="0" maxOccurs="1" type="xs:token">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Kurzbezeichnung des referenzierten Ereignisses zum Zeitpunkt der Verknüpfung (z.B. Traktandennummer und Titel, Abstimmungsgegenstand, sprechende Person).</xs:documentation>
+          <xs:documentation xml:lang="fr">Désignation abrégée de l'événement référencé au moment de la liaison (p. ex. numéro et titre du point de l'ordre du jour, objet du vote, orateur ou oratrice).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="datetime_actual" minOccurs="1" maxOccurs="1" type="xs:dateTime">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Datum und Uhrzeit, zu denen das referenzierte Ereignis tatsächlich stattfand (bei Sitzungen und Traktanden: deren tatsächlicher Beginn). Obligatorisch, damit eine Referenz ohne Auflösen zeitlich eingeordnet und sortiert werden kann.</xs:documentation>
+          <xs:documentation xml:lang="fr">Date et heure auxquelles l'événement référencé a effectivement eu lieu (pour les séances et les points de l'ordre du jour : leur début effectif). Obligatoire, afin qu'une référence puisse être située dans le temps et triée sans devoir la résoudre.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="VotingReference">
+    <xs:annotation>
+      <xs:documentation xml:lang="de">Kurzreferenz auf eine Abstimmung (eCH-0293 Voting) mit Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung. Stimmenzahlen und Einzelstimmen werden hier nicht wiederholt; sie bleiben in eCH-0293. Die referenzierte Abstimmung wird über `local_id` oder `global_uri` bezeichnet; mindestens eines von beiden ist erforderlich.</xs:documentation>
+      <xs:documentation xml:lang="fr">Référence abrégée à un vote (eCH-0293 Voting) avec sa désignation ainsi que sa date et son heure au moment de la liaison. Le nombre de voix et les voix individuelles ne sont pas repris ici ; ils restent dans eCH-0293. Le vote référencé est désigné par `local_id` ou `global_uri` ; au moins l'un des deux est requis.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:token">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Lokaler Identifikator der referenzierten Entität. Er wird innerhalb derselben Lieferung aufgelöst.</xs:documentation>
+          <xs:documentation xml:lang="fr">Identifiant local de l'entité référencée. Il est résolu au sein de la même livraison.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="global_uri" minOccurs="0" maxOccurs="1" type="xs:anyURI">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Die eindeutige, global gültige URI der referenzierten Entität. Im Unterschied zu einer local_id ist sie auch über die Lieferung hinaus auflösbar.</xs:documentation>
+          <xs:documentation xml:lang="fr">L'URI unique et globalement valide de l'entité référencée. Contrairement à un local_id, elle est également résoluble au-delà de la livraison.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="wikidata_uri" minOccurs="0" maxOccurs="1" type="xs:anyURI">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Eine URI, die auf eine Wikidata-Entität verweist, z.B. http://www.wikidata.org/entity/Q813067 für Beat Jans.</xs:documentation>
+          <xs:documentation xml:lang="fr">Une URI qui renvoie à une entité Wikidata, p. ex. http://www.wikidata.org/entity/Q813067 pour Beat Jans.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="label" minOccurs="0" maxOccurs="1" type="xs:token">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Kurzbezeichnung des referenzierten Ereignisses zum Zeitpunkt der Verknüpfung (z.B. Traktandennummer und Titel, Abstimmungsgegenstand, sprechende Person).</xs:documentation>
+          <xs:documentation xml:lang="fr">Désignation abrégée de l'événement référencé au moment de la liaison (p. ex. numéro et titre du point de l'ordre du jour, objet du vote, orateur ou oratrice).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="datetime_actual" minOccurs="1" maxOccurs="1" type="xs:dateTime">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Datum und Uhrzeit, zu denen das referenzierte Ereignis tatsächlich stattfand (bei Sitzungen und Traktanden: deren tatsächlicher Beginn). Obligatorisch, damit eine Referenz ohne Auflösen zeitlich eingeordnet und sortiert werden kann.</xs:documentation>
+          <xs:documentation xml:lang="fr">Date et heure auxquelles l'événement référencé a effectivement eu lieu (pour les séances et les points de l'ordre du jour : leur début effectif). Obligatoire, afin qu'une référence puisse être située dans le temps et triée sans devoir la résoudre.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SpeechReference">
+    <xs:annotation>
+      <xs:documentation xml:lang="de">Kurzreferenz auf eine Wortmeldung (eCH-0293 Speech) mit Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung. Der Redetext wird hier nicht wiederholt; er bleibt in eCH-0293. Die referenzierte Wortmeldung wird über `local_id` oder `global_uri` bezeichnet; mindestens eines von beiden ist erforderlich.</xs:documentation>
+      <xs:documentation xml:lang="fr">Référence abrégée à une intervention (eCH-0293 Speech) avec sa désignation ainsi que sa date et son heure au moment de la liaison. Le texte de l'intervention n'est pas repris ici ; il reste dans eCH-0293. L'intervention référencée est désignée par `local_id` ou `global_uri` ; au moins l'un des deux est requis.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:token">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Lokaler Identifikator der referenzierten Entität. Er wird innerhalb derselben Lieferung aufgelöst.</xs:documentation>
+          <xs:documentation xml:lang="fr">Identifiant local de l'entité référencée. Il est résolu au sein de la même livraison.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="global_uri" minOccurs="0" maxOccurs="1" type="xs:anyURI">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Die eindeutige, global gültige URI der referenzierten Entität. Im Unterschied zu einer local_id ist sie auch über die Lieferung hinaus auflösbar.</xs:documentation>
+          <xs:documentation xml:lang="fr">L'URI unique et globalement valide de l'entité référencée. Contrairement à un local_id, elle est également résoluble au-delà de la livraison.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="wikidata_uri" minOccurs="0" maxOccurs="1" type="xs:anyURI">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Eine URI, die auf eine Wikidata-Entität verweist, z.B. http://www.wikidata.org/entity/Q813067 für Beat Jans.</xs:documentation>
+          <xs:documentation xml:lang="fr">Une URI qui renvoie à une entité Wikidata, p. ex. http://www.wikidata.org/entity/Q813067 pour Beat Jans.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="label" minOccurs="0" maxOccurs="1" type="xs:token">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Kurzbezeichnung des referenzierten Ereignisses zum Zeitpunkt der Verknüpfung (z.B. Traktandennummer und Titel, Abstimmungsgegenstand, sprechende Person).</xs:documentation>
+          <xs:documentation xml:lang="fr">Désignation abrégée de l'événement référencé au moment de la liaison (p. ex. numéro et titre du point de l'ordre du jour, objet du vote, orateur ou oratrice).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="datetime_actual" minOccurs="1" maxOccurs="1" type="xs:dateTime">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Datum und Uhrzeit, zu denen das referenzierte Ereignis tatsächlich stattfand (bei Sitzungen und Traktanden: deren tatsächlicher Beginn). Obligatorisch, damit eine Referenz ohne Auflösen zeitlich eingeordnet und sortiert werden kann.</xs:documentation>
+          <xs:documentation xml:lang="fr">Date et heure auxquelles l'événement référencé a effectivement eu lieu (pour les séances et les points de l'ordre du jour : leur début effectif). Obligatoire, afin qu'une référence puisse être située dans le temps et triée sans devoir la résoudre.</xs:documentation>
         </xs:annotation>
       </xs:element>
     </xs:sequence>
@@ -1427,7 +1599,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">Collection de liens d'intérêts.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Lokaler Identifikator. Bspw. eine UUID aus dem Ratsinformationssystem.</xs:documentation>
           <xs:documentation xml:lang="fr">Identifiant local. Par exemple, un UUID issu du système d'information du conseil.</xs:documentation>
@@ -1453,13 +1625,13 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
       <xs:documentation xml:lang="fr">Une personne avec des identifiants, des noms, des adresses, des nationalités et des professions.</xs:documentation>
     </xs:annotation>
     <xs:sequence>
-      <xs:element name="label" minOccurs="1" maxOccurs="1" type="xs:string">
+      <xs:element name="label" minOccurs="1" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Obligatorischer Kurzname zur Identifikation der Person innerhalb der Organisation (z.B. mit Geburtsjahr zur Unterscheidung von Personen mit gleichem Namen). Bevorzugt: PersonOfficialName (amtlicher Name) kombiniert mit PersonCallFirstName (Rufname).</xs:documentation>
           <xs:documentation xml:lang="fr">Nom d'affichage court et obligatoire permettant d'identifier la personne au sein de l'organisation (p. ex. avec l'ajout de l'année de naissance afin de distinguer des personnes portant le même nom). Recommandé : PersonOfficialName combiné avec PersonCallFirstName.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="label_long" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="label_long" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Optionaler langer Anzeigename mit akademischen Titeln und vollständigem amtlichem Namen (z.B. "Dr. Maria Muster-Beispiel").</xs:documentation>
           <xs:documentation xml:lang="fr">Nom d'affichage long et facultatif comprenant les titres académiques et le nom officiel complet (p. ex. « Dr. Maria Muster-Beispiel »).</xs:documentation>
@@ -1543,7 +1715,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">Collection de liens d'intérêts.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Lokaler Identifikator. Bspw. eine UUID aus dem Ratsinformationssystem.</xs:documentation>
           <xs:documentation xml:lang="fr">Identifiant local. Par exemple, un UUID issu du système d'information du conseil.</xs:documentation>
@@ -1623,7 +1795,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">IDE de l'organisation issu du registre fédéral IDE (uid.admin.ch), dans le format d'échange d'eCH-0108 : CHE suivi de neuf chiffres, sans séparateurs (p. ex. CHE106063525). Le dernier chiffre est un chiffre de contrôle calculé modulo 11. La forme pointée CHE-106.063.525 est la présentation utilisée par uid.admin.ch et n'est pas saisie ici.</xs:documentation>
         </xs:annotation>
         <xs:simpleType>
-          <xs:restriction base="xs:string">
+          <xs:restriction base="xs:token">
             <xs:pattern value="CHE[1-9][0-9]{8}"/>
           </xs:restriction>
         </xs:simpleType>
@@ -1652,7 +1824,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">Référence spatiale à une ressource LINDAS (numéro OFS de commune, numéro OFS de canton, district ou pays). Formats : commune : https://ld.admin.ch/municipality/1234, district : https://ld.admin.ch/district/2301, canton : https://ld.admin.ch/canton/23, pays : https://ld.admin.ch/country/CHE.</xs:documentation>
         </xs:annotation>
         <xs:simpleType>
-          <xs:restriction base="xs:string">
+          <xs:restriction base="xs:token">
             <xs:pattern value="https://ld\.admin\.ch/(country/[A-Z]{3}|canton/[0-9]+|district/[0-9]+|municipality/[0-9]+)"/>
           </xs:restriction>
         </xs:simpleType>
@@ -1669,19 +1841,19 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">Adresses avec type (privée, professionnelle, locale).</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="statutes_url" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="statutes_url" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">URL zu Parteistatuten (PDF oder Webseite; optional für Parteien).</xs:documentation>
           <xs:documentation xml:lang="fr">URL vers les statuts du parti (PDF ou page web ; facultatif pour les partis).</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="party_color" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="party_color" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Parteifarbe als Hexadezimalwert (optional für Parteien, z.B. "#FF0000").</xs:documentation>
           <xs:documentation xml:lang="fr">Couleur du parti sous forme de valeur hexadécimale (facultatif pour les partis, p. ex. « #FF0000 »).</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Lokaler Identifikator. Bspw. eine UUID aus dem Ratsinformationssystem.</xs:documentation>
           <xs:documentation xml:lang="fr">Identifiant local. Par exemple, un UUID issu du système d'information du conseil.</xs:documentation>
@@ -1785,7 +1957,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">Indique si l'affiliation est actuellement active. Peut compléter ou remplacer `valid_from`/`valid_through`. Si cette valeur n'est pas renseignée, l'activité est déduite des champs de validité temporelle.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Lokaler Identifikator. Bspw. eine UUID aus dem Ratsinformationssystem.</xs:documentation>
           <xs:documentation xml:lang="fr">Identifiant local. Par exemple, un UUID issu du système d'information du conseil.</xs:documentation>
@@ -1871,12 +2043,12 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">IDE de l'organisation issu du registre fédéral IDE (uid.admin.ch), dans le format d'échange d'eCH-0108 : CHE suivi de neuf chiffres, sans séparateurs (p. ex. CHE106063525). Le dernier chiffre est un chiffre de contrôle calculé modulo 11. La forme pointée CHE-106.063.525 est la présentation utilisée par uid.admin.ch et n'est pas saisie ici.</xs:documentation>
         </xs:annotation>
         <xs:simpleType>
-          <xs:restriction base="xs:string">
+          <xs:restriction base="xs:token">
             <xs:pattern value="CHE[1-9][0-9]{8}"/>
           </xs:restriction>
         </xs:simpleType>
       </xs:element>
-      <xs:element name="organization_address" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="organization_address" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Adresse der Organisation.</xs:documentation>
           <xs:documentation xml:lang="fr">Adresse de l'organisation.</xs:documentation>
@@ -1912,7 +2084,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">Fonction ou rôle dans l'organisation (p. ex. président/e, vice-président/e, membre, délégué, directeur/directrice, conseiller/ère), avec la langue dans laquelle elle est publiée ; une entrée est saisie par langue.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Lokaler Identifikator. Bspw. eine UUID aus dem Ratsinformationssystem.</xs:documentation>
           <xs:documentation xml:lang="fr">Identifiant local. Par exemple, un UUID issu du système d'information du conseil.</xs:documentation>
@@ -1986,7 +2158,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">Type de nom selon eCH-0011 (personNameData).</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="value" minOccurs="1" maxOccurs="1" type="xs:string">
+      <xs:element name="value" minOccurs="1" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Der eigentliche Wert einer Information neben weiteren attributen wie Typ, Sprache, etc.</xs:documentation>
           <xs:documentation xml:lang="fr">La valeur proprement dite d'une information, en plus d'autres attributs tels que le type, la langue, etc.</xs:documentation>
@@ -2035,7 +2207,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           </xs:restriction>
         </xs:simpleType>
       </xs:element>
-      <xs:element name="street_address" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="street_address" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Strassenadresse.</xs:documentation>
           <xs:documentation xml:lang="fr">Adresse (rue).</xs:documentation>
@@ -2047,7 +2219,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">Code postal.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="postal_locality" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="postal_locality" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Ort.</xs:documentation>
           <xs:documentation xml:lang="fr">Localité.</xs:documentation>
@@ -2059,7 +2231,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">Code de pays ISO 3166-1 alpha-2.</xs:documentation>
         </xs:annotation>
         <xs:simpleType>
-          <xs:restriction base="xs:string">
+          <xs:restriction base="xs:token">
             <xs:pattern value="[A-Z]{2}"/>
           </xs:restriction>
         </xs:simpleType>
@@ -2078,7 +2250,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">Code de langue au format ISO 639-1 (deux lettres minuscules, par ex. « de », « fr », « it », « en »).</xs:documentation>
         </xs:annotation>
         <xs:simpleType>
-          <xs:restriction base="xs:string">
+          <xs:restriction base="xs:token">
             <xs:pattern value="[a-z]{2}"/>
           </xs:restriction>
         </xs:simpleType>
@@ -2109,7 +2281,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">Code de pays ISO 3166-1 alpha-2.</xs:documentation>
         </xs:annotation>
         <xs:simpleType>
-          <xs:restriction base="xs:string">
+          <xs:restriction base="xs:token">
             <xs:pattern value="[A-Z]{2}"/>
           </xs:restriction>
         </xs:simpleType>
@@ -2146,13 +2318,13 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">Code de sexe. Valeurs recommandées : male, female, non_binary.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="label" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="label" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Möglichkeit bei einer strukturierten Information, ein Label zu vergeben (bspw. Anzeigename, Anstellung, etc.).</xs:documentation>
           <xs:documentation xml:lang="fr">Attribuer un label à une information structurée (par ex. nom d'affichage, poste, etc.).</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="pronouns" minOccurs="0" maxOccurs="unbounded" type="xs:string">
+      <xs:element name="pronouns" minOccurs="0" maxOccurs="unbounded" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Von der Person verwendete Pronomen.</xs:documentation>
           <xs:documentation xml:lang="fr">Pronoms utilisés par la personne.</xs:documentation>
@@ -2190,7 +2362,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">Indique si l'activité est rémunérée.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="occupation_code" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="occupation_code" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">ISCO-19 Code der Tätigkeit.</xs:documentation>
           <xs:documentation xml:lang="fr">Code ISCO-19 du métier.</xs:documentation>
@@ -2208,7 +2380,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">IDE de l'organisation issu du registre fédéral IDE (uid.admin.ch), dans le format d'échange d'eCH-0108 : CHE suivi de neuf chiffres, sans séparateurs (p. ex. CHE106063525). Le dernier chiffre est un chiffre de contrôle calculé modulo 11. La forme pointée CHE-106.063.525 est la présentation utilisée par uid.admin.ch et n'est pas saisie ici.</xs:documentation>
         </xs:annotation>
         <xs:simpleType>
-          <xs:restriction base="xs:string">
+          <xs:restriction base="xs:token">
             <xs:pattern value="CHE[1-9][0-9]{8}"/>
           </xs:restriction>
         </xs:simpleType>
@@ -2251,13 +2423,13 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">Type de formation ou d'éducation.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="training_code" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="training_code" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">ISCO-19 Code der Ausbildung oder Bildung.</xs:documentation>
           <xs:documentation xml:lang="fr">Code ISCO-19 de la formation ou de l'éducation.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="value" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="value" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Der eigentliche Wert einer Information neben weiteren attributen wie Typ, Sprache, etc.</xs:documentation>
           <xs:documentation xml:lang="fr">La valeur proprement dite d'une information, en plus d'autres attributs tels que le type, la langue, etc.</xs:documentation>
@@ -2295,13 +2467,13 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">Type d'informations de contact.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="value" minOccurs="1" maxOccurs="1" type="xs:string">
+      <xs:element name="value" minOccurs="1" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Der eigentliche Wert einer Information neben weiteren attributen wie Typ, Sprache, etc.</xs:documentation>
           <xs:documentation xml:lang="fr">La valeur proprement dite d'une information, en plus d'autres attributs tels que le type, la langue, etc.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="label" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="label" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Möglichkeit bei einer strukturierten Information, ein Label zu vergeben (bspw. Anzeigename, Anstellung, etc.).</xs:documentation>
           <xs:documentation xml:lang="fr">Attribuer un label à une information structurée (par ex. nom d'affichage, poste, etc.).</xs:documentation>
@@ -2321,7 +2493,7 @@ Les classes d'étape concrètes ajoutent leurs propres slots spécifiques au typ
           <xs:documentation xml:lang="fr">Désignation de la circonscription électorale telle qu'elle est publiée par l'organe compétent pour l'élection, avec la langue dans laquelle elle est publiée. Lorsqu'une circonscription porte officiellement un nom dans plusieurs langues, une entrée est saisie par langue.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:string">
+      <xs:element name="local_id" minOccurs="0" maxOccurs="1" type="xs:token">
         <xs:annotation>
           <xs:documentation xml:lang="de">Lokaler Identifikator. Bspw. eine UUID aus dem Ratsinformationssystem.</xs:documentation>
           <xs:documentation xml:lang="fr">Identifiant local. Par exemple, un UUID issu du système d'information du conseil.</xs:documentation>
@@ -2401,6 +2573,10 @@ Les circonscriptions qui ne correspondent à aucune unité spatiale officielle, 
   <xs:element name="MultilingualUri" type="MultilingualUri"/>
   <xs:element name="PersonReference" type="PersonReference"/>
   <xs:element name="GroupReference" type="GroupReference"/>
+  <xs:element name="MeetingReference" type="MeetingReference"/>
+  <xs:element name="AgendaItemReference" type="AgendaItemReference"/>
+  <xs:element name="VotingReference" type="VotingReference"/>
+  <xs:element name="SpeechReference" type="SpeechReference"/>
   <xs:element name="Container" type="Container">
     <xs:key name="Person_key">
       <xs:selector xpath=".//tns:persons"/>

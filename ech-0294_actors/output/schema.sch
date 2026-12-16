@@ -1,6 +1,6 @@
 <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron">
   <sch:title>Schematron rules for LinkML schema: actors-schema</sch:title>
-  <sch:ns prefix="ns" uri="https://ld.ech.ch/schema/0294/actors/"/>
+  <sch:ns prefix="ns" uri="https://ld.ech.ch/schema/0294/actors"/>
   <sch:pattern>
     <sch:rule context="ns:PersonReference | ns:person_reference">
       <sch:assert test="(((ns:local_id)) or ((ns:global_uri)))">PersonReference: any_of: local_id | global_uri</sch:assert>
@@ -9,6 +9,26 @@
   <sch:pattern>
     <sch:rule context="ns:GroupReference | ns:parent_groups | ns:group_reference">
       <sch:assert test="(((ns:local_id)) or ((ns:global_uri)))">GroupReference: any_of: local_id | global_uri</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern>
+    <sch:rule context="ns:MeetingReference">
+      <sch:assert test="(((ns:local_id)) or ((ns:global_uri)))">MeetingReference: any_of: local_id | global_uri</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern>
+    <sch:rule context="ns:AgendaItemReference">
+      <sch:assert test="(((ns:local_id)) or ((ns:global_uri)))">AgendaItemReference: any_of: local_id | global_uri</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern>
+    <sch:rule context="ns:VotingReference">
+      <sch:assert test="(((ns:local_id)) or ((ns:global_uri)))">VotingReference: any_of: local_id | global_uri</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern>
+    <sch:rule context="ns:SpeechReference">
+      <sch:assert test="(((ns:local_id)) or ((ns:global_uri)))">SpeechReference: any_of: local_id | global_uri</sch:assert>
     </sch:rule>
   </sch:pattern>
   <sch:pattern>

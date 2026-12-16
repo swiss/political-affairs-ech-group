@@ -84,6 +84,68 @@
             "title": "AddressTypeEnum",
             "type": "string"
         },
+        "AgendaItemReference": {
+            "additionalProperties": false,
+            "anyOf": [
+                {
+                    "properties": {
+                        "local_id": {}
+                    },
+                    "required": [
+                        "local_id"
+                    ]
+                },
+                {
+                    "properties": {
+                        "global_uri": {}
+                    },
+                    "required": [
+                        "global_uri"
+                    ]
+                }
+            ],
+            "description": "Lightweight reference to an agenda item (eCH-0293 AgendaItem or ProtocolItem) with its label and date and time at time of linking. The referenced agenda item is identified by `local_id` or `global_uri`; at least one of the two is required.",
+            "properties": {
+                "datetime_actual": {
+                    "description": "Date and time at which the referenced event actually took place (for meetings and agenda items: their actual begin). Mandatory, so that a reference can be placed in time and ordered without resolving it.\n",
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "global_uri": {
+                    "description": "The unique, globally valid URI of the referenced entity. Unlike a local_id it also resolves beyond the delivery.\n",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "label": {
+                    "description": "Short designation of the referenced event at time of linking (e.g. agenda item number and title, subject of the voting, speaker).\n",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "local_id": {
+                    "description": "Local identifier of the referenced entity. It is resolved within the same delivery.\n",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "wikidata_uri": {
+                    "description": "A URI that refers to a Wikidata entity, e.g. http://www.wikidata.org/entity/Q813067 for Beat Jans.\n",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "datetime_actual"
+            ],
+            "title": "AgendaItemReference",
+            "type": "object"
+        },
         "Citizenship": {
             "additionalProperties": false,
             "description": "Citizenship (also used for Nationality) of a person indicating the country and temporal validity. If there is no `valid_from` provided, the information is not known. If it is known that the citizenship is valid from birth, the birthdate is to be repeated here. If there is no `valid_through`, the citizenship is still active.",
@@ -994,6 +1056,29 @@
             "title": "InterestTypeEnum",
             "type": "string"
         },
+        "IsEventReference": {
+            "additionalProperties": false,
+            "description": "A mixin class for lightweight references to an event of parliamentary operations (eCH-0293): meeting, agenda item, voting or speech. Besides the identification of the referenced event it holds only its label and its date and time at time of linking. The content of the event itself (vote counts, individual votes, speech text etc.) is not repeated in the reference but remains in the standard that defines it.",
+            "properties": {
+                "datetime_actual": {
+                    "description": "Date and time at which the referenced event actually took place (for meetings and agenda items: their actual begin). Mandatory, so that a reference can be placed in time and ordered without resolving it.\n",
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "label": {
+                    "description": "Short designation of the referenced event at time of linking (e.g. agenda item number and title, subject of the voting, speaker).\n",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "datetime_actual"
+            ],
+            "title": "IsEventReference",
+            "type": "object"
+        },
         "IsEventWithDuration": {
             "additionalProperties": false,
             "description": "A mixin class that provides slots for modeling events or occurrences with time duration.",
@@ -1280,6 +1365,68 @@
             ],
             "title": "LegalFormEnum",
             "type": "string"
+        },
+        "MeetingReference": {
+            "additionalProperties": false,
+            "anyOf": [
+                {
+                    "properties": {
+                        "local_id": {}
+                    },
+                    "required": [
+                        "local_id"
+                    ]
+                },
+                {
+                    "properties": {
+                        "global_uri": {}
+                    },
+                    "required": [
+                        "global_uri"
+                    ]
+                }
+            ],
+            "description": "Lightweight reference to a meeting (eCH-0293 Meeting) with its label and date and time at time of linking. The referenced meeting is identified by `local_id` or `global_uri`; at least one of the two is required.",
+            "properties": {
+                "datetime_actual": {
+                    "description": "Date and time at which the referenced event actually took place (for meetings and agenda items: their actual begin). Mandatory, so that a reference can be placed in time and ordered without resolving it.\n",
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "global_uri": {
+                    "description": "The unique, globally valid URI of the referenced entity. Unlike a local_id it also resolves beyond the delivery.\n",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "label": {
+                    "description": "Short designation of the referenced event at time of linking (e.g. agenda item number and title, subject of the voting, speaker).\n",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "local_id": {
+                    "description": "Local identifier of the referenced entity. It is resolved within the same delivery.\n",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "wikidata_uri": {
+                    "description": "A URI that refers to a Wikidata entity, e.g. http://www.wikidata.org/entity/Q813067 for Beat Jans.\n",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "datetime_actual"
+            ],
+            "title": "MeetingReference",
+            "type": "object"
         },
         "Membership": {
             "additionalProperties": false,
@@ -1960,6 +2107,68 @@
             "title": "RoleType",
             "type": "object"
         },
+        "SpeechReference": {
+            "additionalProperties": false,
+            "anyOf": [
+                {
+                    "properties": {
+                        "local_id": {}
+                    },
+                    "required": [
+                        "local_id"
+                    ]
+                },
+                {
+                    "properties": {
+                        "global_uri": {}
+                    },
+                    "required": [
+                        "global_uri"
+                    ]
+                }
+            ],
+            "description": "Lightweight reference to a speech (eCH-0293 Speech) with its label and date and time at time of linking. The speech text is not repeated here; it remains in eCH-0293. The referenced speech is identified by `local_id` or `global_uri`; at least one of the two is required.",
+            "properties": {
+                "datetime_actual": {
+                    "description": "Date and time at which the referenced event actually took place (for meetings and agenda items: their actual begin). Mandatory, so that a reference can be placed in time and ordered without resolving it.\n",
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "global_uri": {
+                    "description": "The unique, globally valid URI of the referenced entity. Unlike a local_id it also resolves beyond the delivery.\n",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "label": {
+                    "description": "Short designation of the referenced event at time of linking (e.g. agenda item number and title, subject of the voting, speaker).\n",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "local_id": {
+                    "description": "Local identifier of the referenced entity. It is resolved within the same delivery.\n",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "wikidata_uri": {
+                    "description": "A URI that refers to a Wikidata entity, e.g. http://www.wikidata.org/entity/Q813067 for Beat Jans.\n",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "datetime_actual"
+            ],
+            "title": "SpeechReference",
+            "type": "object"
+        },
         "Training": {
             "additionalProperties": false,
             "anyOf": [
@@ -2091,6 +2300,68 @@
             ],
             "title": "TrainingTypeEnum",
             "type": "string"
+        },
+        "VotingReference": {
+            "additionalProperties": false,
+            "anyOf": [
+                {
+                    "properties": {
+                        "local_id": {}
+                    },
+                    "required": [
+                        "local_id"
+                    ]
+                },
+                {
+                    "properties": {
+                        "global_uri": {}
+                    },
+                    "required": [
+                        "global_uri"
+                    ]
+                }
+            ],
+            "description": "Lightweight reference to a voting (eCH-0293 Voting) with its label and date and time at time of linking. Vote counts and individual votes are not repeated here; they remain in eCH-0293. The referenced voting is identified by `local_id` or `global_uri`; at least one of the two is required.",
+            "properties": {
+                "datetime_actual": {
+                    "description": "Date and time at which the referenced event actually took place (for meetings and agenda items: their actual begin). Mandatory, so that a reference can be placed in time and ordered without resolving it.\n",
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "global_uri": {
+                    "description": "The unique, globally valid URI of the referenced entity. Unlike a local_id it also resolves beyond the delivery.\n",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "label": {
+                    "description": "Short designation of the referenced event at time of linking (e.g. agenda item number and title, subject of the voting, speaker).\n",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "local_id": {
+                    "description": "Local identifier of the referenced entity. It is resolved within the same delivery.\n",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "wikidata_uri": {
+                    "description": "A URI that refers to a Wikidata entity, e.g. http://www.wikidata.org/entity/Q813067 for Beat Jans.\n",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "datetime_actual"
+            ],
+            "title": "VotingReference",
+            "type": "object"
         }
     },
     "$id": "https://ld.ech.ch/schema/0294/actors",

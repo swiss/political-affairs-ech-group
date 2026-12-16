@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Container xmlns="https://ld.ech.ch/schema/0294/actors/">
+<Container xmlns="https://ld.ech.ch/schema/0294/actors">
   <interest_links>
     <person_reference>
       <label>Thierry Burkart</label>

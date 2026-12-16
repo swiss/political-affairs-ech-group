@@ -25,7 +25,7 @@ _Une classe mixin qui fournit les slots par lesquels une référence désigne l'
 
 ### Utilisation de mixin
 
-[PersonReference](PersonReference.md), [GroupReference](GroupReference.md)
+[PersonReference](PersonReference.md), [GroupReference](GroupReference.md), [MeetingReference](MeetingReference.md), [AgendaItemReference](AgendaItemReference.md), [VotingReference](VotingReference.md), [SpeechReference](SpeechReference.md)
 
 
 
