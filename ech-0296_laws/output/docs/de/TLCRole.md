@@ -72,6 +72,15 @@ tlc_roles:
   show_as: Détenteur des droits
 
 ```
+#### Beispiel TLCRole: sr101 1 2
+
+```yaml
+tlc_roles:
+- eId: rightsHolder
+  href: http://data.legilux.public.lu/resource/ontology/jolux#rightsHolder
+  show_as: Détenteur des droits
+
+```
 #### Beispiel TLCRole: zh idg 1 1
 
 ```yaml
@@ -88,15 +97,6 @@ tlc_roles:
 - eId: publisher
   href: https://data.zh.ch/vocabulary/role/publisher
   show_as: Herausgebende Stelle
-
-```
-#### Beispiel TLCRole: sr101 1 2
-
-```yaml
-tlc_roles:
-- eId: rightsHolder
-  href: http://data.legilux.public.lu/resource/ontology/jolux#rightsHolder
-  show_as: Détenteur des droits
 
 ```
 

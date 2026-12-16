@@ -46,6 +46,17 @@ _Der Inhalt eines Absatzes (akn:content). Enthält Block-Elemente: akn:p (Fliess
 
 
 ### Beispiele
+#### Beispiel Content: sr101 4 1
+
+```yaml
+content_ref:
+  content_blocks:
+  - element_type: BlockParagraph
+    inline_content:
+    - element_type: TextRun
+      text: Bund und Kantone beachten das Völkerrecht.
+
+```
 #### Beispiel Content: zh idg 2 1
 
 ```yaml
@@ -76,42 +87,22 @@ content_ref:
         - …
 
 ```
-#### Beispiel Content: zh idg 4 1
+#### Beispiel Content: zh idg 3 1
 
 ```yaml
 content_ref:
-  eId: title_6__art_29__para_4__content
+  eId: title_7__art_36__para_3__content
   content_blocks:
   - element_type: BlockParagraph
     inline_content:
     - element_type: TextRun
       text: >-
-        Eignen sich Informationen für eine gewerbliche Nutzung, kann ein Entgelt erhoben
-        werden, das sich nach dem Markt richtet.
-
-```
-#### Beispiel Content: sr101 2 1
-
-```yaml
-content_ref:
-  content_blocks:
-  - element_type: BlockParagraph
-    inline_content:
-    - element_type: TextRun
-      text: >-
-        Staatliches Handeln muss im öffentlichen Interesse liegen und verhältnismässig
-        sein.
-
-```
-#### Beispiel Content: sr101 4 1
-
-```yaml
-content_ref:
-  content_blocks:
-  - element_type: BlockParagraph
-    inline_content:
-    - element_type: TextRun
-      text: Bund und Kantone beachten das Völkerrecht.
+        Die oder der Beauftragte ist berechtigt, die Verfügung nach Massgabe des Verwaltungsrechtspflegegesetzes
+        vom 24. Mai 19596
+    - element_type: NoteRef
+      href: '#note_2'
+      marker: '2'
+    - … 1 weitere
 
 ```
 #### Beispiel Content: zh idg 1 1
@@ -140,22 +131,28 @@ content_ref:
         - …
 
 ```
-#### Beispiel Content: zh idg 3 1
+#### Beispiel Content: sr101 3 1
 
 ```yaml
 content_ref:
-  eId: title_7__art_36__para_3__content
+  content_blocks:
+  - element_type: BlockParagraph
+    inline_content:
+    - element_type: TextRun
+      text: Staatliche Organe und Private handeln nach Treu und Glauben.
+
+```
+#### Beispiel Content: sr101 2 1
+
+```yaml
+content_ref:
   content_blocks:
   - element_type: BlockParagraph
     inline_content:
     - element_type: TextRun
       text: >-
-        Die oder der Beauftragte ist berechtigt, die Verfügung nach Massgabe des Verwaltungsrechtspflegegesetzes
-        vom 24. Mai 19596
-    - element_type: NoteRef
-      href: '#note_2'
-      marker: '2'
-    - … 1 weitere
+        Staatliches Handeln muss im öffentlichen Interesse liegen und verhältnismässig
+        sein.
 
 ```
 #### Beispiel Content: sr101 1 1
@@ -171,15 +168,18 @@ content_ref:
         Kräften zur Bewältigung der Aufgaben in Staat und Gesellschaft bei.
 
 ```
-#### Beispiel Content: sr101 3 1
+#### Beispiel Content: zh idg 4 1
 
 ```yaml
 content_ref:
+  eId: title_6__art_29__para_4__content
   content_blocks:
   - element_type: BlockParagraph
     inline_content:
     - element_type: TextRun
-      text: Staatliche Organe und Private handeln nach Treu und Glauben.
+      text: >-
+        Eignen sich Informationen für eine gewerbliche Nutzung, kann ein Entgelt erhoben
+        werden, das sich nach dem Markt richtet.
 
 ```
 

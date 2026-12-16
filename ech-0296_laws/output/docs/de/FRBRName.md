@@ -45,6 +45,46 @@ _Ein mehrsprachiger Namenseintrag des FRBR-Works (akn:FRBRname). Enthält den of
 
 
 ### Beispiele
+#### Beispiel FRBRName: bgoe 1 5
+
+```yaml
+frbr_names:
+- xml_lang: rm
+  value: >-
+    Lescha federala dals 17 da december 2004 davart il princip da la transparenza
+    da l'administraziun (Lescha da transparenza, LTrans)
+  short_form: LTrans
+
+```
+#### Beispiel FRBRName: sr101 1 3
+
+```yaml
+frbr_names:
+- xml_lang: en
+  value: Federal Constitution of 18 April 1999 of the Swiss Confederation
+  short_form: Cst.
+
+```
+#### Beispiel FRBRName: bgoe 1 4
+
+```yaml
+frbr_names:
+- xml_lang: en
+  value: >-
+    Federal Act of 17 December 2004 on Freedom of Information in the Administration
+    (Freedom of Information Act, FoIA)
+  short_form: FoIA
+
+```
+#### Beispiel FRBRName: sr101 1 4
+
+```yaml
+frbr_names:
+- xml_lang: rm
+  value: Constituziun federala da la Confederaziun svizra dals 18 d'avrigl 1999
+  short_form: Cst.
+
+```
 #### Beispiel FRBRName: bgoe 1 1
 
 ```yaml
@@ -62,55 +102,6 @@ frbr_names:
 frbr_names:
 - xml_lang: fr
   value: Constitution fédérale de la Confédération suisse du 18 avril 1999
-  short_form: Cst.
-
-```
-#### Beispiel FRBRName: sr101 1 3
-
-```yaml
-frbr_names:
-- xml_lang: en
-  value: Federal Constitution of 18 April 1999 of the Swiss Confederation
-  short_form: Cst.
-
-```
-#### Beispiel FRBRName: bgoe 1 3
-
-```yaml
-frbr_names:
-- xml_lang: de
-  value: >-
-    Bundesgesetz vom 17. Dezember 2004 über das Öffentlichkeitsprinzip der Verwaltung
-    (Öffentlichkeitsgesetz, BGÖ)
-  short_form: BGÖ
-
-```
-#### Beispiel FRBRName: bgoe 1 4
-
-```yaml
-frbr_names:
-- xml_lang: en
-  value: >-
-    Federal Act of 17 December 2004 on Freedom of Information in the Administration
-    (Freedom of Information Act, FoIA)
-  short_form: FoIA
-
-```
-#### Beispiel FRBRName: sr101 1 5
-
-```yaml
-frbr_names:
-- xml_lang: it
-  value: Costituzione federale della Confederazione Svizzera del 18 aprile 1999
-  short_form: Cost.
-
-```
-#### Beispiel FRBRName: sr101 1 4
-
-```yaml
-frbr_names:
-- xml_lang: rm
-  value: Constituziun federala da la Confederaziun svizra dals 18 d'avrigl 1999
   short_form: Cst.
 
 ```
@@ -134,15 +125,24 @@ frbr_names:
   short_form: BV
 
 ```
-#### Beispiel FRBRName: bgoe 1 5
+#### Beispiel FRBRName: bgoe 1 3
 
 ```yaml
 frbr_names:
-- xml_lang: rm
+- xml_lang: de
   value: >-
-    Lescha federala dals 17 da december 2004 davart il princip da la transparenza
-    da l'administraziun (Lescha da transparenza, LTrans)
-  short_form: LTrans
+    Bundesgesetz vom 17. Dezember 2004 über das Öffentlichkeitsprinzip der Verwaltung
+    (Öffentlichkeitsgesetz, BGÖ)
+  short_form: BGÖ
+
+```
+#### Beispiel FRBRName: sr101 1 5
+
+```yaml
+frbr_names:
+- xml_lang: it
+  value: Costituzione federale della Confederazione Svizzera del 18 aprile 1999
+  short_form: Cost.
 
 ```
 

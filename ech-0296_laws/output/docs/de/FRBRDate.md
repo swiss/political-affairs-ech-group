@@ -46,19 +46,11 @@ _Ein Datumseintrag einer FRBR-Entität (akn:FRBRdate). Das @name-Attribut verwen
 
 
 ### Beispiele
-#### Beispiel FRBRDate: bgoe 1 3
+#### Beispiel FRBRDate: bgoe 1 2
 
 ```yaml
 frbr_dates:
-- date_value: '2023-11-01'
-  frbr_date_name: jolux:dateApplicability
-
-```
-#### Beispiel FRBRDate: sr101 1 2
-
-```yaml
-frbr_dates:
-- date_value: '1999-04-18'
+- date_value: '2004-12-17'
   frbr_date_name: jolux:dateDocument
 
 ```
@@ -70,12 +62,12 @@ frbr_dates:
   frbr_date_name: jolux:dateEntryInForce
 
 ```
-#### Beispiel FRBRDate: zh idg 1 1
+#### Beispiel FRBRDate: sr101 1 2
 
 ```yaml
 frbr_dates:
-- date_value: '2007-02-12'
-  frbr_date_name: ''
+- date_value: '1999-04-18'
+  frbr_date_name: jolux:dateDocument
 
 ```
 #### Beispiel FRBRDate: sr101 1 3
@@ -86,12 +78,12 @@ frbr_dates:
   frbr_date_name: jolux:dateApplicability
 
 ```
-#### Beispiel FRBRDate: bgoe 1 2
+#### Beispiel FRBRDate: zh idg 1 1
 
 ```yaml
 frbr_dates:
-- date_value: '2004-12-17'
-  frbr_date_name: jolux:dateDocument
+- date_value: '2007-02-12'
+  frbr_date_name: ''
 
 ```
 #### Beispiel FRBRDate: sr101 1 1
@@ -100,6 +92,14 @@ frbr_dates:
 frbr_dates:
 - date_value: '2000-01-01'
   frbr_date_name: jolux:dateEntryInForce
+
+```
+#### Beispiel FRBRDate: bgoe 1 3
+
+```yaml
+frbr_dates:
+- date_value: '2023-11-01'
+  frbr_date_name: jolux:dateApplicability
 
 ```
 

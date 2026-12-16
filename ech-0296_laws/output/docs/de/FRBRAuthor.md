@@ -46,14 +46,6 @@ _Ein Autoren- oder Rechteinhaber-Eintrag einer FRBR-Entität (akn:FRBRauthor). @
 
 
 ### Beispiele
-#### Beispiel FRBRAuthor: sr101 1 1
-
-```yaml
-frbr_authors:
-- href: '#ch.bk'
-  as_role: '#publisher'
-
-```
 #### Beispiel FRBRAuthor: zh idg 1 2
 
 ```yaml
@@ -62,12 +54,12 @@ frbr_authors:
   as_role: '#coEditor'
 
 ```
-#### Beispiel FRBRAuthor: bgoe 1 2
+#### Beispiel FRBRAuthor: sr101 1 1
 
 ```yaml
 frbr_authors:
 - href: '#ch.bk'
-  as_role: '#rightsHolder'
+  as_role: '#publisher'
 
 ```
 #### Beispiel FRBRAuthor: zh idg 1 1
@@ -84,6 +76,14 @@ frbr_authors:
 frbr_authors:
 - href: '#ch.bk'
   as_role: '#publisher'
+
+```
+#### Beispiel FRBRAuthor: bgoe 1 2
+
+```yaml
+frbr_authors:
+- href: '#ch.bk'
+  as_role: '#rightsHolder'
 
 ```
 #### Beispiel FRBRAuthor: sr101 1 2

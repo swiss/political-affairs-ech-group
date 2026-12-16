@@ -51,28 +51,6 @@ _FRBR-Work-Ebene (akn:FRBRWork): der abstrakte Erlass unabhängig von Sprache un
 
 
 ### Beispiele
-#### Beispiel FRBRWork: zh idg 1 1
-
-```yaml
-frbr_work:
-  frbr_this:
-    value_uri: /akn/CH-ZH/act/2007-02-12/62-121/!main
-  frbr_uri:
-    value_uri: /akn/CH-ZH/act/2007-02-12/62-121
-  frbr_dates:
-  - date_value: '2007-02-12'
-    frbr_date_name: ''
-  frbr_authors:
-  - href: '#kantonsrat'
-    as_role: '#authority'
-  frbr_country:
-    value: CH-ZH
-  frbr_subtype:
-    value: Gesetz
-  frbr_number:
-    value: 62-121
-
-```
 #### Beispiel FRBRWork: bgoe 1 1
 
 ```yaml
@@ -145,6 +123,28 @@ frbr_work:
   - … 3 weitere
   frbr_authoritative:
     value: 'true'
+
+```
+#### Beispiel FRBRWork: zh idg 1 1
+
+```yaml
+frbr_work:
+  frbr_this:
+    value_uri: /akn/CH-ZH/act/2007-02-12/62-121/!main
+  frbr_uri:
+    value_uri: /akn/CH-ZH/act/2007-02-12/62-121
+  frbr_dates:
+  - date_value: '2007-02-12'
+    frbr_date_name: ''
+  frbr_authors:
+  - href: '#kantonsrat'
+    as_role: '#authority'
+  frbr_country:
+    value: CH-ZH
+  frbr_subtype:
+    value: Gesetz
+  frbr_number:
+    value: 62-121
 
 ```
 
