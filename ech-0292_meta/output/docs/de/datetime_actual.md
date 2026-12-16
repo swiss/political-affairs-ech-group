@@ -27,6 +27,11 @@ URI: [mcm:datetimeActual](https://ld.ech.ch/schema/0292/meta-common/datetimeActu
 | Name | Beschreibung | Ändert Slot |
 | --- | --- | --- |
 | [IsInstantaneousEvent](IsInstantaneousEvent.md) | Eine Mixin-Klasse, die Slots für die Modellierung von instantanen Ereignissen... |  no  |
+| [IsEventReference](IsEventReference.md) | Eine Mixin-Klasse für Kurzreferenzen auf ein Ereignis des Ratsbetriebs (eCH-0... |  yes  |
+| [MeetingReference](MeetingReference.md) | Kurzreferenz auf eine Sitzung (eCH-0293 Meeting) mit Bezeichnung sowie Datum ... |  no  |
+| [AgendaItemReference](AgendaItemReference.md) | Kurzreferenz auf ein Traktandum (eCH-0293 AgendaItem oder ProtocolItem) mit B... |  no  |
+| [VotingReference](VotingReference.md) | Kurzreferenz auf eine Abstimmung (eCH-0293 Voting) mit Bezeichnung sowie Datu... |  no  |
+| [SpeechReference](SpeechReference.md) | Kurzreferenz auf eine Wortmeldung (eCH-0293 Speech) mit Bezeichnung sowie Dat... |  no  |
 
 
 
@@ -40,7 +45,7 @@ URI: [mcm:datetimeActual](https://ld.ech.ch/schema/0292/meta-common/datetimeActu
 | Eigenschaft | Wert |
 | --- | --- |
 | Wertebereich | [Datetime](Datetime.md) |
-| Domäne von | [IsInstantaneousEvent](IsInstantaneousEvent.md) |
+| Domäne von | [IsInstantaneousEvent](IsInstantaneousEvent.md), [IsEventReference](IsEventReference.md) |
 | Slot-URI | [mcm:datetimeActual](https://ld.ech.ch/schema/0292/meta-common/datetimeActual) |
 
 ### Kardinalität und Anforderungen
@@ -86,6 +91,7 @@ rank: 1000
 slot_uri: mcm:datetimeActual
 domain_of:
 - IsInstantaneousEvent
+- IsEventReference
 range: datetime
 
 ```

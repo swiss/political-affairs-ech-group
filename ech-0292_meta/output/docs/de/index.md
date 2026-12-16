@@ -13,19 +13,24 @@ Name: meta
 
 | Klasse | Beschreibung |
 | --- | --- |
+| [AgendaItemReference](AgendaItemReference.md) | Kurzreferenz auf ein Traktandum (eCH-0293 AgendaItem oder ProtocolItem) mit B... |
 | [Expression](Expression.md) | FRBR Expression: eine konkrete Sprachfassung eines Works |
 | [GroupReference](GroupReference.md) | Kurzreferenz auf eine Gruppe mit den wichtigsten Identifikationsmerkmalen zum... |
 | [HasCreationModificationDates](HasCreationModificationDates.md) | Eine Mixin-Klasse, die Slots für die Modellierung von Erstellungs- und Änderu... |
 | [HasIdentification](HasIdentification.md) | Eine Mixin-Klasse, die Slots für die Identifikation einer Entität zur Verfügu... |
 | [HasReferenceIdentification](HasReferenceIdentification.md) | Eine Mixin-Klasse, welche die Slots bereitstellt, mit denen eine Referenz die... |
 | [HasTemporalValidity](HasTemporalValidity.md) | Eine Mixin-Klasse, die Slots für die Modellierung einer zeitlichen Gültigkeit... |
+| [IsEventReference](IsEventReference.md) | Eine Mixin-Klasse für Kurzreferenzen auf ein Ereignis des Ratsbetriebs (eCH-0... |
 | [IsEventWithDuration](IsEventWithDuration.md) | Eine Mixin-Klasse, die Slots für die Modellierung von Ereignissen oder Vorkom... |
 | [IsInstantaneousEvent](IsInstantaneousEvent.md) | Eine Mixin-Klasse, die Slots für die Modellierung von instantanen Ereignissen... |
 | [IsProcessStep](IsProcessStep.md) | Eine Mixin-Klasse für einen einzelnen Schritt in einem |
 | [Manifestation](Manifestation.md) | FRBR Manifestation: eine konkrete Dateiform einer Expression, über eine URL a... |
+| [MeetingReference](MeetingReference.md) | Kurzreferenz auf eine Sitzung (eCH-0293 Meeting) mit Bezeichnung sowie Datum ... |
 | [MultilingualUri](MultilingualUri.md) | Eine URI zusammen mit der Sprache der Ressource, auf die sie verweist |
 | [MultilingualValue](MultilingualValue.md) | Ein mehrsprachiger String mit Angabe der Sprache |
 | [PersonReference](PersonReference.md) | Kurzreferenz auf eine Person mit den wichtigsten Identifikationsmerkmalen zum... |
+| [SpeechReference](SpeechReference.md) | Kurzreferenz auf eine Wortmeldung (eCH-0293 Speech) mit Bezeichnung sowie Dat... |
+| [VotingReference](VotingReference.md) | Kurzreferenz auf eine Abstimmung (eCH-0293 Voting) mit Bezeichnung sowie Datu... |
 | [Work](Work.md) | FRBR Work: das abstrakte Dokument als solches, unabhängig von einer konkreten... |
 | [WorkContainer](WorkContainer.md) | Container für die Dokumente (FRBR Works) dieses Schemas |
 
@@ -36,6 +41,7 @@ Name: meta
 | Slot | Beschreibung |
 | --- | --- |
 | [abbreviation](abbreviation.md) | Abkürzung (kann mehrsprachig sein) |
+| [agenda_item_reference](agenda_item_reference.md) | Referenz auf ein Traktandum (eCH-0293), mit Bezeichnung sowie Datum und Uhrze... |
 | [date_actual](date_actual.md) | Das tatsächliche Datum eines instantanen Ereignisses oder Vorkommnissen (ohne... |
 | [date_begin_actual](date_begin_actual.md) | Das tatsächliche Startdatum eines Ereignisses oder Vorkommnissen mit Zeitdaue... |
 | [date_begin_planned](date_begin_planned.md) | Das geplante Startdatum eines Ereignisses oder Vorkommnissen mit Zeitdauer |
@@ -68,11 +74,14 @@ Name: meta
 | [local_id](local_id.md) | Lokaler Identifikator |
 | [manifestation_url](manifestation_url.md) | URL, unter der die Dateiform abgerufen werden kann |
 | [manifestations](manifestations.md) | Die Dateiformen (Manifestations) einer Expression |
+| [meeting_reference](meeting_reference.md) | Referenz auf eine Sitzung (eCH-0293), mit Bezeichnung sowie Datum und Uhrzeit... |
 | [multilingual_value](multilingual_value.md) | Ein mehrsprachiger Wert mit Angabe der Sprache |
 | [remark](remark.md) | Freitext-Bemerkung oder Notiz für Sonderfälle oder zusätzlichen Kontext zu ei... |
+| [speech_reference](speech_reference.md) | Referenz auf eine Wortmeldung (eCH-0293), mit Bezeichnung sowie Datum und Uhr... |
 | [valid_from](valid_from.md) | Das Datum, ab dem die Information gültig ist |
 | [valid_through](valid_through.md) | Das Datum, bis und mit dem die Information gültig ist |
 | [value](value.md) | Der eigentliche Wert einer Information neben weiteren attributen wie Typ, Spr... |
+| [voting_reference](voting_reference.md) | Referenz auf eine Abstimmung (eCH-0293), mit Bezeichnung sowie Datum und Uhrz... |
 | [wikidata_uri](wikidata_uri.md) | Eine URI, die auf eine Wikidata-Entität verweist, z |
 | [works](works.md) | Die im Container enthaltenen Dokumente (FRBR Works) |
 

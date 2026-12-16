@@ -8,7 +8,7 @@
 @prefix linkml: <https://w3id.org/linkml/> .
 dcterms:language a owl:DatatypeProperty ;
 	rdfs:label "expression_language" ;
-	rdfs:range _:c14n125 ;
+	rdfs:range _:c14n130 ;
 	skos:definition "Language code in ISO 639-1 format.\n" ;
 	skos:inScheme <https://ch.paf.link/schema/meta> ;
 	meta:description_de "Sprachcode im ISO 639-1-Format.\n" ;
@@ -41,7 +41,7 @@ dcterms:language a owl:DatatypeProperty ;
 	meta:description_fr "Ce schéma modélise les thèmes transversaux des normes eCH 0293-0297. Dans un premier temps, des entités FRBR sont modélisées afin de permettre la gestion des documents et de leurs traductions.\n" .
 meta:DocumentCategoryEnum a owl:Class ;
 	rdfs:label "DocumentCategoryEnum" ;
-	owl:unionOf _:c14n101 ;
+	owl:unionOf _:c14n106 ;
 	skos:definition "Categories for classifying documents referenced in eCH standards 0292-0297. Multilingual labels (DE/FR/IT/RM/EN) are encoded via `annotations` (convention `label_xx`); first proposals for FR/IT/RM are pending plenum review.\n" ;
 	skos:inScheme <https://ch.paf.link/schema/meta> ;
 	meta:description_de "Kategorien zur Klassifikation von Dokumenten, die in den eCH Standards 0292-0297 referenziert werden. Mehrsprachige Labels (DE/FR/IT/RM/EN) sind über `annotations` (Konvention `label_xx`) abgebildet; Erstvorschläge für FR/IT/RM stehen unter Plenum-Review.\n" ;
@@ -49,28 +49,28 @@ meta:DocumentCategoryEnum a owl:Class ;
 	linkml:permissible_values meta:vocabulary\/document_category\/ConsultationDocuments , meta:vocabulary\/document_category\/ConsultationResults , meta:vocabulary\/document_category\/GroupDocuments , meta:vocabulary\/document_category\/InterestDisclosure , meta:vocabulary\/document_category\/LegislativeDocuments , meta:vocabulary\/document_category\/MediaRelease , meta:vocabulary\/document_category\/MeetingDocuments , meta:vocabulary\/document_category\/MeetingPlanning , meta:vocabulary\/document_category\/MemberDirectory , meta:vocabulary\/document_category\/Other , meta:vocabulary\/document_category\/PersonDocuments , meta:vocabulary\/document_category\/Protocol , meta:vocabulary\/document_category\/VotingResult .
 meta:Expression a owl:Class ;
 	rdfs:label "Expression" ;
-	rdfs:subClassOf <https://ld.ech.ch/schema/0292/meta-common/HasCreationModificationDates> , <https://ld.ech.ch/schema/0292/meta-common/HasIdentification> , _:c14n115 , _:c14n118 , _:c14n121 , _:c14n132 , _:c14n142 , _:c14n152 , _:c14n170 , _:c14n172 , _:c14n174 , _:c14n181 , _:c14n196 , _:c14n198 , _:c14n24 , _:c14n28 , _:c14n34 , _:c14n5 , _:c14n59 , _:c14n76 , _:c14n82 , _:c14n88 , _:c14n89 , _:c14n94 , _:c14n95 ;
+	rdfs:subClassOf <https://ld.ech.ch/schema/0292/meta-common/HasCreationModificationDates> , <https://ld.ech.ch/schema/0292/meta-common/HasIdentification> , _:c14n100 , _:c14n120 , _:c14n123 , _:c14n126 , _:c14n138 , _:c14n148 , _:c14n160 , _:c14n179 , _:c14n181 , _:c14n183 , _:c14n191 , _:c14n206 , _:c14n208 , _:c14n27 , _:c14n31 , _:c14n37 , _:c14n6 , _:c14n63 , _:c14n81 , _:c14n87 , _:c14n93 , _:c14n94 , _:c14n99 ;
 	skos:definition "FRBR Expression: a concrete language version of a Work.\n" ;
 	skos:inScheme <https://ch.paf.link/schema/meta> ;
 	meta:description_de "FRBR Expression: eine konkrete Sprachfassung eines Works.\n" ;
 	meta:description_fr "FRBR Expression : une version linguistique concrète d'un Work.\n" .
 meta:Manifestation a owl:Class ;
 	rdfs:label "Manifestation" ;
-	rdfs:subClassOf <https://ld.ech.ch/schema/0292/meta-common/HasCreationModificationDates> , <https://ld.ech.ch/schema/0292/meta-common/HasIdentification> , _:c14n1 , _:c14n13 , _:c14n130 , _:c14n147 , _:c14n153 , _:c14n155 , _:c14n17 , _:c14n188 , _:c14n190 , _:c14n192 , _:c14n197 , _:c14n2 , _:c14n51 , _:c14n55 , _:c14n64 , _:c14n65 , _:c14n67 , _:c14n75 ;
+	rdfs:subClassOf <https://ld.ech.ch/schema/0292/meta-common/HasCreationModificationDates> , <https://ld.ech.ch/schema/0292/meta-common/HasIdentification> , _:c14n136 , _:c14n15 , _:c14n155 , _:c14n161 , _:c14n164 , _:c14n198 , _:c14n2 , _:c14n20 , _:c14n200 , _:c14n202 , _:c14n207 , _:c14n3 , _:c14n54 , _:c14n59 , _:c14n68 , _:c14n69 , _:c14n72 , _:c14n80 ;
 	skos:definition "FRBR Manifestation: a concrete file format of an Expression, addressable via a URL.\n" ;
 	skos:inScheme <https://ch.paf.link/schema/meta> ;
 	meta:description_de "FRBR Manifestation: eine konkrete Dateiform einer Expression, über eine URL adressierbar.\n" ;
 	meta:description_fr "FRBR Manifestation : une forme de fichier concrète d'une Expression, adressable au moyen d'une URL.\n" .
 meta:Work a owl:Class ;
 	rdfs:label "Work" ;
-	rdfs:subClassOf <https://ld.ech.ch/schema/0292/meta-common/HasIdentification> , _:c14n134 , _:c14n27 , _:c14n35 , _:c14n9 , _:c14n90 ;
+	rdfs:subClassOf <https://ld.ech.ch/schema/0292/meta-common/HasIdentification> , _:c14n10 , _:c14n140 , _:c14n30 , _:c14n38 , _:c14n95 ;
 	skos:definition "FRBR Work: the abstract document as such, independent of a concrete language version or file format.\n" ;
 	skos:inScheme <https://ch.paf.link/schema/meta> ;
 	meta:description_de "FRBR Work: das abstrakte Dokument als solches, unabhängig von einer konkreten Sprachfassung oder einem Dateiformat.\n" ;
 	meta:description_fr "FRBR Work : le document abstrait en tant que tel, indépendamment d'une version linguistique ou d'un format de fichier concrets.\n" .
 meta:WorkContainer a owl:Class ;
 	rdfs:label "WorkContainer" ;
-	rdfs:subClassOf <https://ld.ech.ch/schema/0292/meta-common/HasIdentification> , _:c14n119 , _:c14n87 ;
+	rdfs:subClassOf <https://ld.ech.ch/schema/0292/meta-common/HasIdentification> , _:c14n124 , _:c14n92 ;
 	skos:definition "Container for the documents (FRBR Works) of this schema. Deliberately not a tree_root, because the consuming schemas define their own Container.\n" ;
 	skos:inScheme <https://ch.paf.link/schema/meta> ;
 	meta:description_de "Container für die Dokumente (FRBR Works) dieses Schemas. Bewusst kein tree_root, weil die konsumierenden Schemata ihren eigenen Container definieren.\n" ;
@@ -287,83 +287,118 @@ meta:works a owl:ObjectProperty ;
 	skos:inScheme <https://ch.paf.link/schema/meta> ;
 	meta:description_de "Die im Container enthaltenen Dokumente (FRBR Works).\n" ;
 	meta:description_fr "Les documents (FRBR Works) contenus dans le conteneur.\n" .
+<https://ld.ech.ch/schema/0292/meta-common/AgendaItemReference> a owl:Class ;
+	rdfs:label "AgendaItemReference" ;
+	rdfs:subClassOf <https://ld.ech.ch/schema/0292/meta-common/HasReferenceIdentification> , <https://ld.ech.ch/schema/0292/meta-common/IsEventReference> , _:c14n56 ;
+	skos:definition "Lightweight reference to an agenda item (eCH-0293 AgendaItem or ProtocolItem) with its label and date and time at time of linking. The referenced agenda item is identified by `local_id` or `global_uri`; at least one of the two is required.\n" ;
+	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
+	meta:description_de "Kurzreferenz auf ein Traktandum (eCH-0293 AgendaItem oder ProtocolItem) mit Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung. Das referenzierte Traktandum wird über `local_id` oder `global_uri` bezeichnet; mindestens eines von beiden ist erforderlich.\n" ;
+	meta:description_fr "Référence abrégée à un point de l'ordre du jour (eCH-0293 AgendaItem ou ProtocolItem) avec sa désignation ainsi que sa date et son heure au moment de la liaison. Le point référencé est désigné par `local_id` ou `global_uri` ; au moins l'un des deux est requis.\n" .
 <https://ld.ech.ch/schema/0292/meta-common/GroupReference> a owl:Class ;
 	rdfs:label "GroupReference" ;
-	rdfs:subClassOf <https://ld.ech.ch/schema/0292/meta-common/HasReferenceIdentification> , _:c14n116 , _:c14n171 , _:c14n183 , _:c14n29 , _:c14n3 , _:c14n63 ;
+	rdfs:subClassOf <https://ld.ech.ch/schema/0292/meta-common/HasReferenceIdentification> , _:c14n121 , _:c14n180 , _:c14n193 , _:c14n32 , _:c14n4 , _:c14n67 ;
 	skos:definition "Lightweight reference to a group with key identification data at time of linking. The referenced group is identified by `local_id` or `global_uri`; at least one of the two is required. A `local_id` is resolved within the same delivery, a `global_uri` also beyond it.\n" ;
 	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
 	meta:description_de "Kurzreferenz auf eine Gruppe mit den wichtigsten Identifikationsmerkmalen zum Zeitpunkt der Verknüpfung. Die referenzierte Gruppe wird über `local_id` oder `global_uri` bezeichnet; mindestens eines von beiden ist erforderlich. Eine `local_id` wird innerhalb derselben Lieferung aufgelöst, eine `global_uri` auch darüber hinaus.\n" ;
 	meta:description_fr "Référence abrégée à un groupe avec les principales données d'identification au moment de la liaison. Le groupe référencé est désigné par `local_id` ou `global_uri` ; au moins l'un des deux est requis. Un `local_id` est résolu au sein de la même livraison, un `global_uri` également au-delà.\n" .
 <https://ld.ech.ch/schema/0292/meta-common/HasCreationModificationDates> a owl:Class ;
 	rdfs:label "HasCreationModificationDates" ;
-	rdfs:subClassOf _:c14n107 , _:c14n123 , _:c14n129 , _:c14n137 , _:c14n141 , _:c14n175 , _:c14n4 , _:c14n54 , _:c14n7 , _:c14n70 , _:c14n74 , _:c14n78 ;
+	rdfs:subClassOf _:c14n112 , _:c14n128 , _:c14n135 , _:c14n143 , _:c14n147 , _:c14n184 , _:c14n5 , _:c14n58 , _:c14n75 , _:c14n79 , _:c14n8 , _:c14n83 ;
 	skos:definition "A mixin class that provides slots for modeling creation and modification dates of an entity.\n" ;
 	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
 	meta:description_de "Eine Mixin-Klasse, die Slots für die Modellierung von Erstellungs- und Änderungsdaten einer Entität zur Verfügung stellt.\n" ;
 	meta:description_fr "Une classe mixin qui fournit des slots pour modéliser les dates de création et de modification d'une entité.\n" .
 <https://ld.ech.ch/schema/0292/meta-common/HasIdentification> a owl:Class ;
 	rdfs:label "HasIdentification" ;
-	rdfs:subClassOf _:c14n10 , _:c14n104 , _:c14n148 , _:c14n150 , _:c14n167 , _:c14n193 , _:c14n69 , _:c14n71 , _:c14n81 ;
+	rdfs:subClassOf _:c14n109 , _:c14n11 , _:c14n156 , _:c14n158 , _:c14n176 , _:c14n203 , _:c14n74 , _:c14n76 , _:c14n86 ;
 	skos:definition "A mixin class that provides slots for the identification of an entity. It is used for entities that are identified in their own right; their `global_uri` is the identifier and therefore mandatory.\n" ;
 	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
 	meta:description_de "Eine Mixin-Klasse, die Slots für die Identifikation einer Entität zur Verfügung stellt. Sie wird für Entitäten verwendet, die aus sich heraus identifiziert sind; deren `global_uri` ist der Identifikator und daher obligatorisch.\n" ;
 	meta:description_fr "Une classe mixin qui fournit des slots pour l'identification d'une entité. Elle est utilisée pour les entités identifiées en propre ; leur `global_uri` constitue l'identifiant et est donc obligatoire.\n" .
 <https://ld.ech.ch/schema/0292/meta-common/HasReferenceIdentification> a owl:Class ;
 	rdfs:label "HasReferenceIdentification" ;
-	rdfs:subClassOf _:c14n122 , _:c14n133 , _:c14n14 , _:c14n145 , _:c14n169 , _:c14n184 , _:c14n20 , _:c14n91 , _:c14n96 ;
+	rdfs:subClassOf _:c14n101 , _:c14n127 , _:c14n139 , _:c14n152 , _:c14n17 , _:c14n178 , _:c14n194 , _:c14n23 , _:c14n96 ;
 	skos:definition "A mixin class that provides the slots with which a reference names the entity it points at. Unlike `HasIdentification` it does not identify the referencing object itself, which is why `global_uri` is neither an identifier here nor mandatory: a system that only holds the local id of the referenced entity states that id instead. A reference class using this mixin should require at least one of the two.\n" ;
 	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
 	meta:description_de "Eine Mixin-Klasse, welche die Slots bereitstellt, mit denen eine Referenz die Entität benennt, auf die sie zeigt. Im Unterschied zu `HasIdentification` identifiziert sie nicht das referenzierende Objekt selbst; deshalb ist `global_uri` hier weder Identifikator noch obligatorisch: Ein System, das nur die lokale Id der referenzierten Entität führt, gibt diese an. Eine Referenzklasse, die diesen Mixin verwendet, soll mindestens eines von beiden verlangen.\n" ;
 	meta:description_fr "Une classe mixin qui fournit les slots par lesquels une référence désigne l'entité vers laquelle elle pointe. Contrairement à `HasIdentification`, elle n'identifie pas l'objet référençant lui-même ; c'est pourquoi `global_uri` n'y est ni identifiant ni obligatoire : un système qui ne dispose que de l'identifiant local de l'entité référencée indique celui-ci. Une classe de référence utilisant ce mixin doit exiger au moins l'un des deux.\n" .
 <https://ld.ech.ch/schema/0292/meta-common/HasTemporalValidity> a owl:Class ;
 	rdfs:label "HasTemporalValidity" ;
-	rdfs:subClassOf _:c14n157 , _:c14n16 , _:c14n173 , _:c14n178 , _:c14n179 , _:c14n21 , _:c14n37 , _:c14n61 , _:c14n83 ;
+	rdfs:subClassOf _:c14n166 , _:c14n182 , _:c14n187 , _:c14n188 , _:c14n19 , _:c14n24 , _:c14n40 , _:c14n65 , _:c14n88 ;
 	skos:definition "A mixin class that provides slots for modeling a temporal validity of information (not of an event).\n" ;
 	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
 	meta:description_de "Eine Mixin-Klasse, die Slots für die Modellierung einer zeitlichen Gültigkeit einer Information (nicht eines Events) zur Verfügung stellt.\n" ;
 	meta:description_fr "Une classe mixin qui fournit des slots pour modéliser la validité temporelle d'une information (et non d'un événement).\n" .
+<https://ld.ech.ch/schema/0292/meta-common/IsEventReference> a owl:Class ;
+	rdfs:label "IsEventReference" ;
+	rdfs:subClassOf _:c14n1 , _:c14n12 , _:c14n150 , _:c14n16 , _:c14n162 , _:c14n71 ;
+	skos:definition "A mixin class for lightweight references to an event of parliamentary operations (eCH-0293): meeting, agenda item, voting or speech. Besides the identification of the referenced event it holds only its label and its date and time at time of linking. The content of the event itself (vote counts, individual votes, speech text etc.) is not repeated in the reference but remains in the standard that defines it.\n" ;
+	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
+	meta:description_de "Eine Mixin-Klasse für Kurzreferenzen auf ein Ereignis des Ratsbetriebs (eCH-0293): Sitzung, Traktandum, Abstimmung oder Wortmeldung. Neben der Identifikation des referenzierten Ereignisses hält sie nur dessen Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung fest. Der Inhalt des Ereignisses selbst (Stimmenzahlen, Einzelstimmen, Redetext usw.) wird in der Referenz nicht wiederholt, sondern bleibt in dem Standard, der ihn definiert.\n" ;
+	meta:description_fr "Une classe mixin pour les références abrégées à un événement de l'activité parlementaire (eCH-0293) : séance, point de l'ordre du jour, vote ou intervention. Outre l'identification de l'événement référencé, elle ne retient que sa désignation ainsi que sa date et son heure au moment de la liaison. Le contenu de l'événement lui-même (nombre de voix, voix individuelles, texte de l'intervention, etc.) n'est pas repris dans la référence, mais reste dans le standard qui le définit.\n" .
 <https://ld.ech.ch/schema/0292/meta-common/IsEventWithDuration> a owl:Class ;
 	rdfs:label "IsEventWithDuration" ;
-	rdfs:subClassOf _:c14n103 , _:c14n105 , _:c14n114 , _:c14n124 , _:c14n127 , _:c14n144 , _:c14n146 , _:c14n151 , _:c14n156 , _:c14n159 , _:c14n165 , _:c14n176 , _:c14n187 , _:c14n189 , _:c14n19 , _:c14n194 , _:c14n201 , _:c14n22 , _:c14n33 , _:c14n58 , _:c14n8 , _:c14n80 , _:c14n97 , _:c14n98 ;
+	rdfs:subClassOf _:c14n102 , _:c14n103 , _:c14n108 , _:c14n110 , _:c14n119 , _:c14n129 , _:c14n132 , _:c14n151 , _:c14n154 , _:c14n159 , _:c14n165 , _:c14n168 , _:c14n174 , _:c14n185 , _:c14n197 , _:c14n199 , _:c14n204 , _:c14n211 , _:c14n22 , _:c14n25 , _:c14n36 , _:c14n62 , _:c14n85 , _:c14n9 ;
 	skos:definition "A mixin class that provides slots for modeling events or occurrences with time duration.\n" ;
 	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
 	meta:description_de "Eine Mixin-Klasse, die Slots für die Modellierung von Ereignissen oder Vorkommnissen mit Zeitdauer zur Verfügung stellt.\n" ;
 	meta:description_fr "Une classe mixin qui fournit des slots pour modéliser des événements ou occurrences avec une durée.\n" .
 <https://ld.ech.ch/schema/0292/meta-common/IsInstantaneousEvent> a owl:Class ;
 	rdfs:label "IsInstantaneousEvent" ;
-	rdfs:subClassOf _:c14n100 , _:c14n109 , _:c14n110 , _:c14n140 , _:c14n15 , _:c14n162 , _:c14n191 , _:c14n25 , _:c14n26 , _:c14n40 , _:c14n73 , _:c14n99 ;
+	rdfs:subClassOf _:c14n104 , _:c14n105 , _:c14n114 , _:c14n115 , _:c14n146 , _:c14n171 , _:c14n18 , _:c14n201 , _:c14n28 , _:c14n29 , _:c14n43 , _:c14n78 ;
 	skos:definition "A mixin class that provides slots for modeling instantaneous events or occurrences (without time duration).\n" ;
 	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
 	meta:description_de "Eine Mixin-Klasse, die Slots für die Modellierung von instantanen Ereignissen oder Vorkommnissen (ohne Zeitdauer) zur Verfügung stellt.\n" ;
 	meta:description_fr "Une classe mixin qui fournit des slots pour modéliser des événements ou occurrences instantanés (sans durée).\n" .
 <https://ld.ech.ch/schema/0292/meta-common/IsProcessStep> a owl:Class ;
 	rdfs:label "IsProcessStep" ;
-	rdfs:subClassOf _:c14n0 , _:c14n102 , _:c14n108 , _:c14n11 , _:c14n111 , _:c14n112 , _:c14n117 , _:c14n139 , _:c14n143 , _:c14n163 , _:c14n166 , _:c14n168 , _:c14n18 , _:c14n180 , _:c14n182 , _:c14n185 , _:c14n195 , _:c14n199 , _:c14n31 , _:c14n36 , _:c14n38 , _:c14n41 , _:c14n43 , _:c14n44 , _:c14n47 , _:c14n50 , _:c14n52 , _:c14n53 , _:c14n56 , _:c14n57 , _:c14n6 , _:c14n60 , _:c14n68 , _:c14n77 , _:c14n85 , _:c14n93 ;
+	rdfs:subClassOf _:c14n0 , _:c14n107 , _:c14n113 , _:c14n116 , _:c14n117 , _:c14n122 , _:c14n13 , _:c14n145 , _:c14n149 , _:c14n172 , _:c14n175 , _:c14n177 , _:c14n190 , _:c14n192 , _:c14n195 , _:c14n205 , _:c14n209 , _:c14n21 , _:c14n34 , _:c14n39 , _:c14n41 , _:c14n44 , _:c14n46 , _:c14n47 , _:c14n50 , _:c14n53 , _:c14n55 , _:c14n57 , _:c14n60 , _:c14n61 , _:c14n64 , _:c14n7 , _:c14n73 , _:c14n82 , _:c14n90 , _:c14n98 ;
 	skos:definition "A mixin class for a single step in a multi-stage process (e.g.,\na deliberation step of an affair or a phase step of a consultation).\nCombines identification and event-duration slots and adds a free-text\nremark slot. Concrete step classes add their own type-specific slots.\n" ;
 	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
 	meta:description_de "Eine Mixin-Klasse für einen einzelnen Schritt in einem\nmehrstufigen Prozess (z. B. Bearbeitungsschritt eines Geschäfts oder\nPhasen­schritt einer Konsultation). Kombiniert Identifikations- und\nZeitdauer-Slots und ergänzt einen freien Bemerkungs-Slot. Konkrete\nStep-Klassen ergänzen ihre eigenen typ-spezifischen Slots.\n" ;
 	meta:description_fr "Une classe mixin pour une étape unique dans un processus\nà plusieurs étapes (par ex. une étape de délibération d'une affaire ou\nune étape de phase d'une consultation). Combine les slots d'identification\net de durée d'événement et ajoute un slot de remarque en texte libre.\nLes classes d'étape concrètes ajoutent leurs propres slots spécifiques au type.\n" .
+<https://ld.ech.ch/schema/0292/meta-common/MeetingReference> a owl:Class ;
+	rdfs:label "MeetingReference" ;
+	rdfs:subClassOf <https://ld.ech.ch/schema/0292/meta-common/HasReferenceIdentification> , <https://ld.ech.ch/schema/0292/meta-common/IsEventReference> , _:c14n153 ;
+	skos:definition "Lightweight reference to a meeting (eCH-0293 Meeting) with its label and date and time at time of linking. The referenced meeting is identified by `local_id` or `global_uri`; at least one of the two is required.\n" ;
+	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
+	meta:description_de "Kurzreferenz auf eine Sitzung (eCH-0293 Meeting) mit Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung. Die referenzierte Sitzung wird über `local_id` oder `global_uri` bezeichnet; mindestens eines von beiden ist erforderlich.\n" ;
+	meta:description_fr "Référence abrégée à une séance (eCH-0293 Meeting) avec sa désignation ainsi que sa date et son heure au moment de la liaison. La séance référencée est désignée par `local_id` ou `global_uri` ; au moins l'un des deux est requis.\n" .
 <https://ld.ech.ch/schema/0292/meta-common/MultilingualUri> a owl:Class ;
 	rdfs:label "MultilingualUri" ;
-	rdfs:subClassOf _:c14n12 , _:c14n131 , _:c14n149 , _:c14n186 , _:c14n49 , _:c14n66 ;
+	rdfs:subClassOf _:c14n137 , _:c14n14 , _:c14n157 , _:c14n196 , _:c14n52 , _:c14n70 ;
 	skos:definition "A URI together with the language of the resource it points to. Same structure as MultilingualValue, but the value is a URI: it is used where the same content is published under a separate address per language.\n" ;
 	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
 	meta:description_de "Eine URI zusammen mit der Sprache der Ressource, auf die sie verweist. Gleich aufgebaut wie MultilingualValue, der Wert ist jedoch eine URI: Sie wird dort verwendet, wo derselbe Inhalt je Sprache unter einer eigenen Adresse publiziert wird.\n" ;
 	meta:description_fr "Une URI accompagnée de la langue de la ressource vers laquelle elle renvoie. Structure identique à MultilingualValue, mais la valeur est une URI : elle est utilisée là où le même contenu est publié à une adresse propre par langue.\n" .
 <https://ld.ech.ch/schema/0292/meta-common/MultilingualValue> a owl:Class ;
 	rdfs:label "MultilingualValue" ;
-	rdfs:subClassOf _:c14n126 , _:c14n161 , _:c14n39 , _:c14n45 , _:c14n72 , _:c14n86 ;
+	rdfs:subClassOf _:c14n131 , _:c14n170 , _:c14n42 , _:c14n48 , _:c14n77 , _:c14n91 ;
 	skos:definition "A multilingual string with language specification.\n" ;
 	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
 	meta:description_de "Ein mehrsprachiger String mit Angabe der Sprache.\n" ;
 	meta:description_fr "Une chaîne de caractères multilingue avec indication de la langue.\n" .
 <https://ld.ech.ch/schema/0292/meta-common/PersonReference> a owl:Class ;
 	rdfs:label "PersonReference" ;
-	rdfs:subClassOf <https://ld.ech.ch/schema/0292/meta-common/HasReferenceIdentification> , _:c14n106 , _:c14n113 , _:c14n128 , _:c14n135 , _:c14n177 , _:c14n32 , _:c14n46 , _:c14n48 , _:c14n79 , _:c14n92 ;
+	rdfs:subClassOf <https://ld.ech.ch/schema/0292/meta-common/HasReferenceIdentification> , _:c14n111 , _:c14n118 , _:c14n134 , _:c14n141 , _:c14n186 , _:c14n35 , _:c14n49 , _:c14n51 , _:c14n84 , _:c14n97 ;
 	skos:definition "Lightweight reference to a person with key identification data at time of linking. Preserves historical accuracy even if the person changes later. The referenced person is identified by `local_id` or `global_uri`; at least one of the two is required.\n" ;
 	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
 	meta:description_de "Kurzreferenz auf eine Person mit den wichtigsten Identifikationsmerkmalen zum Zeitpunkt der Verknüpfung. Ermöglicht historische Korrektheit auch wenn sich die Person später ändert. Die referenzierte Person wird über `local_id` oder `global_uri` bezeichnet; mindestens eines von beiden ist erforderlich.\n" ;
 	meta:description_fr "Référence abrégée à une personne avec les principales données d'identification au moment de la liaison. Préserve l'exactitude historique même si la personne change ultérieurement. La personne référencée est désignée par `local_id` ou `global_uri` ; au moins l'un des deux est requis.\n" .
+<https://ld.ech.ch/schema/0292/meta-common/SpeechReference> a owl:Class ;
+	rdfs:label "SpeechReference" ;
+	rdfs:subClassOf <https://ld.ech.ch/schema/0292/meta-common/HasReferenceIdentification> , <https://ld.ech.ch/schema/0292/meta-common/IsEventReference> , _:c14n133 ;
+	skos:definition "Lightweight reference to a speech (eCH-0293 Speech) with its label and date and time at time of linking. The speech text is not repeated here; it remains in eCH-0293. The referenced speech is identified by `local_id` or `global_uri`; at least one of the two is required.\n" ;
+	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
+	meta:description_de "Kurzreferenz auf eine Wortmeldung (eCH-0293 Speech) mit Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung. Der Redetext wird hier nicht wiederholt; er bleibt in eCH-0293. Die referenzierte Wortmeldung wird über `local_id` oder `global_uri` bezeichnet; mindestens eines von beiden ist erforderlich.\n" ;
+	meta:description_fr "Référence abrégée à une intervention (eCH-0293 Speech) avec sa désignation ainsi que sa date et son heure au moment de la liaison. Le texte de l'intervention n'est pas repris ici ; il reste dans eCH-0293. L'intervention référencée est désignée par `local_id` ou `global_uri` ; au moins l'un des deux est requis.\n" .
+<https://ld.ech.ch/schema/0292/meta-common/VotingReference> a owl:Class ;
+	rdfs:label "VotingReference" ;
+	rdfs:subClassOf <https://ld.ech.ch/schema/0292/meta-common/HasReferenceIdentification> , <https://ld.ech.ch/schema/0292/meta-common/IsEventReference> , _:c14n189 ;
+	skos:definition "Lightweight reference to a voting (eCH-0293 Voting) with its label and date and time at time of linking. Vote counts and individual votes are not repeated here; they remain in eCH-0293. The referenced voting is identified by `local_id` or `global_uri`; at least one of the two is required.\n" ;
+	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
+	meta:description_de "Kurzreferenz auf eine Abstimmung (eCH-0293 Voting) mit Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung. Stimmenzahlen und Einzelstimmen werden hier nicht wiederholt; sie bleiben in eCH-0293. Die referenzierte Abstimmung wird über `local_id` oder `global_uri` bezeichnet; mindestens eines von beiden ist erforderlich.\n" ;
+	meta:description_fr "Référence abrégée à un vote (eCH-0293 Voting) avec sa désignation ainsi que sa date et son heure au moment de la liaison. Le nombre de voix et les voix individuelles ne sont pas repris ici ; ils restent dans eCH-0293. Le vote référencé est désigné par `local_id` ou `global_uri` ; au moins l'un des deux est requis.\n" .
 <https://ld.ech.ch/schema/0292/meta-common/abbreviation> a owl:ObjectProperty ;
 	rdfs:label "abbreviation" ;
 	rdfs:range <https://ld.ech.ch/schema/0292/meta-common/MultilingualValue> ;
@@ -371,6 +406,13 @@ meta:works a owl:ObjectProperty ;
 	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
 	meta:description_de "Abkürzung (kann mehrsprachig sein).\n" ;
 	meta:description_fr "Abréviation (peut être multilingue).\n" .
+<https://ld.ech.ch/schema/0292/meta-common/agendaItemReference> a owl:ObjectProperty ;
+	rdfs:label "agenda_item_reference" ;
+	rdfs:range <https://ld.ech.ch/schema/0292/meta-common/AgendaItemReference> ;
+	skos:definition "Reference to an agenda item (eCH-0293), with its label and date and time at time of linking.\n" ;
+	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
+	meta:description_de "Referenz auf ein Traktandum (eCH-0293), mit Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung.\n" ;
+	meta:description_fr "Référence à un point de l'ordre du jour (eCH-0293), avec sa désignation ainsi que sa date et son heure au moment de la liaison.\n" .
 <https://ld.ech.ch/schema/0292/meta-common/dateActual> a owl:DatatypeProperty ;
 	rdfs:label "date_actual" ;
 	rdfs:range xsd:date ;
@@ -517,7 +559,7 @@ meta:works a owl:ObjectProperty ;
 	meta:description_fr "Attribuer un label étendu à une information structurée (par ex. nom d'affichage avec titre, poste, etc.).\n" .
 <https://ld.ech.ch/schema/0292/meta-common/language> a owl:DatatypeProperty ;
 	rdfs:label "language" ;
-	rdfs:range _:c14n42 ;
+	rdfs:range _:c14n45 ;
 	skos:definition "Language code in ISO 639-1 format (two lowercase letters, e.g. \"de\", \"fr\", \"it\", \"en\").\n" ;
 	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
 	meta:description_de "Sprachcode im ISO 639-1 Format (zwei Kleinbuchstaben, z.B. \"de\", \"fr\", \"it\", \"en\").\n" ;
@@ -528,6 +570,13 @@ meta:works a owl:ObjectProperty ;
 	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
 	meta:description_de "Lokaler Identifikator der referenzierten Entität. Er wird innerhalb derselben Lieferung aufgelöst.\n" , "Lokaler Identifikator. Bspw. eine UUID aus dem Ratsinformationssystem.\n" ;
 	meta:description_fr "Identifiant local de l'entité référencée. Il est résolu au sein de la même livraison.\n" , "Identifiant local. Par exemple, un UUID issu du système d'information du conseil.\n" .
+<https://ld.ech.ch/schema/0292/meta-common/meetingReference> a owl:ObjectProperty ;
+	rdfs:label "meeting_reference" ;
+	rdfs:range <https://ld.ech.ch/schema/0292/meta-common/MeetingReference> ;
+	skos:definition "Reference to a meeting (eCH-0293), with its label and date and time at time of linking.\n" ;
+	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
+	meta:description_de "Referenz auf eine Sitzung (eCH-0293), mit Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung.\n" ;
+	meta:description_fr "Référence à une séance (eCH-0293), avec sa désignation ainsi que sa date et son heure au moment de la liaison.\n" .
 <https://ld.ech.ch/schema/0292/meta-common/multilingualValue> a owl:ObjectProperty ;
 	rdfs:label "multilingual_value" ;
 	rdfs:range <https://ld.ech.ch/schema/0292/meta-common/MultilingualValue> ;
@@ -542,12 +591,26 @@ meta:works a owl:ObjectProperty ;
 	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
 	meta:description_de "Freitext-Bemerkung oder Notiz für Sonderfälle oder zusätzlichen Kontext zu einem Prozessschritt oder einer Entität.\n" ;
 	meta:description_fr "Remarque ou note en texte libre pour les cas particuliers ou pour un contexte supplémentaire relatif à une étape de processus ou à une entité.\n" .
+<https://ld.ech.ch/schema/0292/meta-common/speechReference> a owl:ObjectProperty ;
+	rdfs:label "speech_reference" ;
+	rdfs:range <https://ld.ech.ch/schema/0292/meta-common/SpeechReference> ;
+	skos:definition "Reference to a speech (eCH-0293), with its label and date and time at time of linking.\n" ;
+	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
+	meta:description_de "Referenz auf eine Wortmeldung (eCH-0293), mit Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung.\n" ;
+	meta:description_fr "Référence à une intervention (eCH-0293), avec sa désignation ainsi que sa date et son heure au moment de la liaison.\n" .
 <https://ld.ech.ch/schema/0292/meta-common/value> a owl:DatatypeProperty ;
 	rdfs:label "value" ;
 	skos:definition "The value of an information besides other attributes such as type, language, etc.\n" ;
 	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
 	meta:description_de "Der eigentliche Wert einer Information neben weiteren attributen wie Typ, Sprache, etc.\n" ;
 	meta:description_fr "La valeur proprement dite d'une information, en plus d'autres attributs tels que le type, la langue, etc.\n" .
+<https://ld.ech.ch/schema/0292/meta-common/votingReference> a owl:ObjectProperty ;
+	rdfs:label "voting_reference" ;
+	rdfs:range <https://ld.ech.ch/schema/0292/meta-common/VotingReference> ;
+	skos:definition "Reference to a voting (eCH-0293), with its label and date and time at time of linking.\n" ;
+	skos:inScheme <https://ld.ech.ch/schema/0292/meta-common> ;
+	meta:description_de "Referenz auf eine Abstimmung (eCH-0293), mit Bezeichnung sowie Datum und Uhrzeit zum Zeitpunkt der Verknüpfung.\n" ;
+	meta:description_fr "Référence à un vote (eCH-0293), avec sa désignation ainsi que sa date et son heure au moment de la liaison.\n" .
 <https://ld.ech.ch/schema/0292/meta-common/wikidataUri> a owl:DatatypeProperty ;
 	rdfs:label "wikidata_uri" ;
 	rdfs:range xsd:anyURI ;
@@ -559,645 +622,707 @@ _:c14n0 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginActual> .
 _:c14n1 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_modified> .
+	owl:allValuesFrom xsd:dateTime ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeActual> .
 _:c14n10 a owl:Restriction ;
-	owl:allValuesFrom xsd:anyURI ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/globalURI> .
-_:c14n100 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateActual> .
-_:c14n101 rdf:first meta:vocabulary\/document_category\/MeetingPlanning ;
-	rdf:rest _:c14n23 .
-_:c14n102 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/remark> .
+	owl:onProperty meta:documentCategory .
+_:c14n100 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty meta:title .
+_:c14n101 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/wikidataUri> .
+_:c14n102 a owl:Restriction ;
+	owl:allValuesFrom xsd:date ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateEndPlanned> .
 _:c14n103 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndActual> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeBeginPlanned> .
 _:c14n104 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/wikidataUri> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datePlanned> .
 _:c14n105 a owl:Restriction ;
 	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateActual> .
+_:c14n106 rdf:first meta:vocabulary\/document_category\/MeetingPlanning ;
+	rdf:rest _:c14n26 .
+_:c14n107 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/remark> .
+_:c14n108 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndActual> .
+_:c14n109 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/wikidataUri> .
+_:c14n11 a owl:Restriction ;
+	owl:allValuesFrom xsd:anyURI ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/globalURI> .
+_:c14n110 a owl:Restriction ;
+	owl:minCardinality 0 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndPlanned> .
-_:c14n106 a owl:Restriction ;
+_:c14n111 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/label> .
-_:c14n107 a owl:Restriction ;
+_:c14n112 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateModified> .
-_:c14n108 a owl:Restriction ;
+_:c14n113 a owl:Restriction ;
 	owl:allValuesFrom xsd:anyURI ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/wikidataUri> .
-_:c14n109 a owl:Restriction ;
+_:c14n114 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimePlanned> .
-_:c14n11 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginPlanned> .
-_:c14n110 a owl:Restriction ;
+_:c14n115 a owl:Restriction ;
 	owl:allValuesFrom xsd:date ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datePlanned> .
-_:c14n111 a owl:Restriction ;
+_:c14n116 a owl:Restriction ;
 	owl:allValuesFrom xsd:date ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateEndActual> .
-_:c14n112 a owl:Restriction ;
+_:c14n117 a owl:Restriction ;
 	owl:allValuesFrom xsd:date ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateEndPlanned> .
-_:c14n113 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/labelLong> .
-_:c14n114 a owl:Restriction ;
-	owl:allValuesFrom xsd:dateTime ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndActual> .
-_:c14n115 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/date_modified> .
-_:c14n116 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/abbreviation> .
-_:c14n117 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndActual> .
 _:c14n118 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty meta:title .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/labelLong> .
 _:c14n119 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty meta:works .
+	owl:allValuesFrom xsd:dateTime ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndActual> .
 _:c14n12 a owl:Restriction ;
-	owl:allValuesFrom _:c14n228 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/language> .
-_:c14n120 rdf:first meta:vocabulary\/document_category\/ConsultationResults ;
-	rdf:rest _:c14n154 .
-_:c14n121 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/date_created> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeActual> .
+_:c14n120 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/date_modified> .
+_:c14n121 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/abbreviation> .
 _:c14n122 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/localId> .
-_:c14n123 a owl:Restriction ;
-	owl:allValuesFrom xsd:date ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateCreated> .
-_:c14n124 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndActual> .
-_:c14n125 a rdfs:Datatype ;
-	owl:intersectionOf _:c14n210 .
+_:c14n123 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty meta:title .
+_:c14n124 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty meta:works .
+_:c14n125 rdf:first meta:vocabulary\/document_category\/ConsultationResults ;
+	rdf:rest _:c14n163 .
 _:c14n126 a owl:Restriction ;
-	owl:allValuesFrom _:c14n225 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/language> .
-_:c14n127 a owl:Restriction ;
-	owl:allValuesFrom xsd:dateTime ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeBeginPlanned> .
-_:c14n128 a owl:Restriction ;
-	owl:minCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/label> .
-_:c14n129 a owl:Restriction ;
-	owl:allValuesFrom xsd:date ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateModified> .
-_:c14n13 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_modified> .
-_:c14n130 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
+	owl:maxCardinality 1 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/date_created> .
+_:c14n127 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/localId> .
+_:c14n128 a owl:Restriction ;
+	owl:allValuesFrom xsd:date ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateCreated> .
+_:c14n129 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndActual> .
+_:c14n13 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginPlanned> .
+_:c14n130 a rdfs:Datatype ;
+	owl:intersectionOf _:c14n220 .
 _:c14n131 a owl:Restriction ;
-	owl:minCardinality 1 ;
+	owl:allValuesFrom _:c14n254 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/language> .
 _:c14n132 a owl:Restriction ;
+	owl:allValuesFrom xsd:dateTime ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeBeginPlanned> .
+_:c14n133 owl:unionOf _:c14n237 .
+_:c14n134 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/label> .
+_:c14n135 a owl:Restriction ;
+	owl:allValuesFrom xsd:date ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateModified> .
+_:c14n136 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/date_created> .
+_:c14n137 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/language> .
+_:c14n138 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_created> .
-_:c14n133 a owl:Restriction ;
+_:c14n139 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/localId> .
-_:c14n134 a owl:Restriction ;
+_:c14n14 a owl:Restriction ;
+	owl:allValuesFrom _:c14n251 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/language> .
+_:c14n140 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty meta:expressions .
-_:c14n135 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/labelLong> .
-_:c14n136 rdf:first meta:vocabulary\/document_category\/LegislativeDocuments ;
-	rdf:rest _:c14n164 .
-_:c14n137 a owl:Restriction ;
-	owl:allValuesFrom xsd:dateTime ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeCreated> .
-_:c14n138 rdf:first meta:vocabulary\/document_category\/VotingResult ;
-	rdf:rest _:c14n136 .
-_:c14n139 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginPlanned> .
-_:c14n14 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/globalURI> .
-_:c14n140 a owl:Restriction ;
-	owl:allValuesFrom xsd:dateTime ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeActual> .
 _:c14n141 a owl:Restriction ;
 	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/labelLong> .
+_:c14n142 rdf:first meta:vocabulary\/document_category\/LegislativeDocuments ;
+	rdf:rest _:c14n173 .
+_:c14n143 a owl:Restriction ;
+	owl:allValuesFrom xsd:dateTime ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeCreated> .
-_:c14n142 a owl:Restriction ;
+_:c14n144 rdf:first meta:vocabulary\/document_category\/VotingResult ;
+	rdf:rest _:c14n142 .
+_:c14n145 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginPlanned> .
+_:c14n146 a owl:Restriction ;
+	owl:allValuesFrom xsd:dateTime ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeActual> .
+_:c14n147 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeCreated> .
+_:c14n148 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty meta:title .
-_:c14n143 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/globalURI> .
-_:c14n144 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeBeginActual> .
-_:c14n145 a owl:Restriction ;
-	owl:allValuesFrom xsd:anyURI ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/wikidataUri> .
-_:c14n146 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateEndPlanned> .
-_:c14n147 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/date_modified> .
-_:c14n148 a owl:Restriction ;
-	owl:minCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/globalURI> .
 _:c14n149 a owl:Restriction ;
-	owl:minCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/value> .
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/globalURI> .
 _:c14n15 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateActual> .
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_modified> .
 _:c14n150 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/localId> .
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/label> .
 _:c14n151 a owl:Restriction ;
-	owl:maxCardinality 1 ;
+	owl:minCardinality 0 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeBeginActual> .
 _:c14n152 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_modified> .
-_:c14n153 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_modified> .
-_:c14n154 rdf:first meta:vocabulary\/document_category\/MediaRelease ;
-	rdf:rest _:c14n158 .
+	owl:allValuesFrom xsd:anyURI ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/wikidataUri> .
+_:c14n153 owl:unionOf _:c14n245 .
+_:c14n154 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateEndPlanned> .
 _:c14n155 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
+	owl:maxCardinality 1 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/date_modified> .
 _:c14n156 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateEndPlanned> .
+	owl:minCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/globalURI> .
 _:c14n157 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <http://schema.org/validThrough> .
-_:c14n158 rdf:first meta:vocabulary\/document_category\/GroupDocuments ;
-	rdf:rest _:c14n160 .
-_:c14n159 a owl:Restriction ;
-	owl:allValuesFrom xsd:date ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginActual> .
-_:c14n16 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/value> .
+_:c14n158 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/isCurrent> .
-_:c14n160 rdf:first meta:vocabulary\/document_category\/MemberDirectory ;
-	rdf:rest _:c14n202 .
-_:c14n161 a owl:Restriction ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/localId> .
+_:c14n159 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeBeginActual> .
+_:c14n16 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/language> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/label> .
+_:c14n160 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_modified> .
+_:c14n161 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_modified> .
 _:c14n162 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeActual> .
-_:c14n163 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginActual> .
-_:c14n164 rdf:first meta:vocabulary\/document_category\/ConsultationDocuments ;
-	rdf:rest _:c14n120 .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/label> .
+_:c14n163 rdf:first meta:vocabulary\/document_category\/MediaRelease ;
+	rdf:rest _:c14n167 .
+_:c14n164 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/date_modified> .
 _:c14n165 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginPlanned> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateEndPlanned> .
 _:c14n166 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndPlanned> .
-_:c14n167 a owl:Restriction ;
-	owl:allValuesFrom xsd:anyURI ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/wikidataUri> .
+	owl:onProperty <http://schema.org/validThrough> .
+_:c14n167 rdf:first meta:vocabulary\/document_category\/GroupDocuments ;
+	rdf:rest _:c14n169 .
 _:c14n168 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndActual> .
-_:c14n169 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/wikidataUri> .
+	owl:allValuesFrom xsd:date ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginActual> .
+_:c14n169 rdf:first meta:vocabulary\/document_category\/MemberDirectory ;
+	rdf:rest _:c14n212 .
 _:c14n17 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/date_modified> .
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/globalURI> .
 _:c14n170 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/date_modified> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/language> .
 _:c14n171 a owl:Restriction ;
-	owl:allValuesFrom <https://ld.ech.ch/schema/0292/meta-common/MultilingualValue> ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/abbreviation> .
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeActual> .
 _:c14n172 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/date_modified> .
-_:c14n173 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/isCurrent> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginActual> .
+_:c14n173 rdf:first meta:vocabulary\/document_category\/ConsultationDocuments ;
+	rdf:rest _:c14n125 .
 _:c14n174 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty <http://schema.org/description> .
-_:c14n175 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeCreated> .
-_:c14n176 a owl:Restriction ;
-	owl:allValuesFrom xsd:date ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginPlanned> .
+_:c14n175 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndPlanned> .
+_:c14n176 a owl:Restriction ;
+	owl:allValuesFrom xsd:anyURI ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/wikidataUri> .
 _:c14n177 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/labelLong> .
+	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndActual> .
 _:c14n178 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <http://schema.org/validFrom> .
+	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/wikidataUri> .
 _:c14n179 a owl:Restriction ;
-	owl:allValuesFrom xsd:date ;
-	owl:onProperty <http://schema.org/validThrough> .
+	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/date_modified> .
 _:c14n18 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeBeginPlanned> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateActual> .
 _:c14n180 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeBeginPlanned> .
+	owl:allValuesFrom <https://ld.ech.ch/schema/0292/meta-common/MultilingualValue> ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/abbreviation> .
 _:c14n181 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty meta:manifestations .
-_:c14n182 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeBeginActual> .
-_:c14n183 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/label> .
-_:c14n184 a owl:Restriction ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/date_modified> .
+_:c14n182 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/localId> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/isCurrent> .
+_:c14n183 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty <http://schema.org/description> .
+_:c14n184 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeCreated> .
 _:c14n185 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/localId> .
+	owl:allValuesFrom xsd:date ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginPlanned> .
 _:c14n186 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/language> .
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/labelLong> .
 _:c14n187 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateEndActual> .
+	owl:onProperty <http://schema.org/validFrom> .
 _:c14n188 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty meta:format .
-_:c14n189 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndPlanned> .
+	owl:allValuesFrom xsd:date ;
+	owl:onProperty <http://schema.org/validThrough> .
+_:c14n189 owl:unionOf _:c14n233 .
 _:c14n19 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateEndActual> .
-_:c14n190 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty meta:format .
-_:c14n191 a owl:Restriction ;
-	owl:allValuesFrom xsd:dateTime ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimePlanned> .
-_:c14n192 a owl:Restriction ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/isCurrent> .
+_:c14n190 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty meta:url .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeBeginPlanned> .
+_:c14n191 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty meta:manifestations .
+_:c14n192 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeBeginActual> .
 _:c14n193 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/localId> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/label> .
 _:c14n194 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeBeginPlanned> .
+	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/localId> .
 _:c14n195 a owl:Restriction ;
-	owl:allValuesFrom xsd:dateTime ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndActual> .
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/localId> .
 _:c14n196 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty dcterms:language .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/language> .
 _:c14n197 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty meta:url .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateEndActual> .
 _:c14n198 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty <http://schema.org/description> .
+	owl:onProperty meta:format .
 _:c14n199 a owl:Restriction ;
-	owl:allValuesFrom xsd:date ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginActual> .
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndPlanned> .
 _:c14n2 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_created> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_modified> .
 _:c14n20 a owl:Restriction ;
-	owl:allValuesFrom xsd:anyURI ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/globalURI> .
-_:c14n200 rdf:first meta:vocabulary\/document_category\/InterestDisclosure ;
-	rdf:rest _:c14n62 .
-_:c14n201 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/date_modified> .
+_:c14n200 a owl:Restriction ;
 	owl:maxCardinality 1 ;
+	owl:onProperty meta:format .
+_:c14n201 a owl:Restriction ;
+	owl:allValuesFrom xsd:dateTime ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimePlanned> .
+_:c14n202 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty meta:url .
+_:c14n203 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/localId> .
+_:c14n204 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeBeginPlanned> .
+_:c14n205 a owl:Restriction ;
+	owl:allValuesFrom xsd:dateTime ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndActual> .
+_:c14n206 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty dcterms:language .
+_:c14n207 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty meta:url .
+_:c14n208 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty <http://schema.org/description> .
+_:c14n209 a owl:Restriction ;
+	owl:allValuesFrom xsd:date ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginActual> .
-_:c14n202 rdf:first meta:vocabulary\/document_category\/PersonDocuments ;
-	rdf:rest _:c14n200 .
-_:c14n203 a rdfs:Datatype ;
-	owl:onDatatype xsd:string ;
-	owl:withRestrictions _:c14n206 .
-_:c14n204 rdf:first _:c14n203 ;
-	rdf:rest rdf:nil .
-_:c14n205 rdf:first xsd:string ;
-	rdf:rest _:c14n204 .
-_:c14n206 rdf:first _:c14n207 ;
-	rdf:rest rdf:nil .
-_:c14n207 xsd:pattern "^[a-z]{2}$" .
-_:c14n208 a rdfs:Datatype ;
-	owl:onDatatype xsd:string ;
-	owl:withRestrictions _:c14n211 .
-_:c14n209 rdf:first _:c14n208 ;
-	rdf:rest rdf:nil .
 _:c14n21 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty <http://schema.org/validThrough> .
-_:c14n210 rdf:first xsd:string ;
-	rdf:rest _:c14n209 .
-_:c14n211 rdf:first _:c14n212 ;
-	rdf:rest rdf:nil .
-_:c14n212 xsd:pattern "^[a-z]{2}$" .
-_:c14n213 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/global_uri> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeBeginPlanned> .
+_:c14n210 rdf:first meta:vocabulary\/document_category\/InterestDisclosure ;
+	rdf:rest _:c14n66 .
+_:c14n211 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginActual> .
+_:c14n212 rdf:first meta:vocabulary\/document_category\/PersonDocuments ;
+	rdf:rest _:c14n210 .
+_:c14n213 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n216 .
 _:c14n214 rdf:first _:c14n213 ;
 	rdf:rest rdf:nil .
-_:c14n215 rdf:first _:c14n216 ;
+_:c14n215 rdf:first xsd:string ;
 	rdf:rest _:c14n214 .
-_:c14n216 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/local_id> .
-_:c14n217 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/global_uri> .
-_:c14n218 rdf:first _:c14n217 ;
+_:c14n216 rdf:first _:c14n217 ;
 	rdf:rest rdf:nil .
-_:c14n219 rdf:first _:c14n220 ;
-	rdf:rest _:c14n218 .
+_:c14n217 xsd:pattern "^[a-z]{2}$" .
+_:c14n218 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n221 .
+_:c14n219 rdf:first _:c14n218 ;
+	rdf:rest rdf:nil .
 _:c14n22 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginPlanned> .
-_:c14n220 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/local_id> .
-_:c14n221 xsd:pattern "^[a-z]{2}$" .
-_:c14n222 rdf:first _:c14n221 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateEndActual> .
+_:c14n220 rdf:first xsd:string ;
+	rdf:rest _:c14n219 .
+_:c14n221 rdf:first _:c14n222 ;
 	rdf:rest rdf:nil .
-_:c14n223 xsd:pattern "^[a-z]{2}$" .
+_:c14n222 xsd:pattern "^[a-z]{2}$" .
+_:c14n223 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/global_uri> .
 _:c14n224 rdf:first _:c14n223 ;
 	rdf:rest rdf:nil .
-_:c14n225 a rdfs:Datatype ;
-	owl:onDatatype xsd:string ;
-	owl:withRestrictions _:c14n224 .
-_:c14n226 xsd:pattern "^[a-z]{2}$" .
-_:c14n227 rdf:first _:c14n226 ;
+_:c14n225 rdf:first _:c14n226 ;
+	rdf:rest _:c14n224 .
+_:c14n226 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/local_id> .
+_:c14n227 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/global_uri> .
+_:c14n228 rdf:first _:c14n227 ;
 	rdf:rest rdf:nil .
-_:c14n228 a rdfs:Datatype ;
-	owl:onDatatype xsd:string ;
-	owl:withRestrictions _:c14n227 .
-_:c14n23 rdf:first meta:vocabulary\/document_category\/MeetingDocuments ;
-	rdf:rest _:c14n30 .
+_:c14n229 rdf:first _:c14n230 ;
+	rdf:rest _:c14n228 .
+_:c14n23 a owl:Restriction ;
+	owl:allValuesFrom xsd:anyURI ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/globalURI> .
+_:c14n230 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/local_id> .
+_:c14n231 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/global_uri> .
+_:c14n232 rdf:first _:c14n231 ;
+	rdf:rest rdf:nil .
+_:c14n233 rdf:first _:c14n234 ;
+	rdf:rest _:c14n232 .
+_:c14n234 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/local_id> .
+_:c14n235 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/global_uri> .
+_:c14n236 rdf:first _:c14n235 ;
+	rdf:rest rdf:nil .
+_:c14n237 rdf:first _:c14n238 ;
+	rdf:rest _:c14n236 .
+_:c14n238 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/local_id> .
+_:c14n239 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/global_uri> .
 _:c14n24 a owl:Restriction ;
-	owl:allValuesFrom _:c14n84 ;
-	owl:onProperty dcterms:language .
+	owl:maxCardinality 1 ;
+	owl:onProperty <http://schema.org/validThrough> .
+_:c14n240 rdf:first _:c14n239 ;
+	rdf:rest rdf:nil .
+_:c14n241 rdf:first _:c14n242 ;
+	rdf:rest _:c14n240 .
+_:c14n242 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/local_id> .
+_:c14n243 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/global_uri> .
+_:c14n244 rdf:first _:c14n243 ;
+	rdf:rest rdf:nil .
+_:c14n245 rdf:first _:c14n246 ;
+	rdf:rest _:c14n244 .
+_:c14n246 a owl:Restriction ;
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/local_id> .
+_:c14n247 xsd:pattern "^[a-z]{2}$" .
+_:c14n248 rdf:first _:c14n247 ;
+	rdf:rest rdf:nil .
+_:c14n249 xsd:pattern "^[a-z]{2}$" .
 _:c14n25 a owl:Restriction ;
 	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginPlanned> .
+_:c14n250 rdf:first _:c14n249 ;
+	rdf:rest rdf:nil .
+_:c14n251 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n250 .
+_:c14n252 xsd:pattern "^[a-z]{2}$" .
+_:c14n253 rdf:first _:c14n252 ;
+	rdf:rest rdf:nil .
+_:c14n254 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n253 .
+_:c14n26 rdf:first meta:vocabulary\/document_category\/MeetingDocuments ;
+	rdf:rest _:c14n33 .
+_:c14n27 a owl:Restriction ;
+	owl:allValuesFrom _:c14n89 ;
+	owl:onProperty dcterms:language .
+_:c14n28 a owl:Restriction ;
+	owl:minCardinality 0 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeActual> .
-_:c14n26 a owl:Restriction ;
+_:c14n29 a owl:Restriction ;
 	owl:allValuesFrom xsd:date ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateActual> .
-_:c14n27 a owl:Restriction ;
+_:c14n3 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_created> .
+_:c14n30 a owl:Restriction ;
 	owl:allValuesFrom meta:Expression ;
 	owl:onProperty meta:expressions .
-_:c14n28 a owl:Restriction ;
+_:c14n31 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/date_created> .
-_:c14n29 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/label> .
-_:c14n3 owl:unionOf _:c14n219 .
-_:c14n30 rdf:first meta:vocabulary\/document_category\/Protocol ;
-	rdf:rest _:c14n138 .
-_:c14n31 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndPlanned> .
 _:c14n32 a owl:Restriction ;
 	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/label> .
+_:c14n33 rdf:first meta:vocabulary\/document_category\/Protocol ;
+	rdf:rest _:c14n144 .
+_:c14n34 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndPlanned> .
+_:c14n35 a owl:Restriction ;
+	owl:maxCardinality 1 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/groupLabel> .
-_:c14n33 a owl:Restriction ;
+_:c14n36 a owl:Restriction ;
 	owl:allValuesFrom xsd:dateTime ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeBeginActual> .
-_:c14n34 a owl:Restriction ;
+_:c14n37 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_modified> .
-_:c14n35 a owl:Restriction ;
+_:c14n38 a owl:Restriction ;
 	owl:allValuesFrom meta:DocumentCategoryEnum ;
 	owl:onProperty meta:documentCategory .
-_:c14n36 a owl:Restriction ;
+_:c14n39 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/remark> .
-_:c14n37 a owl:Restriction ;
+_:c14n4 owl:unionOf _:c14n229 .
+_:c14n40 a owl:Restriction ;
 	owl:allValuesFrom xsd:boolean ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/isCurrent> .
-_:c14n38 a owl:Restriction ;
+_:c14n41 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateEndActual> .
-_:c14n39 a owl:Restriction ;
+_:c14n42 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/value> .
-_:c14n4 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeModified> .
-_:c14n40 a owl:Restriction ;
+_:c14n43 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimePlanned> .
-_:c14n41 a owl:Restriction ;
+_:c14n44 a owl:Restriction ;
 	owl:allValuesFrom xsd:anyURI ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/globalURI> .
-_:c14n42 a rdfs:Datatype ;
+_:c14n45 a rdfs:Datatype ;
 	owl:onDatatype xsd:string ;
-	owl:withRestrictions _:c14n222 .
-_:c14n43 a owl:Restriction ;
+	owl:withRestrictions _:c14n248 .
+_:c14n46 a owl:Restriction ;
 	owl:allValuesFrom xsd:dateTime ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeBeginPlanned> .
-_:c14n44 a owl:Restriction ;
+_:c14n47 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeBeginActual> .
-_:c14n45 a owl:Restriction ;
+_:c14n48 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/value> .
-_:c14n46 a owl:Restriction ;
+_:c14n49 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/groupLabel> .
-_:c14n47 a owl:Restriction ;
+_:c14n5 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeModified> .
+_:c14n50 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/globalURI> .
-_:c14n48 owl:unionOf _:c14n215 .
-_:c14n49 a owl:Restriction ;
+_:c14n51 owl:unionOf _:c14n241 .
+_:c14n52 a owl:Restriction ;
 	owl:allValuesFrom xsd:anyURI ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/value> .
-_:c14n5 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_created> .
-_:c14n50 a owl:Restriction ;
+_:c14n53 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateEndPlanned> .
-_:c14n51 a owl:Restriction ;
+_:c14n54 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_created> .
-_:c14n52 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/wikidataUri> .
-_:c14n53 a owl:Restriction ;
-	owl:allValuesFrom xsd:dateTime ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeBeginActual> .
-_:c14n54 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateCreated> .
 _:c14n55 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/date_created> .
-_:c14n56 a owl:Restriction ;
-	owl:maxCardinality 1 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/wikidataUri> .
+_:c14n56 owl:unionOf _:c14n225 .
 _:c14n57 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/localId> .
+	owl:allValuesFrom xsd:dateTime ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeBeginActual> .
 _:c14n58 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginActual> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateCreated> .
 _:c14n59 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_modified> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/date_created> .
 _:c14n6 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateEndActual> .
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_created> .
 _:c14n60 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/localId> .
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/wikidataUri> .
 _:c14n61 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty <http://schema.org/validFrom> .
-_:c14n62 rdf:first meta:vocabulary\/document_category\/Other ;
-	rdf:rest rdf:nil .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/localId> .
+_:c14n62 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginActual> .
 _:c14n63 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/label> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_modified> .
 _:c14n64 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_created> .
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/localId> .
 _:c14n65 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/date_created> .
-_:c14n66 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/value> .
+	owl:minCardinality 0 ;
+	owl:onProperty <http://schema.org/validFrom> .
+_:c14n66 rdf:first meta:vocabulary\/document_category\/Other ;
+	rdf:rest rdf:nil .
 _:c14n67 a owl:Restriction ;
-	owl:allValuesFrom xsd:anyURI ;
-	owl:onProperty meta:url .
+	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/label> .
 _:c14n68 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateEndPlanned> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_created> .
 _:c14n69 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/wikidataUri> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/date_created> .
 _:c14n7 a owl:Restriction ;
-	owl:allValuesFrom xsd:dateTime ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeModified> .
+	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateEndActual> .
 _:c14n70 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateCreated> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/value> .
 _:c14n71 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/localId> .
+	owl:minCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeActual> .
 _:c14n72 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/language> .
+	owl:allValuesFrom xsd:anyURI ;
+	owl:onProperty meta:url .
 _:c14n73 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datePlanned> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateEndPlanned> .
 _:c14n74 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeModified> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/wikidataUri> .
 _:c14n75 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty meta:format .
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateCreated> .
 _:c14n76 a owl:Restriction ;
-	owl:allValuesFrom xsd:string ;
-	owl:onProperty <http://schema.org/description> .
+	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/localId> .
 _:c14n77 a owl:Restriction ;
-	owl:allValuesFrom xsd:dateTime ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndPlanned> .
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/language> .
 _:c14n78 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateModified> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datePlanned> .
 _:c14n79 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/label> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeModified> .
 _:c14n8 a owl:Restriction ;
 	owl:allValuesFrom xsd:dateTime ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndPlanned> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeModified> .
 _:c14n80 a owl:Restriction ;
-	owl:allValuesFrom xsd:date ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateEndActual> .
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty meta:format .
 _:c14n81 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/globalURI> .
+	owl:allValuesFrom xsd:string ;
+	owl:onProperty <http://schema.org/description> .
 _:c14n82 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_created> .
+	owl:allValuesFrom xsd:dateTime ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndPlanned> .
 _:c14n83 a owl:Restriction ;
-	owl:allValuesFrom xsd:date ;
-	owl:onProperty <http://schema.org/validFrom> .
-_:c14n84 a rdfs:Datatype ;
-	owl:intersectionOf _:c14n205 .
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateModified> .
+_:c14n84 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/label> .
 _:c14n85 a owl:Restriction ;
 	owl:allValuesFrom xsd:date ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginPlanned> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateEndActual> .
 _:c14n86 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/globalURI> .
+_:c14n87 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetime_created> .
+_:c14n88 a owl:Restriction ;
+	owl:allValuesFrom xsd:date ;
+	owl:onProperty <http://schema.org/validFrom> .
+_:c14n89 a rdfs:Datatype ;
+	owl:intersectionOf _:c14n215 .
+_:c14n9 a owl:Restriction ;
+	owl:allValuesFrom xsd:dateTime ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeEndPlanned> .
+_:c14n90 a owl:Restriction ;
+	owl:allValuesFrom xsd:date ;
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateBeginPlanned> .
+_:c14n91 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/value> .
-_:c14n87 a owl:Restriction ;
+_:c14n92 a owl:Restriction ;
 	owl:allValuesFrom meta:Work ;
 	owl:onProperty meta:works .
-_:c14n88 a owl:Restriction ;
+_:c14n93 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty dcterms:language .
-_:c14n89 a owl:Restriction ;
+_:c14n94 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/date_created> .
-_:c14n9 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty meta:documentCategory .
-_:c14n90 a owl:Restriction ;
+_:c14n95 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty meta:documentCategory .
-_:c14n91 a owl:Restriction ;
+_:c14n96 a owl:Restriction ;
 	owl:minCardinality 1 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/globalURI> .
-_:c14n92 a owl:Restriction ;
+_:c14n97 a owl:Restriction ;
 	owl:minCardinality 0 ;
 	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/groupLabel> .
-_:c14n93 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/remark> .
-_:c14n94 a owl:Restriction ;
-	owl:allValuesFrom meta:Manifestation ;
-	owl:onProperty meta:manifestations .
-_:c14n95 a owl:Restriction ;
-	owl:minCardinality 1 ;
-	owl:onProperty meta:title .
-_:c14n96 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/wikidataUri> .
-_:c14n97 a owl:Restriction ;
-	owl:allValuesFrom xsd:date ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/dateEndPlanned> .
 _:c14n98 a owl:Restriction ;
 	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datetimeBeginPlanned> .
+	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/remark> .
 _:c14n99 a owl:Restriction ;
-	owl:minCardinality 0 ;
-	owl:onProperty <https://ld.ech.ch/schema/0292/meta-common/datePlanned> .
+	owl:allValuesFrom meta:Manifestation ;
+	owl:onProperty meta:manifestations .
 
