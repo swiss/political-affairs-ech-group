@@ -1,0 +1,341 @@
+# Beispiel zu schema_kav.yaml: das vollständige Beispiel aus Kap. 10 "Complete example"
+# des Entwurfs "AKN4CH for consultation procedure" v0.82.
+#
+# Die Bundeskanzlei reicht eine Stellungnahme ein: eine abschliessende Haltung
+# (stance, Autorin: Bundeskanzlei) und Einzelbemerkungen (comment, Autor: BSV).
+# Die Original-PDF sind als attachments beigefügt.
+#
+# Gegenüber dem Entwurf ergänzt bzw. korrigiert, damit das Dokument auch gegen
+# das offizielle akomantoso30.xsd gültig ist:
+# - identification mit FRBRWork, FRBRExpression, FRBRManifestation und @source,
+#   auch in den component-Dokumenten (Kap. 5.1)
+# - attachments im doc nach mainBody statt in meta, mit documentRef statt
+#   componentRef (Kap. 8.1)
+# - die Person im Kommentar comment_002_001 verweist auf person_002
+#   (Joseph Cirdec); im Entwurf zeigt refersTo="#person_001" auf Jean Dupont
+# - TLCReference mit dem von Akoma Ntoso verlangten @name (Kap. 8)
+# - Kommentar comment_002_003 zeigt mref (Kap. 6.4.4), conclusions die
+#   sichtbare Unterschrift (Kap. 9.1)
+#
+doc_ref:
+  doc_name: comment
+  meta_ref:
+    identification_ref:
+      source: '#consultation'
+      frbr_work:
+        frbr_this:
+          value: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1/auth_1/main
+        frbr_uri:
+          value: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1/auth_1
+        frbr_dates:
+        - date_value: '2026-10-26'
+          date_name: dateDocument
+        frbr_authors:
+        - author_href: '#ch.bk'
+          as_role: '#role_department'
+        frbr_country:
+          value: ch
+      frbr_expression:
+        frbr_this:
+          value: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1/auth_1/main-text
+        frbr_uri:
+          value: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1/auth_1
+        frbr_dates:
+        - date_value: '2026-10-26'
+          date_name: dateDocument
+        frbr_authors:
+        - author_href: '#ch.bk'
+          as_role: '#role_department'
+        frbr_language:
+          language: EN
+      frbr_manifestation:
+        frbr_this:
+          value: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1/auth_1/main-text/xml
+        frbr_uri:
+          value: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1/auth_1/xml
+        frbr_dates:
+        - date_value: '2026-10-26'
+          date_name: dateDocument
+        frbr_authors:
+        - author_href: '#ch.bk'
+    references_ref:
+      source: '#consultation'
+      tlc_processes:
+      - eId: consultationProcedure
+        tlc_href: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1
+        show_as: Änderung des Heilmittelgesetzes 3b
+      tlc_organizations:
+      - eId: ch.bk
+        tlc_href: https://fedlex.data.admin.ch/vocabulary/legal-institution/2
+        show_as: Chancellerie fédérale
+        organization_author_class: office
+      - eId: ch.FSIO
+        tlc_href: https://fedlex.data.admin.ch/vocabulary/legal-institution/12
+        show_as: Federal Social Insurance Office
+        organization_author_class: office
+      tlc_persons:
+      - eId: person_001
+        tlc_href: https://fedlex.data.admin.ch/vocabulary/person/1222
+        show_as: Jean Dupont
+      - eId: person_002
+        tlc_href: urn:consultation:person:2026-021:fch-0042
+        show_as: Joseph Cirdec
+        person_firstname: Joseph
+        person_lastname: Cirdec
+        person_email: joseph.cirdec@worldcenter.ch
+      tlc_roles:
+      - eId: role_department
+        tlc_href: https://fedlex.data.admin.ch/vocabulary/legal-role/99
+        show_as: Federal Chancellery
+      - eId: role_expert
+        tlc_href: https://fedlex.data.admin.ch/vocabulary/legal-role/22
+        show_as: Expert
+      - eId: role_publicServant
+        tlc_href: https://fedlex.data.admin.ch/vocabulary/legal-role/33
+        show_as: Head of OPC
+      tlc_references:
+      - eId: FCh_finalDecision
+        tlc_reference_name: originalCommentDocument
+        tlc_href: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1/auth_1/dec.pdf
+        show_as: Federal Chancellery - Final decision
+      - eId: FCh_comment
+        tlc_reference_name: originalCommentDocument
+        tlc_href: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1/auth_1/cmt.pdf
+        show_as: Federal Chancellery - Comment
+  main_body_ref:
+    refers_to: '#consultationProcedure'
+    body_items:
+    - element_type: Paragraph
+      inline_content:
+      - element_type: TextRun
+        text: 'Final decision of '
+      - element_type: Ref
+        ref_href: '#ch.bk'
+        inline_content:
+        - element_type: TextRun
+          text: Federal Chancellery
+    - element_type: ComponentRef
+      src: '#comment_001'
+      show_as: Final decision
+    - element_type: Paragraph
+      inline_content:
+      - element_type: TextRun
+        text: 'Comments of '
+      - element_type: Ref
+        ref_href: '#ch.bk'
+        inline_content:
+        - element_type: TextRun
+          text: Federal Chancellery
+    - element_type: ComponentRef
+      src: '#comment_002'
+      show_as: Comments
+  attachments_ref:
+    attachment_list:
+    - optional_eId: attachment_1
+      submission_class: stance
+      document_ref:
+        optional_eId: dref_att_1
+        ref_href: '#FCh_finalDecision'
+        show_as: Federal Chancellery - Final decision
+    - optional_eId: attachment_2
+      submission_class: comment
+      document_ref:
+        optional_eId: dref_att_2
+        ref_href: '#FCh_comment'
+        show_as: Federal Chancellery - Comment
+  components_ref:
+    component_list:
+    - eId: comment_001
+      submission_class: stance
+      doc_ref:
+        doc_name: comment
+        meta_ref:
+          identification_ref:
+            source: '#consultation'
+            frbr_work:
+              frbr_this:
+                value: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1/auth_1/!comment_001
+              frbr_uri:
+                value: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1/auth_1
+              frbr_dates:
+              - date_value: '2026-10-26'
+                date_name: dateDocument
+              frbr_authors:
+              - author_href: '#ch.bk'
+                as_role: '#role_department'
+              frbr_country:
+                value: ch
+            frbr_expression:
+              frbr_this:
+                value: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1/auth_1/!comment_001/en
+              frbr_uri:
+                value: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1/auth_1/en
+              frbr_dates:
+              - date_value: '2026-10-26'
+                date_name: dateDocument
+              frbr_authors:
+              - author_href: '#ch.bk'
+                as_role: '#role_department'
+              frbr_language:
+                language: EN
+            frbr_manifestation:
+              frbr_this:
+                value: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1/auth_1/!comment_001/en/xml
+              frbr_uri:
+                value: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1/auth_1/en/xml
+              frbr_dates:
+              - date_value: '2026-10-26'
+                date_name: dateDocument
+              frbr_authors:
+              - author_href: '#ch.bk'
+        main_body_ref:
+          body_items:
+          - element_type: Comment
+            hcontainer_name: comment
+            eId: comment_001_001
+            content_ref:
+              paragraphs:
+              - inline_content:
+                - element_type: TextRun
+                  text: The FCh accepts this amendment if article 4 is removed.
+        conclusions_ref:
+          blocks:
+          - block_name: signatureBloc
+            inline_content:
+            - element_type: TextRun
+              text: 'Bern, '
+            - element_type: DateInline
+              date_value: '2026-10-26'
+              inline_content:
+              - element_type: TextRun
+                text: 26 October 2026
+            - element_type: TextRun
+              text: ' '
+            - element_type: Signature
+              refers_to: '#person_001'
+              inline_content:
+              - element_type: TextRun
+                text: Jean Dupont, Federal Chancellery
+    - eId: comment_002
+      submission_class: comment
+      doc_ref:
+        doc_name: comment
+        meta_ref:
+          identification_ref:
+            source: '#consultation'
+            frbr_work:
+              frbr_this:
+                value: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1/auth_1/!comment_002
+              frbr_uri:
+                value: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1/auth_1
+              frbr_dates:
+              - date_value: '2026-10-26'
+                date_name: dateDocument
+              frbr_authors:
+              - author_href: '#ch.bk'
+                as_role: '#role_department'
+              - author_href: '#ch.FSIO'
+                as_role: '#role_expert'
+              frbr_country:
+                value: ch
+            frbr_expression:
+              frbr_this:
+                value: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1/auth_1/!comment_002/en
+              frbr_uri:
+                value: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1/auth_1/en
+              frbr_dates:
+              - date_value: '2026-10-26'
+                date_name: dateDocument
+              frbr_authors:
+              - author_href: '#ch.bk'
+                as_role: '#role_department'
+              - author_href: '#ch.FSIO'
+                as_role: '#role_expert'
+              frbr_language:
+                language: EN
+            frbr_manifestation:
+              frbr_this:
+                value: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1/auth_1/!comment_002/en/xml
+              frbr_uri:
+                value: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/cons_1/auth_1/en/xml
+              frbr_dates:
+              - date_value: '2026-10-26'
+                date_name: dateDocument
+              frbr_authors:
+              - author_href: '#ch.bk'
+          references_ref:
+            source: '#consultation'
+            active_refs:
+            - eId: source
+              tlc_href: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/bill_1
+              show_as: Änderung des Heilmittelgesetzes 3b
+        main_body_ref:
+          body_items:
+          - element_type: Comment
+            hcontainer_name: comment
+            eId: comment_002_001
+            heading:
+              inline_content:
+              - element_type: Ref
+                ref_href: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/bill_1#art_4
+                inline_content:
+                - element_type: TextRun
+                  text: Article 4
+              - element_type: Organization
+                required_refers_to: '#ch.FSIO'
+                inline_content:
+                - element_type: TextRun
+                  text: FSIO
+              - element_type: Person
+                required_refers_to: '#person_002'
+                as_role: '#role_expert'
+                inline_content:
+                - element_type: TextRun
+                  text: Joseph Cirdec
+            content_ref:
+              paragraphs:
+              - inline_content:
+                - element_type: TextRun
+                  text: The office wants to remove article 4 because ...
+          - element_type: Comment
+            hcontainer_name: comment
+            eId: comment_002_002
+            heading:
+              inline_content:
+              - element_type: Ref
+                ref_href: https://fedlex.data.admin.ch/eli/dl/proj/2026/21/bill_1#art_17
+                inline_content:
+                - element_type: TextRun
+                  text: Article 17
+            content_ref:
+              paragraphs:
+              - inline_content:
+                - element_type: TextRun
+                  text: 'The office suggests a different wording of paragraph 2:'
+              - inline_content:
+                - element_type: TextRun
+                  text: '...'
+          - element_type: Comment
+            hcontainer_name: comment
+            eId: comment_002_003
+            heading:
+              inline_content:
+              - element_type: Mref
+                inline_content:
+                - element_type: Ref
+                  ref_href: https://fedlex.data.admin.ch/eli/cc/2007/252#art_11
+                  inline_content:
+                  - element_type: TextRun
+                    text: ZEV, Art. 11
+                - element_type: TextRun
+                  text: ', '
+                - element_type: Ref
+                  ref_href: https://fedlex.data.admin.ch/eli/cc/1998/3234_3234_3234#art_3
+                  inline_content:
+                  - element_type: TextRun
+                    text: Art. 3
+            content_ref:
+              paragraphs:
+              - inline_content:
+                - element_type: TextRun
+                  text: Both provisions must be adapted consistently.

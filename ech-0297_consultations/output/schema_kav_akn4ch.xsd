@@ -1,0 +1,96 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://fedlex.admin.ch/akn4ch-consultation" xmlns="http://fedlex.admin.ch/akn4ch-consultation" version="0.82" elementFormDefault="qualified" attributeFormDefault="unqualified">
+  <xs:annotation>
+    <xs:documentation>Generated XSD for LinkML schema: schema_kav_akn4ch</xs:documentation>
+  </xs:annotation>
+  <xs:simpleType name="CommentAuthorClassEnum">
+    <xs:annotation>
+      <xs:documentation>Chapter 6.5 "Author classification": categories supported by the akn4ch XML schema. The draft marks the list as TBD (definitive list supported by the federal administration still to be defined); the values are taken over unchanged, including the spelling "departement".
+</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="departement">
+        <xs:annotation>
+          <xs:documentation>Chapter 6.5 "Author classification": a federal department.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="office">
+        <xs:annotation>
+          <xs:documentation>Chapter 6.5 "Author classification": a federal office.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="canton">
+        <xs:annotation>
+          <xs:documentation>Chapter 6.5 "Author classification": a canton.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="commune">
+        <xs:annotation>
+          <xs:documentation>Chapter 6.5 "Author classification": a commune.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="citizen">
+        <xs:annotation>
+          <xs:documentation>Chapter 6.5 "Author classification": a citizen.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="parliament">
+        <xs:annotation>
+          <xs:documentation>Chapter 6.5 "Author classification": a parliament.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="politicalParty">
+        <xs:annotation>
+          <xs:documentation>Chapter 6.5 "Author classification": a political party.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="firm">
+        <xs:annotation>
+          <xs:documentation>Chapter 6.5 "Author classification": a company.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="other">
+        <xs:annotation>
+          <xs:documentation>Chapter 6.5 "Author classification": any other category.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="EmailAddress">
+    <xs:annotation>
+      <xs:documentation>Chapter 6.2.2 "Person" / Chapter 6.2.3 "Organization": an e-mail address (local-part@domain).</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:token">
+      <xs:pattern value="[^@\s]+@[^@\s]+\.[^@\s]+"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:attribute name="firstname" type="xs:token">
+    <xs:annotation>
+      <xs:documentation>Chapter 6.2.2 "Person" › Ad hoc person: first name of an author who is not registered in a stable identity resource (akn4ch:firstname on TLCPerson).</xs:documentation>
+    </xs:annotation>
+  </xs:attribute>
+  <xs:attribute name="lastname" type="xs:token">
+    <xs:annotation>
+      <xs:documentation>Chapter 6.2.2 "Person" › Ad hoc person: last name of an author who is not registered in a stable identity resource (akn4ch:lastname on TLCPerson).</xs:documentation>
+    </xs:annotation>
+  </xs:attribute>
+  <xs:attribute name="email" type="EmailAddress">
+    <xs:annotation>
+      <xs:documentation>Chapter 6.2.2 "Person" › Ad hoc person and Chapter 6.2.3 "Organization" › Ad hoc organisation: e-mail address of the ad hoc person or organization (akn4ch:email on TLCPerson and TLCOrganization).</xs:documentation>
+    </xs:annotation>
+  </xs:attribute>
+  <xs:attribute name="name" type="xs:token">
+    <xs:annotation>
+      <xs:documentation>Chapter 6.2.3 "Organization" › Ad hoc organisation: full name of the organization; showAs may hold an abbreviation (akn4ch:name on TLCOrganization).</xs:documentation>
+    </xs:annotation>
+  </xs:attribute>
+  <xs:attribute name="contact" type="xs:token">
+    <xs:annotation>
+      <xs:documentation>Chapter 6.2.3 "Organization" › Ad hoc organisation: contact person in the organization (akn4ch:contact on TLCOrganization).</xs:documentation>
+    </xs:annotation>
+  </xs:attribute>
+  <xs:attribute name="commentAuthorClass" type="CommentAuthorClassEnum">
+    <xs:annotation>
+      <xs:documentation>Chapter 6.5 "Author classification": category of the author, used instead of the AKN classification element (Annexe V "AKN classification element") to simplify data processing (akn4ch:commentAuthorClass on TLCPerson and TLCOrganization).</xs:documentation>
+    </xs:annotation>
+  </xs:attribute>
+</xs:schema>

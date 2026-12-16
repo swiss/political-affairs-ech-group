@@ -1,0 +1,943 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:akn4ch="http://fedlex.admin.ch/akn4ch-consultation" targetNamespace="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" version="0.82" elementFormDefault="qualified" attributeFormDefault="unqualified">
+  <xs:annotation>
+    <xs:documentation>Generated XSD for LinkML schema: schema_kav</xs:documentation>
+  </xs:annotation>
+  <xs:import namespace="http://fedlex.admin.ch/akn4ch-consultation" schemaLocation="schema_kav_akn4ch.xsd"/>
+  <xs:simpleType name="SubmissionClassEnum">
+    <xs:annotation>
+      <xs:documentation>Chapter 7 "Markup of comments": the two classes of submission that cantons and other participants commonly deliver. Used for component/@class (Chapter 5.3 "components") and attachment/@class (Chapter 8.1 "Attachment as original comment document").</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="stance">
+        <xs:annotation>
+          <xs:documentation>Chapter 7 "Markup of comments": a general opinion on the proposal under consultation (final decision).</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="comment">
+        <xs:annotation>
+          <xs:documentation>Chapter 7 "Markup of comments": the detailed comment document with all particular comments.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="EIdType">
+    <xs:annotation>
+      <xs:documentation>Chapter 4.7 "Normative references": local identifier of an AKN element (@eId), unique in the comment document, without white space.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:token">
+      <xs:pattern value="\S+"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="AknURI">
+    <xs:annotation>
+      <xs:documentation>Chapter 6.4 "Targeting source documents": an AKN URI reference (xsd:anyURI): an absolute URI, a URN or a document-internal '#eId'.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:anyURI"/>
+  </xs:simpleType>
+  <xs:simpleType name="AnchorRef">
+    <xs:annotation>
+      <xs:documentation>Chapter 6.2.2 "Person" › Reference to a person: internal pointer '#eId' to an element of the same document, e.g. '#person_001'.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:token">
+      <xs:pattern value="#\S+"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="CommentDocument">
+    <xs:annotation>
+      <xs:documentation>Chapter 5 "General document structure": root element (akn:akomaNtoso) of a comment document. Comments must be represented in a document separate from the source document(s); it holds exactly one akn:doc.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="doc" minOccurs="1" maxOccurs="1" type="CommentDoc">
+        <xs:annotation>
+          <xs:documentation>Chapter 5 "General document structure": the akn:doc holding the comments (in akomaNtoso and in a component).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="CommentDoc">
+    <xs:annotation>
+      <xs:documentation>Chapter 5 "General document structure" and Chapter 5.3 "components": an akn:doc with name 'comment'. Used for the comment document itself and for the contribution of one participant inside an akn:component; each carries its own meta section.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="meta" minOccurs="1" maxOccurs="1" type="Meta">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.1 "meta": metadata of the document (akn:meta).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="mainBody" minOccurs="1" maxOccurs="1" type="MainBody">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.2 "mainBody": main part of the document (akn:mainBody).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="conclusions" minOccurs="0" maxOccurs="1" type="Conclusions">
+        <xs:annotation>
+          <xs:documentation>Chapter 9.1 "Visible signature": visible signature (akn:conclusions).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="attachments" minOccurs="0" maxOccurs="1" type="Attachments">
+        <xs:annotation>
+          <xs:documentation>Chapter 8.1 "Attachment as original comment document": original documents bundled with the XML (akn:attachments).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="components" minOccurs="0" maxOccurs="1" type="Components">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.3 "components": the contributions (akn:components).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="name" type="xs:token" use="required" fixed="comment">
+      <xs:annotation>
+        <xs:documentation>Chapter 5 "General document structure": kind of the akn:doc, fixed to 'comment' (@name).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="Meta">
+    <xs:annotation>
+      <xs:documentation>Chapter 5.1 "meta": metadata of the comment document (akn:meta) with the identification (source and comment document, participant) and the references (consultation procedure, participant, authors, roles).</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="identification" minOccurs="1" maxOccurs="1" type="Identification">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.1 "meta": FRBR identification (akn:identification).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="references" minOccurs="0" maxOccurs="1" type="References">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.1 "meta": references (akn:references).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="Identification">
+    <xs:annotation>
+      <xs:documentation>Chapter 5.1 "meta": FRBR identification (akn:identification). The draft only shows FRBRExpression; Akoma Ntoso requires FRBRWork, FRBRExpression and FRBRManifestation and a @source.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="FRBRWork" minOccurs="1" maxOccurs="1" type="FRBRWork">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.1 "meta": FRBR Work level (akn:FRBRWork).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="FRBRExpression" minOccurs="1" maxOccurs="1" type="FRBRExpression">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.1 "meta": FRBR Expression level (akn:FRBRExpression).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="FRBRManifestation" minOccurs="1" maxOccurs="1" type="FRBRManifestation">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.1 "meta": FRBR Manifestation level (akn:FRBRManifestation).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="source" type="AnchorRef" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 5.1 "meta": agent responsible for the metadata (@source), e.g. '#consultation'. Required by Akoma Ntoso.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="FRBRWork">
+    <xs:annotation>
+      <xs:documentation>Chapter 5.1 "meta": FRBR Work level of the comment document (akn:FRBRWork). Required by Akoma Ntoso, not described in the draft.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="FRBRthis" minOccurs="1" maxOccurs="1" type="FRBRValue">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.1 "meta": URI of this FRBR level (akn:FRBRthis/@value).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="FRBRuri" minOccurs="1" maxOccurs="1" type="FRBRValue">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.1 "meta": URI of the submitted comment document (akn:FRBRuri/@value).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="FRBRdate" minOccurs="1" maxOccurs="unbounded" type="FRBRDate">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.1 "meta": date(s) of the comment document (akn:FRBRdate).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="FRBRauthor" minOccurs="1" maxOccurs="unbounded" type="FRBRAuthor">
+        <xs:annotation>
+          <xs:documentation>Chapter 6.2.1 "General principle": the author(s) of the document; any comment must identify its primary author (akn:FRBRauthor).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="preservation" minOccurs="0" maxOccurs="1" type="Preservation">
+        <xs:annotation>
+          <xs:documentation>Chapter 9.2 "Digital signature": digital signature (akn:preservation).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="FRBRcountry" minOccurs="1" maxOccurs="1" type="FRBRValue">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.1 "meta": country of the comment document (akn:FRBRcountry/@value), e.g. 'ch'. Required by Akoma Ntoso.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="FRBRExpression">
+    <xs:annotation>
+      <xs:documentation>Chapter 5.1 "meta": FRBR Expression level (akn:FRBRExpression). FRBRauthor specifies the participant that submits the comment document, FRBRuri is the URI of the submitted comment document, FRBRdate its date and FRBRlanguage the (main) language used to comment.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="FRBRthis" minOccurs="1" maxOccurs="1" type="FRBRValue">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.1 "meta": URI of this FRBR level (akn:FRBRthis/@value).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="FRBRuri" minOccurs="1" maxOccurs="1" type="FRBRValue">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.1 "meta": URI of the submitted comment document (akn:FRBRuri/@value).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="FRBRdate" minOccurs="1" maxOccurs="unbounded" type="FRBRDate">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.1 "meta": date(s) of the comment document (akn:FRBRdate).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="FRBRauthor" minOccurs="1" maxOccurs="unbounded" type="FRBRAuthor">
+        <xs:annotation>
+          <xs:documentation>Chapter 6.2.1 "General principle": the author(s) of the document; any comment must identify its primary author (akn:FRBRauthor).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="preservation" minOccurs="0" maxOccurs="1" type="Preservation">
+        <xs:annotation>
+          <xs:documentation>Chapter 9.2 "Digital signature": digital signature (akn:preservation).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="FRBRlanguage" minOccurs="1" maxOccurs="1" type="FRBRLanguage">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.1 "meta": language used to comment (akn:FRBRlanguage).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="FRBRManifestation">
+    <xs:annotation>
+      <xs:documentation>Chapter 9.2 "Digital signature": FRBR Manifestation level (akn:FRBRManifestation); its preservation element carries the XML-DSig signature.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="FRBRthis" minOccurs="1" maxOccurs="1" type="FRBRValue">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.1 "meta": URI of this FRBR level (akn:FRBRthis/@value).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="FRBRuri" minOccurs="1" maxOccurs="1" type="FRBRValue">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.1 "meta": URI of the submitted comment document (akn:FRBRuri/@value).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="FRBRdate" minOccurs="1" maxOccurs="unbounded" type="FRBRDate">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.1 "meta": date(s) of the comment document (akn:FRBRdate).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="FRBRauthor" minOccurs="1" maxOccurs="unbounded" type="FRBRAuthor">
+        <xs:annotation>
+          <xs:documentation>Chapter 6.2.1 "General principle": the author(s) of the document; any comment must identify its primary author (akn:FRBRauthor).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="preservation" minOccurs="0" maxOccurs="1" type="Preservation">
+        <xs:annotation>
+          <xs:documentation>Chapter 9.2 "Digital signature": digital signature (akn:preservation).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="FRBRValue">
+    <xs:annotation>
+      <xs:documentation>Chapter 5.1 "meta": holder of a single @value (AKN valueType), used for FRBRthis, FRBRuri and FRBRcountry.</xs:documentation>
+    </xs:annotation>
+    <xs:attribute name="value" type="xs:token" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 5.1 "meta": value of an FRBR property (@value).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="FRBRDate">
+    <xs:annotation>
+      <xs:documentation>Chapter 5.1 "meta": date of the comment document (akn:FRBRdate), e.g. name 'dateDocument'.</xs:documentation>
+    </xs:annotation>
+    <xs:attribute name="date" type="xs:date" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 5.1 "meta" and Chapter 9.1 "Visible signature": ISO 8601 date (@date).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="name" type="xs:token" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 5.1 "meta": kind of date (@name), e.g. 'dateDocument'.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="FRBRLanguage">
+    <xs:annotation>
+      <xs:documentation>Chapter 5.1 "meta": the language used to comment, the main one if many (akn:FRBRlanguage).</xs:documentation>
+    </xs:annotation>
+    <xs:attribute name="language" type="xs:token" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 5.1 "meta": language code (@language), e.g. 'FR'.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="FRBRAuthor">
+    <xs:annotation>
+      <xs:documentation>Chapter 6.3 "Mapping roles and authors": author of the comment document (akn:FRBRauthor). @href says who the author is (TLCPerson or TLCOrganization), @as in what role (TLCRole). Several FRBRauthor express multiple roles (Chapter 6.3.1 "Multiple roles").</xs:documentation>
+    </xs:annotation>
+    <xs:attribute name="href" type="AnchorRef" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.3 "Mapping roles and authors": who the author is, as '#eId' of a TLCPerson or TLCOrganization (@href).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="as" type="AnchorRef" use="optional">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.3 "Mapping roles and authors": in what role the author commented (@as); should reference a TLCRole local to the document, '#eId'.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="Preservation">
+    <xs:annotation>
+      <xs:documentation>Chapter 9.2 "Digital signature": container for the XML-DSig signature (akn:preservation, inside FRBRManifestation). Deviation from the draft: Akoma Ntoso only allows elements of other namespaces here, so ds:Signature is placed directly in preservation, without the akn:foreign wrapper shown in the draft.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="References">
+    <xs:annotation>
+      <xs:documentation>Chapter 5.1 "meta": references of the comment document (akn:references): the consultation procedure (TLCProcess), the participant, the authors and their roles (TLCOrganization, TLCPerson, TLCRole), the author categories (TLCConcept), the source documents (activeRef) and the attached files (TLCReference), in any order.</xs:documentation>
+    </xs:annotation>
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="activeRef" type="ActiveRef">
+        <xs:annotation>
+          <xs:documentation>Chapter 7 "Markup of comments": the source documents of the contribution (akn:activeRef).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="TLCProcess" type="TLCProcess">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.1 "meta": the consultation procedure (akn:TLCProcess).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="TLCOrganization" type="TLCOrganization">
+        <xs:annotation>
+          <xs:documentation>Chapter 6.2.3 "Organization": organizations as participants or authors (akn:TLCOrganization).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="TLCPerson" type="TLCPerson">
+        <xs:annotation>
+          <xs:documentation>Chapter 6.2.2 "Person": individuals as participants or authors (akn:TLCPerson).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="TLCRole" type="TLCRole">
+        <xs:annotation>
+          <xs:documentation>Chapter 6.1 "Markup of the role": roles of participants and authors (akn:TLCRole).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="TLCConcept" type="TLCConcept">
+        <xs:annotation>
+          <xs:documentation>Chapter 6.5 "Author classification": author categories (akn:TLCConcept).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="TLCReference" type="TLCReference">
+        <xs:annotation>
+          <xs:documentation>Chapter 8 "Attachment": attached files (akn:TLCReference).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:choice>
+    <xs:attribute name="source" type="AnchorRef" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 5.1 "meta": agent responsible for the metadata (@source), e.g. '#consultation'. Required by Akoma Ntoso.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="TLCBase">
+    <xs:annotation>
+      <xs:documentation>Chapter 4.7 "Normative references": common attributes of the AKN TLC* elements: @eId (local identifier), @href (URI of a stable, reusable resource, or a URN for ad hoc entries) and @showAs (human-readable label).</xs:documentation>
+    </xs:annotation>
+    <xs:attribute name="eId" type="EIdType" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 4.7 "Normative references": local identifier of the element (@eId), unique in the comment document.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="href" type="AknURI" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.1.1 "General principle": URI of a stable, reusable ontology, vocabulary, thesaurus or identity resource; for ad hoc entries a URN (Chapter 6.1.2 "Ad hoc role") (@href).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="showAs" type="xs:token" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.1.1 "General principle": visible, human-understandable representation (@showAs).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="TLCProcess">
+    <xs:annotation>
+      <xs:documentation>Chapter 5.1 "meta": the consultation procedure to which the contribution relates (akn:TLCProcess); @href references the consultation procedure.</xs:documentation>
+    </xs:annotation>
+    <xs:attribute name="eId" type="EIdType" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 4.7 "Normative references": local identifier of the element (@eId), unique in the comment document.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="href" type="AknURI" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.1.1 "General principle": URI of a stable, reusable ontology, vocabulary, thesaurus or identity resource; for ad hoc entries a URN (Chapter 6.1.2 "Ad hoc role") (@href).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="showAs" type="xs:token" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.1.1 "General principle": visible, human-understandable representation (@showAs).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="TLCRole">
+    <xs:annotation>
+      <xs:documentation>Chapter 6.1 "Markup of the role": the role of a participant or author (akn:TLCRole). @href points to a stable ontology or vocabulary (Chapter 6.1.1 "General principle") or, for an ad hoc role, is a URN urn:consultation:role:&lt;participant-id&gt;:&lt;role-id&gt; (Chapter 6.1.2 "Ad hoc role").</xs:documentation>
+    </xs:annotation>
+    <xs:attribute name="eId" type="EIdType" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 4.7 "Normative references": local identifier of the element (@eId), unique in the comment document.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="href" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.1.1 "General principle": URI of a stable, reusable ontology, vocabulary, thesaurus or identity resource; for ad hoc entries a URN (Chapter 6.1.2 "Ad hoc role") (@href).</xs:documentation>
+      </xs:annotation>
+      <xs:simpleType>
+        <xs:restriction base="AknURI">
+          <xs:pattern value="(https?://\S+|urn:consultation:role:[^:\s]+:[^:\s]+)"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="showAs" type="xs:token" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.1.1 "General principle": visible, human-understandable representation (@showAs).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="TLCPerson">
+    <xs:annotation>
+      <xs:documentation>Chapter 6.2.2 "Person": an individual author (akn:TLCPerson). @href points to a stable identity resource providing at least last name, first name, locality and e-mail address; for an ad hoc person it is a URN urn:consultation:person:&lt;participant-id&gt;:&lt;person-id&gt;, and the person data are given in the akn4ch attributes (Ad hoc person).</xs:documentation>
+    </xs:annotation>
+    <xs:attribute ref="akn4ch:firstname"/>
+    <xs:attribute ref="akn4ch:lastname"/>
+    <xs:attribute ref="akn4ch:email"/>
+    <xs:attribute ref="akn4ch:commentAuthorClass"/>
+    <xs:attribute name="eId" type="EIdType" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 4.7 "Normative references": local identifier of the element (@eId), unique in the comment document.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="href" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.1.1 "General principle": URI of a stable, reusable ontology, vocabulary, thesaurus or identity resource; for ad hoc entries a URN (Chapter 6.1.2 "Ad hoc role") (@href).</xs:documentation>
+      </xs:annotation>
+      <xs:simpleType>
+        <xs:restriction base="AknURI">
+          <xs:pattern value="(https?://\S+|urn:consultation:person:[^:\s]+:[^:\s]+)"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="showAs" type="xs:token" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.1.1 "General principle": visible, human-understandable representation (@showAs).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="TLCOrganization">
+    <xs:annotation>
+      <xs:documentation>Chapter 6.2.3 "Organization": an organization or entity as author (akn:TLCOrganization). @href points to a stable identity resource providing at least name, locality and e-mail address; for an ad hoc organization it is a URN urn:consultation:organization:&lt;participant-id&gt;:&lt;organization-id&gt;, and the data are given in the akn4ch attributes (Ad hoc organisation).</xs:documentation>
+    </xs:annotation>
+    <xs:attribute ref="akn4ch:name"/>
+    <xs:attribute ref="akn4ch:contact"/>
+    <xs:attribute ref="akn4ch:email"/>
+    <xs:attribute ref="akn4ch:commentAuthorClass"/>
+    <xs:attribute name="eId" type="EIdType" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 4.7 "Normative references": local identifier of the element (@eId), unique in the comment document.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="href" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.1.1 "General principle": URI of a stable, reusable ontology, vocabulary, thesaurus or identity resource; for ad hoc entries a URN (Chapter 6.1.2 "Ad hoc role") (@href).</xs:documentation>
+      </xs:annotation>
+      <xs:simpleType>
+        <xs:restriction base="AknURI">
+          <xs:pattern value="(https?://\S+|urn:consultation:organization:[^:\s]+:[^:\s]+)"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="showAs" type="xs:token" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.1.1 "General principle": visible, human-understandable representation (@showAs).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="TLCConcept">
+    <xs:annotation>
+      <xs:documentation>Chapter 6.5 "Author classification": an author category defined in the references so that it keeps its own URI (akn:TLCConcept), e.g. concept_canton.</xs:documentation>
+    </xs:annotation>
+    <xs:attribute name="eId" type="EIdType" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 4.7 "Normative references": local identifier of the element (@eId), unique in the comment document.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="href" type="AknURI" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.1.1 "General principle": URI of a stable, reusable ontology, vocabulary, thesaurus or identity resource; for ad hoc entries a URN (Chapter 6.1.2 "Ad hoc role") (@href).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="showAs" type="xs:token" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.1.1 "General principle": visible, human-understandable representation (@showAs).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="TLCReference">
+    <xs:annotation>
+      <xs:documentation>Chapter 8 "Attachment": pointer to an attached file, e.g. the original PDF of a submission (akn:TLCReference); external or stored in a document management system.</xs:documentation>
+    </xs:annotation>
+    <xs:attribute name="name" type="xs:token" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 8 "Attachment": kind of the referenced file (@name), e.g. 'originalCommentDocument'. Deviation from the draft: Akoma Ntoso requires @name on TLCReference; the draft omits it.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="eId" type="EIdType" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 4.7 "Normative references": local identifier of the element (@eId), unique in the comment document.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="href" type="AknURI" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.1.1 "General principle": URI of a stable, reusable ontology, vocabulary, thesaurus or identity resource; for ad hoc entries a URN (Chapter 6.1.2 "Ad hoc role") (@href).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="showAs" type="xs:token" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.1.1 "General principle": visible, human-understandable representation (@showAs).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="ActiveRef">
+    <xs:annotation>
+      <xs:documentation>Chapter 7 "Markup of comments": reference from a contribution to the source document it comments on (akn:activeRef).</xs:documentation>
+    </xs:annotation>
+    <xs:attribute name="eId" type="EIdType" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 4.7 "Normative references": local identifier of the element (@eId), unique in the comment document.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="href" type="AknURI" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.1.1 "General principle": URI of a stable, reusable ontology, vocabulary, thesaurus or identity resource; for ad hoc entries a URN (Chapter 6.1.2 "Ad hoc role") (@href).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="showAs" type="xs:token" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.1.1 "General principle": visible, human-understandable representation (@showAs).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="MainBody">
+    <xs:annotation>
+      <xs:documentation>Chapter 5.2 "mainBody" and Chapter 7.1 "mainBody": main part of an akn:doc. In the comment document it lists, as p and componentRef, the references to the contributions held in components (anchoring and navigation; Chapter 7.1). In a contribution it holds the comments as hcontainer (Chapter 7 "Markup of comments"). It must not be empty.</xs:documentation>
+    </xs:annotation>
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="p" type="Paragraph"/>
+      <xs:element name="componentRef" type="ComponentRef"/>
+      <xs:element name="hcontainer" type="Comment"/>
+    </xs:choice>
+    <xs:attribute name="refersTo" type="AnchorRef" use="optional">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.2.2 "Person" › Reference to a person: internal pointer '#eId' to what the element refers to (@refersTo).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="MainBodyItem">
+    <xs:annotation>
+      <xs:documentation>Chapter 5.2 "mainBody": abstract base of the elements allowed in mainBody: p, componentRef and hcontainer.</xs:documentation>
+    </xs:annotation>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="Paragraph" mixed="true">
+    <xs:annotation>
+      <xs:documentation>Chapter 7 "Markup of comments" and Chapter 7.1 "mainBody": a paragraph of text (akn:p) with inline markup, e.g. a comment paragraph or 'Comments of &lt;ref&gt;'.</xs:documentation>
+    </xs:annotation>
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="ref" type="Ref"/>
+      <xs:element name="mref" type="Mref"/>
+      <xs:element name="person" type="Person"/>
+      <xs:element name="organization" type="Organization"/>
+      <xs:element name="date" type="DateInline"/>
+      <xs:element name="signature" type="Signature"/>
+    </xs:choice>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="ComponentRef">
+    <xs:annotation>
+      <xs:documentation>Chapter 7.1 "mainBody": reference from the mainBody of the comment document to a contribution in components (akn:componentRef); @src is '#' + the eId of the component.</xs:documentation>
+    </xs:annotation>
+    <xs:attribute name="eId" type="EIdType" use="optional">
+      <xs:annotation>
+        <xs:documentation>Chapter 4.7 "Normative references": optional local identifier of the element (@eId).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="src" type="AnchorRef" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 7.1 "mainBody": '#' + eId of the referenced component (@src).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="showAs" type="xs:token" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.1.1 "General principle": visible, human-understandable representation (@showAs).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="Comment">
+    <xs:annotation>
+      <xs:documentation>Chapter 7 "Markup of comments": one comment (akn:hcontainer with name 'comment'). Each comment has its own eId, so it can be addressed or cited; several comments may refer to the same source. The heading holds the target and, if different from FRBRauthor, the author and role; content holds the comment itself.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="heading" minOccurs="0" maxOccurs="1" type="MixedText">
+        <xs:annotation>
+          <xs:documentation>Chapter 7 "Markup of comments": heading of a comment (akn:heading) with the target (ref / mref) and, if different from FRBRauthor, the author and role (person / organization).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="content" minOccurs="1" maxOccurs="1" type="Content">
+        <xs:annotation>
+          <xs:documentation>Chapter 7 "Markup of comments": the comment itself (akn:content).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="name" type="xs:token" use="required" fixed="comment">
+      <xs:annotation>
+        <xs:documentation>Chapter 7 "Markup of comments": by convention 'comment' (@name of akn:hcontainer).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="eId" type="EIdType" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 4.7 "Normative references": local identifier of the element (@eId), unique in the comment document.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="Content">
+    <xs:annotation>
+      <xs:documentation>Chapter 7 "Markup of comments": the text of a comment (akn:content), one or more paragraphs.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="p" minOccurs="1" maxOccurs="unbounded" type="Paragraph">
+        <xs:annotation>
+          <xs:documentation>Chapter 7 "Markup of comments": paragraphs of the comment (akn:p).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="InlineElement">
+    <xs:annotation>
+      <xs:documentation>Chapter 6.4 "Targeting source documents" and Chapter 7 "Markup of comments": abstract base of the text and inline elements in mixed content (heading, p, block).</xs:documentation>
+    </xs:annotation>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="MixedText" mixed="true">
+    <xs:annotation>
+      <xs:documentation>Chapter 7 "Markup of comments": mixed content holder (text and inline elements); the element name comes from the referring slot, e.g. akn:heading.</xs:documentation>
+    </xs:annotation>
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="ref" type="Ref"/>
+      <xs:element name="mref" type="Mref"/>
+      <xs:element name="person" type="Person"/>
+      <xs:element name="organization" type="Organization"/>
+      <xs:element name="date" type="DateInline"/>
+      <xs:element name="signature" type="Signature"/>
+    </xs:choice>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="TextRun">
+    <xs:annotation>
+      <xs:documentation>Chapter 7 "Markup of comments": a run of plain text in mixed content; written as a text node, not as an element.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="text" minOccurs="0" maxOccurs="1" type="xs:token">
+        <xs:annotation>
+          <xs:documentation>Chapter 7 "Markup of comments": the characters of a text run, written as a text node.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="Ref" mixed="true">
+    <xs:annotation>
+      <xs:documentation>Chapter 6.4 "Targeting source documents": the target of a comment (akn:ref). @href identifies the complete source document (Chapter 6.4.2 "Targeting a complete document") or, with '#eId', a fragment of it (Chapter 6.4.3 "Targeting a fragment"); the source document must expose a stable, resolvable eId for it.</xs:documentation>
+    </xs:annotation>
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="ref" type="Ref"/>
+      <xs:element name="mref" type="Mref"/>
+      <xs:element name="person" type="Person"/>
+      <xs:element name="organization" type="Organization"/>
+      <xs:element name="date" type="DateInline"/>
+      <xs:element name="signature" type="Signature"/>
+    </xs:choice>
+    <xs:attribute name="eId" type="EIdType" use="optional">
+      <xs:annotation>
+        <xs:documentation>Chapter 4.7 "Normative references": optional local identifier of the element (@eId).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="href" type="AknURI" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.4 "Targeting source documents": URI of the targeted source document, with '#eId' for a fragment (@href).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="Mref" mixed="true">
+    <xs:annotation>
+      <xs:documentation>Chapter 6.4.4 "Multiple targets": a comment concerning several source documents or fragments must use akn:mref with one akn:ref per target.</xs:documentation>
+    </xs:annotation>
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="ref" type="Ref"/>
+      <xs:element name="mref" type="Mref"/>
+      <xs:element name="person" type="Person"/>
+      <xs:element name="organization" type="Organization"/>
+      <xs:element name="date" type="DateInline"/>
+      <xs:element name="signature" type="Signature"/>
+    </xs:choice>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="Person" mixed="true">
+    <xs:annotation>
+      <xs:documentation>Chapter 6.2.2 "Person" › Reference to a person and Chapter 6.3 "Mapping roles and authors": inline author of a comment (akn:person). @refersTo points to the TLCPerson ('#eId'), @as to the TLCRole.</xs:documentation>
+    </xs:annotation>
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="ref" type="Ref"/>
+      <xs:element name="mref" type="Mref"/>
+      <xs:element name="person" type="Person"/>
+      <xs:element name="organization" type="Organization"/>
+      <xs:element name="date" type="DateInline"/>
+      <xs:element name="signature" type="Signature"/>
+    </xs:choice>
+    <xs:attribute name="refersTo" type="AnchorRef" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.2.2 "Person" › Reference to a person and Chapter 6.2.3 "Organization" › Reference to an organization: internal pointer '#eId' to the TLCPerson or TLCOrganization (@refersTo).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="as" type="AnchorRef" use="optional">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.3 "Mapping roles and authors": in what role the author commented (@as); should reference a TLCRole local to the document, '#eId'.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="Organization" mixed="true">
+    <xs:annotation>
+      <xs:documentation>Chapter 6.2.3 "Organization" › Reference to an organization: inline organization of a comment (akn:organization). @refersTo points to the TLCOrganization. akn:organization has no @as; a particular role of an organization is given in FRBRauthor (Chapter 6.3 "Mapping roles and authors").</xs:documentation>
+    </xs:annotation>
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="ref" type="Ref"/>
+      <xs:element name="mref" type="Mref"/>
+      <xs:element name="person" type="Person"/>
+      <xs:element name="organization" type="Organization"/>
+      <xs:element name="date" type="DateInline"/>
+      <xs:element name="signature" type="Signature"/>
+    </xs:choice>
+    <xs:attribute name="refersTo" type="AnchorRef" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.2.2 "Person" › Reference to a person and Chapter 6.2.3 "Organization" › Reference to an organization: internal pointer '#eId' to the TLCPerson or TLCOrganization (@refersTo).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="DateInline" mixed="true">
+    <xs:annotation>
+      <xs:documentation>Chapter 9.1 "Visible signature": a date in the signature block (akn:date), e.g. 'Lausanne, le &lt;date&gt;'.</xs:documentation>
+    </xs:annotation>
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="ref" type="Ref"/>
+      <xs:element name="mref" type="Mref"/>
+      <xs:element name="person" type="Person"/>
+      <xs:element name="organization" type="Organization"/>
+      <xs:element name="date" type="DateInline"/>
+      <xs:element name="signature" type="Signature"/>
+    </xs:choice>
+    <xs:attribute name="date" type="xs:date" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 5.1 "meta" and Chapter 9.1 "Visible signature": ISO 8601 date (@date).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="Signature" mixed="true">
+    <xs:annotation>
+      <xs:documentation>Chapter 9.1 "Visible signature": a visible signature (akn:signature); @refersTo points to the signing person or role.</xs:documentation>
+    </xs:annotation>
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="ref" type="Ref"/>
+      <xs:element name="mref" type="Mref"/>
+      <xs:element name="person" type="Person"/>
+      <xs:element name="organization" type="Organization"/>
+      <xs:element name="date" type="DateInline"/>
+      <xs:element name="signature" type="Signature"/>
+    </xs:choice>
+    <xs:attribute name="refersTo" type="AnchorRef" use="optional">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.2.2 "Person" › Reference to a person: internal pointer '#eId' to what the element refers to (@refersTo).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="Components">
+    <xs:annotation>
+      <xs:documentation>Chapter 5.3 "components": the contributions of one or more participants (akn:components), each in an akn:component. A participant submitting to the federal administration should deliver at most two components (stance and/or comment).</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="component" minOccurs="1" maxOccurs="unbounded" type="Component">
+        <xs:annotation>
+          <xs:documentation>Chapter 5.3 "components": the contributions (akn:component).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="Component">
+    <xs:annotation>
+      <xs:documentation>Chapter 5.3 "components": one contribution of a participant (akn:component). @eId is required and unique in the comment document, @class is 'comment' or 'stance'. It holds an akn:doc with the comments and their own metadata, or (Chapter 8.2 "Attachment as file joined to the comments") a reference to an attached file. Deviation from the draft: Akoma Ntoso does not allow componentRef directly in component; a file is referenced with akn:documentRef.</xs:documentation>
+    </xs:annotation>
+    <xs:choice>
+      <xs:element name="doc" type="CommentDoc">
+        <xs:annotation>
+          <xs:documentation>Chapter 5 "General document structure": the akn:doc holding the comments (in akomaNtoso and in a component).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="documentRef" type="DocumentRef">
+        <xs:annotation>
+          <xs:documentation>Chapter 8 "Attachment": reference to an attached file (akn:documentRef).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:choice>
+    <xs:attribute name="eId" type="EIdType" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 4.7 "Normative references": local identifier of the element (@eId), unique in the comment document.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="class" type="SubmissionClassEnum" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 5.3 "components" and Chapter 8.1 "Attachment as original comment document": class of the submission, 'comment' or 'stance' (@class).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="DocumentRef">
+    <xs:annotation>
+      <xs:documentation>Chapter 8 "Attachment": reference to an attached file, e.g. a PDF (akn:documentRef); @href is '#' + the eId of the TLCReference or the URI of the file.</xs:documentation>
+    </xs:annotation>
+    <xs:attribute name="eId" type="EIdType" use="optional">
+      <xs:annotation>
+        <xs:documentation>Chapter 4.7 "Normative references": optional local identifier of the element (@eId).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="href" type="AknURI" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.4 "Targeting source documents": URI of the targeted source document, with '#eId' for a fragment (@href).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="showAs" type="xs:token" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 6.1.1 "General principle": visible, human-understandable representation (@showAs).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="Attachments">
+    <xs:annotation>
+      <xs:documentation>Chapter 8.1 "Attachment as original comment document": the original version of the submitted comment document (e.g. a PDF), bundled with the XML but not part of the main text (akn:attachments). Deviation from the draft: Akoma Ntoso places attachments in the akn:doc after mainBody and conclusions, not in meta.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="attachment" minOccurs="1" maxOccurs="unbounded" type="Attachment">
+        <xs:annotation>
+          <xs:documentation>Chapter 8.1 "Attachment as original comment document": the original documents (akn:attachment).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="Attachment">
+    <xs:annotation>
+      <xs:documentation>Chapter 8.1 "Attachment as original comment document": one original document (akn:attachment); @class is 'comment' or 'stance' after the class of the submitted document. Deviation from the draft: Akoma Ntoso does not allow componentRef in attachment; the file is referenced with akn:documentRef.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="documentRef" minOccurs="1" maxOccurs="1" type="DocumentRef">
+        <xs:annotation>
+          <xs:documentation>Chapter 8 "Attachment": reference to an attached file (akn:documentRef).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="eId" type="EIdType" use="optional">
+      <xs:annotation>
+        <xs:documentation>Chapter 4.7 "Normative references": optional local identifier of the element (@eId).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="class" type="SubmissionClassEnum" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 5.3 "components" and Chapter 8.1 "Attachment as original comment document": class of the submission, 'comment' or 'stance' (@class).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="Conclusions">
+    <xs:annotation>
+      <xs:documentation>Chapter 9.1 "Visible signature": the visible signature of a document (akn:conclusions), as one or more blocks.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="block" minOccurs="1" maxOccurs="unbounded" type="Block">
+        <xs:annotation>
+          <xs:documentation>Chapter 9.1 "Visible signature": blocks of the conclusions (akn:block).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="Block" mixed="true">
+    <xs:annotation>
+      <xs:documentation>Chapter 9.1 "Visible signature": a block of the conclusions (akn:block), e.g. name 'signatureBloc', with place, date and signature.</xs:documentation>
+    </xs:annotation>
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="ref" type="Ref"/>
+      <xs:element name="mref" type="Mref"/>
+      <xs:element name="person" type="Person"/>
+      <xs:element name="organization" type="Organization"/>
+      <xs:element name="date" type="DateInline"/>
+      <xs:element name="signature" type="Signature"/>
+    </xs:choice>
+    <xs:attribute name="name" type="xs:token" use="required">
+      <xs:annotation>
+        <xs:documentation>Chapter 9.1 "Visible signature": purpose of the block (@name), e.g. 'signatureBloc'.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+  <xs:element name="akomaNtoso" type="CommentDocument">
+    <xs:annotation>
+      <xs:documentation>Chapter 5 "General document structure": the only global element of the profile; a comment document starts with akn:akomaNtoso.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+</xs:schema>

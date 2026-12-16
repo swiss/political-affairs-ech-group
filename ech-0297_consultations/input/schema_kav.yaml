@@ -1,0 +1,1585 @@
+#
+# eCH-0297 / AKN4CH-consultation – Kommentardokument (Akoma-Ntoso-Profil)
+#
+# Zusatzschema zu schema.yaml. Bildet den Entwurf "AKN4CH for consultation
+# procedure" v0.82 vom 30.10.2026 ab (misc/20261030 AKN4CH for consultation
+# procedure v.0.82-MJL-test.docx): ein Akoma-Ntoso-Dokument, das die
+# Stellungnahmen der Teilnehmenden einer Vernehmlassung enthält.
+#
+# Jede Beschreibung beginnt mit Kapitelnummer und Kapiteltitel des Entwurfs.
+#
+# Das erzeugte XSD ist ein Profil von Akoma Ntoso 3.0 (Namespace
+# http://docs.oasis-open.org/legaldocml/ns/akn/3.0): Was es zulässt, ist auch
+# gegen das offizielle akomantoso30.xsd gültig. Wo der Entwurf von Akoma Ntoso
+# abweicht, folgt das Schema Akoma Ntoso und vermerkt die Abweichung
+# ("Deviation from the draft").
+#
+# Die Erweiterungsattribute (akn4ch:*) stehen in schema_kav_akn4ch.yaml.
+#
+# XSD:  gen-xsd schema_kav.yaml --profile akn --import-strategy xs_import \
+#         --schematron ../output/schema_kav.sch -o ../output/schema_kav.xsd
+#
+
+id: https://ld.ech.ch/schema/0297/kav
+name: schema_kav
+title: AKN4CH-consultation – Kommentardokument
+description: >-
+  Chapter 5 "General document structure": LinkML model of the AKN4CH-consultation comment document, a separate Akoma Ntoso document that holds the comments of one or more participants in a consultation procedure on one or more source documents.
+license: CC-BY
+version: 0.82
+prefixes:
+  xsd: http://www.w3.org/2001/XMLSchema#
+  linkml: https://w3id.org/linkml/
+  kav: https://ld.ech.ch/schema/0297/kav/
+  akn: http://docs.oasis-open.org/legaldocml/ns/akn/3.0/
+  akn4ch: http://fedlex.admin.ch/akn4ch-consultation/
+default_prefix: kav
+default_range: string
+imports:
+- linkml:types
+- schema_kav_akn4ch
+annotations:
+  xsd_global_elements: declared
+  description_de: >-
+    Kap. 5 "General document structure": LinkML-Modell des Kommentardokuments von AKN4CH-consultation, eines eigenständigen Akoma-Ntoso-Dokuments mit den Stellungnahmen einer oder mehrerer Teilnehmender einer Vernehmlassung zu einem oder mehreren Quelldokumenten.
+  description_fr: >-
+    Chap. 5 "General document structure" : modèle LinkML du document de commentaires d'AKN4CH-consultation, un document Akoma Ntoso séparé qui contient les commentaires d'un ou de plusieurs participants à une procédure de consultation sur un ou plusieurs documents sources.
+
+# ----------------------------------------------------------------------------
+# TYPES
+# ----------------------------------------------------------------------------
+
+types:
+  EIdType:
+    typeof: string
+    pattern: "^\\S+$"
+    description: >-
+      Chapter 4.7 "Normative references": local identifier of an AKN element (@eId), unique in the comment document, without white space.
+    annotations:
+      description_de: >-
+        Kap. 4.7 "Normative references": lokaler Identifikator eines AKN-Elements (@eId), eindeutig im Kommentardokument, ohne Leerzeichen.
+      description_fr: >-
+        Chap. 4.7 "Normative references" : identifiant local d'un élément AKN (@eId), unique dans le document de commentaires, sans espace.
+  AknURI:
+    uri: xsd:anyURI
+    base: str
+    description: >-
+      Chapter 6.4 "Targeting source documents": an AKN URI reference (xsd:anyURI): an absolute URI, a URN or a document-internal '#eId'.
+    annotations:
+      description_de: >-
+        Kap. 6.4 "Targeting source documents": eine AKN-URI-Referenz (xsd:anyURI): ein absoluter URI, ein URN oder ein dokumentinternes '#eId'.
+      description_fr: >-
+        Chap. 6.4 "Targeting source documents" : une référence URI AKN (xsd:anyURI) : un URI absolu, un URN ou un '#eId' interne au document.
+  AnchorRef:
+    typeof: string
+    pattern: "^#\\S+$"
+    description: >-
+      Chapter 6.2.2 "Person" › Reference to a person: internal pointer '#eId' to an element of the same document, e.g. '#person_001'.
+    annotations:
+      description_de: >-
+        Kap. 6.2.2 "Person" › Reference to a person: interner Verweis '#eId' auf ein Element desselben Dokuments, z.B. '#person_001'.
+      description_fr: >-
+        Chap. 6.2.2 "Person" › Reference to a person : pointeur interne '#eId' vers un élément du même document, p. ex. '#person_001'.
+
+# ----------------------------------------------------------------------------
+# ENUMS
+# ----------------------------------------------------------------------------
+
+enums:
+  SubmissionClassEnum:
+    description: >-
+      Chapter 7 "Markup of comments": the two classes of submission that cantons and other participants commonly deliver. Used for component/@class (Chapter 5.3 "components") and attachment/@class (Chapter 8.1 "Attachment as original comment document").
+    annotations:
+      description_de: >-
+        Kap. 7 "Markup of comments": die beiden Arten von Eingaben, die Kantone und andere Teilnehmende üblicherweise einreichen. Verwendet für component/@class (Kap. 5.3 "components") und attachment/@class (Kap. 8.1 "Attachment as original comment document").
+      description_fr: >-
+        Chap. 7 "Markup of comments" : les deux classes de soumission que les cantons et les autres participants remettent habituellement. Utilisé pour component/@class (chap. 5.3 "components") et attachment/@class (chap. 8.1 "Attachment as original comment document").
+    permissible_values:
+      stance:
+        description: >-
+          Chapter 7 "Markup of comments": a general opinion on the proposal under consultation (final decision).
+        annotations:
+          description_de: >-
+            Kap. 7 "Markup of comments": eine allgemeine Stellungnahme zur Vorlage (abschliessende Haltung).
+          description_fr: >-
+            Chap. 7 "Markup of comments" : un avis général sur le projet mis en consultation (décision finale).
+      comment:
+        description: >-
+          Chapter 7 "Markup of comments": the detailed comment document with all particular comments.
+        annotations:
+          description_de: >-
+            Kap. 7 "Markup of comments": das detaillierte Kommentardokument mit allen Einzelbemerkungen.
+          description_fr: >-
+            Chap. 7 "Markup of comments" : le document de commentaires détaillé avec tous les commentaires particuliers.
+
+# ----------------------------------------------------------------------------
+# CLASSES
+# ----------------------------------------------------------------------------
+
+classes:
+
+  # --- Kap. 5 General document structure ------------------------------------
+
+  CommentDocument:
+    tree_root: true
+    description: >-
+      Chapter 5 "General document structure": root element (akn:akomaNtoso) of a comment document. Comments must be represented in a document separate from the source document(s); it holds exactly one akn:doc.
+    annotations:
+      description_de: >-
+        Kap. 5 "General document structure": Wurzelelement (akn:akomaNtoso) eines Kommentardokuments. Kommentare stehen in einem eigenen Dokument, getrennt von den Quelldokumenten; es enthält genau ein akn:doc.
+      description_fr: >-
+        Chap. 5 "General document structure" : élément racine (akn:akomaNtoso) d'un document de commentaires. Les commentaires figurent dans un document séparé des documents sources ; il contient exactement un akn:doc.
+      xml_element: akn:akomaNtoso
+      xml_namespace: http://docs.oasis-open.org/legaldocml/ns/akn/3.0
+    slots:
+    - doc_ref
+    slot_usage:
+      doc_ref:
+        required: true
+    exact_mappings:
+    - akn:akomaNtoso
+
+  CommentDoc:
+    description: >-
+      Chapter 5 "General document structure" and Chapter 5.3 "components": an akn:doc with name 'comment'. Used for the comment document itself and for the contribution of one participant inside an akn:component; each carries its own meta section.
+    annotations:
+      description_de: >-
+        Kap. 5 "General document structure" und Kap. 5.3 "components": ein akn:doc mit name 'comment'. Verwendet für das Kommentardokument selbst und für den Beitrag einer bzw. eines Teilnehmenden in einem akn:component; jedes führt einen eigenen Metadatenteil.
+      description_fr: >-
+        Chap. 5 "General document structure" et chap. 5.3 "components" : un akn:doc de nom 'comment'. Utilisé pour le document de commentaires lui-même et pour la contribution d'un participant dans un akn:component ; chacun a sa propre section meta.
+      xml_element: akn:doc
+    slots:
+    - doc_name
+    - meta_ref
+    - main_body_ref
+    - conclusions_ref
+    - attachments_ref
+    - components_ref
+    exact_mappings:
+    - akn:doc
+
+  # --- Kap. 5.1 meta --------------------------------------------------------
+
+  Meta:
+    description: >-
+      Chapter 5.1 "meta": metadata of the comment document (akn:meta) with the identification (source and comment document, participant) and the references (consultation procedure, participant, authors, roles).
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": Metadaten des Kommentardokuments (akn:meta) mit der Identifikation (Quell- und Kommentardokument, Teilnehmende) und den Referenzen (Vernehmlassung, Teilnehmende, Autorinnen und Autoren, Rollen).
+      description_fr: >-
+        Chap. 5.1 "meta" : métadonnées du document de commentaires (akn:meta) avec l'identification (document source et document de commentaires, participant) et les références (procédure de consultation, participant, auteurs, rôles).
+      xml_element: akn:meta
+    slots:
+    - identification_ref
+    - references_ref
+    exact_mappings:
+    - akn:meta
+
+  Identification:
+    description: >-
+      Chapter 5.1 "meta": FRBR identification (akn:identification). The draft only shows FRBRExpression; Akoma Ntoso requires FRBRWork, FRBRExpression and FRBRManifestation and a @source.
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": FRBR-Identifikation (akn:identification). Der Entwurf zeigt nur FRBRExpression; Akoma Ntoso verlangt FRBRWork, FRBRExpression und FRBRManifestation sowie ein @source.
+      description_fr: >-
+        Chap. 5.1 "meta" : identification FRBR (akn:identification). Le projet ne montre que FRBRExpression ; Akoma Ntoso exige FRBRWork, FRBRExpression et FRBRManifestation ainsi qu'un @source.
+      xml_element: akn:identification
+    slots:
+    - source
+    - frbr_work
+    - frbr_expression
+    - frbr_manifestation
+    exact_mappings:
+    - akn:identification
+
+
+  FRBRWork:
+    description: >-
+      Chapter 5.1 "meta": FRBR Work level of the comment document (akn:FRBRWork). Required by Akoma Ntoso, not described in the draft.
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": FRBR-Work-Ebene des Kommentardokuments (akn:FRBRWork). Von Akoma Ntoso verlangt, im Entwurf nicht beschrieben.
+      description_fr: >-
+        Chap. 5.1 "meta" : niveau FRBR Work du document de commentaires (akn:FRBRWork). Exigé par Akoma Ntoso, non décrit dans le projet.
+      xml_element: akn:FRBRWork
+    slots:
+    - frbr_this
+    - frbr_uri
+    - frbr_dates
+    - frbr_authors
+    - preservation_ref
+    - frbr_country
+    exact_mappings:
+    - akn:FRBRWork
+
+  FRBRExpression:
+    description: >-
+      Chapter 5.1 "meta": FRBR Expression level (akn:FRBRExpression). FRBRauthor specifies the participant that submits the comment document, FRBRuri is the URI of the submitted comment document, FRBRdate its date and FRBRlanguage the (main) language used to comment.
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": FRBR-Expression-Ebene (akn:FRBRExpression). FRBRauthor nennt die Teilnehmenden, die das Kommentardokument einreichen, FRBRuri den URI des eingereichten Kommentardokuments, FRBRdate sein Datum und FRBRlanguage die (Haupt-)Sprache der Kommentare.
+      description_fr: >-
+        Chap. 5.1 "meta" : niveau FRBR Expression (akn:FRBRExpression). FRBRauthor indique le participant qui soumet le document de commentaires, FRBRuri l'URI du document soumis, FRBRdate sa date et FRBRlanguage la langue (principale) des commentaires.
+      xml_element: akn:FRBRExpression
+    slots:
+    - frbr_this
+    - frbr_uri
+    - frbr_dates
+    - frbr_authors
+    - preservation_ref
+    - frbr_language
+    exact_mappings:
+    - akn:FRBRExpression
+
+  FRBRManifestation:
+    description: >-
+      Chapter 9.2 "Digital signature": FRBR Manifestation level (akn:FRBRManifestation); its preservation element carries the XML-DSig signature.
+    annotations:
+      description_de: >-
+        Kap. 9.2 "Digital signature": FRBR-Manifestations-Ebene (akn:FRBRManifestation); ihr Element preservation trägt die XML-DSig-Signatur.
+      description_fr: >-
+        Chap. 9.2 "Digital signature" : niveau FRBR Manifestation (akn:FRBRManifestation) ; son élément preservation porte la signature XML-DSig.
+      xml_element: akn:FRBRManifestation
+    slots:
+    - frbr_this
+    - frbr_uri
+    - frbr_dates
+    - frbr_authors
+    - preservation_ref
+    exact_mappings:
+    - akn:FRBRManifestation
+
+  FRBRValue:
+    description: >-
+      Chapter 5.1 "meta": holder of a single @value (AKN valueType), used for FRBRthis, FRBRuri and FRBRcountry.
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": Halter eines einzelnen @value (AKN valueType), für FRBRthis, FRBRuri und FRBRcountry.
+      description_fr: >-
+        Chap. 5.1 "meta" : porteur d'un seul @value (AKN valueType), pour FRBRthis, FRBRuri et FRBRcountry.
+    slots:
+    - value
+
+  FRBRDate:
+    description: >-
+      Chapter 5.1 "meta": date of the comment document (akn:FRBRdate), e.g. name 'dateDocument'.
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": Datum des Kommentardokuments (akn:FRBRdate), z.B. name 'dateDocument'.
+      description_fr: >-
+        Chap. 5.1 "meta" : date du document de commentaires (akn:FRBRdate), p. ex. name 'dateDocument'.
+      xml_element: akn:FRBRdate
+    slots:
+    - date_value
+    - date_name
+    exact_mappings:
+    - akn:FRBRdate
+
+  FRBRLanguage:
+    description: >-
+      Chapter 5.1 "meta": the language used to comment, the main one if many (akn:FRBRlanguage).
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": die Sprache der Kommentare, bei mehreren die hauptsächliche (akn:FRBRlanguage).
+      description_fr: >-
+        Chap. 5.1 "meta" : la langue des commentaires, la principale s'il y en a plusieurs (akn:FRBRlanguage).
+      xml_element: akn:FRBRlanguage
+    slots:
+    - language
+    exact_mappings:
+    - akn:FRBRlanguage
+
+  FRBRAuthor:
+    description: >-
+      Chapter 6.3 "Mapping roles and authors": author of the comment document (akn:FRBRauthor). @href says who the author is (TLCPerson or TLCOrganization), @as in what role (TLCRole). Several FRBRauthor express multiple roles (Chapter 6.3.1 "Multiple roles").
+    annotations:
+      description_de: >-
+        Kap. 6.3 "Mapping roles and authors": Autorin oder Autor des Kommentardokuments (akn:FRBRauthor). @href sagt, wer es ist (TLCPerson oder TLCOrganization), @as, in welcher Rolle (TLCRole). Mehrere FRBRauthor drücken mehrere Rollen aus (Kap. 6.3.1 "Multiple roles").
+      description_fr: >-
+        Chap. 6.3 "Mapping roles and authors" : auteur du document de commentaires (akn:FRBRauthor). @href indique qui est l'auteur (TLCPerson ou TLCOrganization), @as en quel rôle (TLCRole). Plusieurs FRBRauthor expriment plusieurs rôles (chap. 6.3.1 "Multiple roles").
+      xml_element: akn:FRBRauthor
+    slots:
+    - author_href
+    - as_role
+    exact_mappings:
+    - akn:FRBRauthor
+
+  Preservation:
+    description: >-
+      Chapter 9.2 "Digital signature": container for the XML-DSig signature (akn:preservation, inside FRBRManifestation). Deviation from the draft: Akoma Ntoso only allows elements of other namespaces here, so ds:Signature is placed directly in preservation, without the akn:foreign wrapper shown in the draft.
+    annotations:
+      description_de: >-
+        Kap. 9.2 "Digital signature": Behälter der XML-DSig-Signatur (akn:preservation, in FRBRManifestation). Abweichung vom Entwurf: Akoma Ntoso erlaubt hier nur Elemente anderer Namespaces; ds:Signature steht deshalb direkt in preservation, ohne den im Entwurf gezeigten Wrapper akn:foreign.
+      description_fr: >-
+        Chap. 9.2 "Digital signature" : conteneur de la signature XML-DSig (akn:preservation, dans FRBRManifestation). Écart par rapport au projet : Akoma Ntoso n'admet ici que des éléments d'autres espaces de noms ; ds:Signature figure donc directement dans preservation, sans l'enveloppe akn:foreign du projet.
+      xml_element: akn:preservation
+    slots:
+    - signature_xml
+    exact_mappings:
+    - akn:preservation
+
+  # --- Kap. 6 Markup of comment related elements ------------------------------
+
+  References:
+    description: >-
+      Chapter 5.1 "meta": references of the comment document (akn:references): the consultation procedure (TLCProcess), the participant, the authors and their roles (TLCOrganization, TLCPerson, TLCRole), the author categories (TLCConcept), the source documents (activeRef) and the attached files (TLCReference), in any order.
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": Referenzen des Kommentardokuments (akn:references): Vernehmlassung (TLCProcess), Teilnehmende, Autorinnen und Autoren mit ihren Rollen (TLCOrganization, TLCPerson, TLCRole), Kategorien (TLCConcept), Quelldokumente (activeRef) und beigefügte Dateien (TLCReference), in beliebiger Reihenfolge.
+      description_fr: >-
+        Chap. 5.1 "meta" : références du document de commentaires (akn:references) : procédure de consultation (TLCProcess), participant, auteurs et leurs rôles (TLCOrganization, TLCPerson, TLCRole), catégories (TLCConcept), documents sources (activeRef) et fichiers joints (TLCReference), dans un ordre quelconque.
+      xml_element: akn:references
+      xsd_content_model: "(active_refs | tlc_processes | tlc_organizations | tlc_persons | tlc_roles | tlc_concepts | tlc_references)*"
+    slots:
+    - source
+    - active_refs
+    - tlc_processes
+    - tlc_organizations
+    - tlc_persons
+    - tlc_roles
+    - tlc_concepts
+    - tlc_references
+    exact_mappings:
+    - akn:references
+
+  TLCBase:
+    abstract: true
+    description: >-
+      Chapter 4.7 "Normative references": common attributes of the AKN TLC* elements: @eId (local identifier), @href (URI of a stable, reusable resource, or a URN for ad hoc entries) and @showAs (human-readable label).
+    annotations:
+      description_de: >-
+        Kap. 4.7 "Normative references": gemeinsame Attribute der AKN-Elemente TLC*: @eId (lokaler Identifikator), @href (URI einer stabilen, wiederverwendbaren Ressource oder URN für Ad-hoc-Einträge) und @showAs (lesbare Bezeichnung).
+      description_fr: >-
+        Chap. 4.7 "Normative references" : attributs communs des éléments AKN TLC* : @eId (identifiant local), @href (URI d'une ressource stable et réutilisable, ou URN pour les entrées ad hoc) et @showAs (libellé lisible).
+    slots:
+    - eId
+    - tlc_href
+    - show_as
+
+  TLCProcess:
+    is_a: TLCBase
+    description: >-
+      Chapter 5.1 "meta": the consultation procedure to which the contribution relates (akn:TLCProcess); @href references the consultation procedure.
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": die Vernehmlassung, auf die sich der Beitrag bezieht (akn:TLCProcess); @href verweist auf das Vernehmlassungsverfahren.
+      description_fr: >-
+        Chap. 5.1 "meta" : la procédure de consultation à laquelle se rapporte la contribution (akn:TLCProcess) ; @href référence la procédure.
+      xml_element: akn:TLCProcess
+    exact_mappings:
+    - akn:TLCProcess
+
+  TLCRole:
+    is_a: TLCBase
+    description: >-
+      Chapter 6.1 "Markup of the role": the role of a participant or author (akn:TLCRole). @href points to a stable ontology or vocabulary (Chapter 6.1.1 "General principle") or, for an ad hoc role, is a URN urn:consultation:role:<participant-id>:<role-id> (Chapter 6.1.2 "Ad hoc role").
+    annotations:
+      description_de: >-
+        Kap. 6.1 "Markup of the role": die Rolle von Teilnehmenden oder Autorinnen und Autoren (akn:TLCRole). @href zeigt auf eine stabile Ontologie oder ein Vokabular (Kap. 6.1.1 "General principle") oder ist für eine Ad-hoc-Rolle ein URN urn:consultation:role:<participant-id>:<role-id> (Kap. 6.1.2 "Ad hoc role").
+      description_fr: >-
+        Chap. 6.1 "Markup of the role" : le rôle d'un participant ou d'un auteur (akn:TLCRole). @href pointe vers une ontologie ou un vocabulaire stable (chap. 6.1.1 "General principle") ou, pour un rôle ad hoc, est un URN urn:consultation:role:<participant-id>:<role-id> (chap. 6.1.2 "Ad hoc role").
+      xml_element: akn:TLCRole
+    slot_usage:
+      tlc_href:
+        pattern: "^(https?://\\S+|urn:consultation:role:[^:\\s]+:[^:\\s]+)$"
+    exact_mappings:
+    - akn:TLCRole
+
+  TLCPerson:
+    is_a: TLCBase
+    description: >-
+      Chapter 6.2.2 "Person": an individual author (akn:TLCPerson). @href points to a stable identity resource providing at least last name, first name, locality and e-mail address; for an ad hoc person it is a URN urn:consultation:person:<participant-id>:<person-id>, and the person data are given in the akn4ch attributes (Ad hoc person).
+    annotations:
+      description_de: >-
+        Kap. 6.2.2 "Person": eine Einzelperson als Autorin oder Autor (akn:TLCPerson). @href zeigt auf eine stabile Identitätsressource mit mindestens Nachname, Vorname, Ort und E-Mail-Adresse; für eine Ad-hoc-Person ist es ein URN urn:consultation:person:<participant-id>:<person-id>, und die Personendaten stehen in den akn4ch-Attributen (Ad hoc person).
+      description_fr: >-
+        Chap. 6.2.2 "Person" : une personne physique auteur (akn:TLCPerson). @href pointe vers une ressource d'identité stable fournissant au moins nom, prénom, localité et adresse électronique ; pour une personne ad hoc, c'est un URN urn:consultation:person:<participant-id>:<person-id> et les données figurent dans les attributs akn4ch (Ad hoc person).
+      xml_element: akn:TLCPerson
+    slots:
+    - person_firstname
+    - person_lastname
+    - person_email
+    - person_author_class
+    slot_usage:
+      tlc_href:
+        pattern: "^(https?://\\S+|urn:consultation:person:[^:\\s]+:[^:\\s]+)$"
+    exact_mappings:
+    - akn:TLCPerson
+
+  TLCOrganization:
+    is_a: TLCBase
+    description: >-
+      Chapter 6.2.3 "Organization": an organization or entity as author (akn:TLCOrganization). @href points to a stable identity resource providing at least name, locality and e-mail address; for an ad hoc organization it is a URN urn:consultation:organization:<participant-id>:<organization-id>, and the data are given in the akn4ch attributes (Ad hoc organisation).
+    annotations:
+      description_de: >-
+        Kap. 6.2.3 "Organization": eine Organisation oder Stelle als Autorin (akn:TLCOrganization). @href zeigt auf eine stabile Identitätsressource mit mindestens Name, Ort und E-Mail-Adresse; für eine Ad-hoc-Organisation ist es ein URN urn:consultation:organization:<participant-id>:<organization-id>, und die Angaben stehen in den akn4ch-Attributen (Ad hoc organisation).
+      description_fr: >-
+        Chap. 6.2.3 "Organization" : une organisation ou entité auteur (akn:TLCOrganization). @href pointe vers une ressource d'identité stable fournissant au moins nom, localité et adresse électronique ; pour une organisation ad hoc, c'est un URN urn:consultation:organization:<participant-id>:<organization-id> et les données figurent dans les attributs akn4ch (Ad hoc organisation).
+      xml_element: akn:TLCOrganization
+    slots:
+    - organization_name
+    - organization_contact
+    - organization_email
+    - organization_author_class
+    slot_usage:
+      tlc_href:
+        pattern: "^(https?://\\S+|urn:consultation:organization:[^:\\s]+:[^:\\s]+)$"
+    exact_mappings:
+    - akn:TLCOrganization
+
+  TLCConcept:
+    is_a: TLCBase
+    description: >-
+      Chapter 6.5 "Author classification": an author category defined in the references so that it keeps its own URI (akn:TLCConcept), e.g. concept_canton.
+    annotations:
+      description_de: >-
+        Kap. 6.5 "Author classification": eine in den Referenzen definierte Kategorie, damit sie einen eigenen URI behält (akn:TLCConcept), z.B. concept_canton.
+      description_fr: >-
+        Chap. 6.5 "Author classification" : une catégorie d'auteurs définie dans les références afin qu'elle garde son propre URI (akn:TLCConcept), p. ex. concept_canton.
+      xml_element: akn:TLCConcept
+    exact_mappings:
+    - akn:TLCConcept
+
+  TLCReference:
+    is_a: TLCBase
+    description: >-
+      Chapter 8 "Attachment": pointer to an attached file, e.g. the original PDF of a submission (akn:TLCReference); external or stored in a document management system.
+    annotations:
+      description_de: >-
+        Kap. 8 "Attachment": Verweis auf eine beigefügte Datei, z.B. das Original-PDF einer Eingabe (akn:TLCReference); extern oder in einer Geschäftsverwaltung abgelegt.
+      description_fr: >-
+        Chap. 8 "Attachment" : pointeur vers un fichier joint, p. ex. le PDF original d'une soumission (akn:TLCReference) ; externe ou stocké dans une GED.
+      xml_element: akn:TLCReference
+    slots:
+    - tlc_reference_name
+    exact_mappings:
+    - akn:TLCReference
+
+  ActiveRef:
+    is_a: TLCBase
+    description: >-
+      Chapter 7 "Markup of comments": reference from a contribution to the source document it comments on (akn:activeRef).
+    annotations:
+      description_de: >-
+        Kap. 7 "Markup of comments": Verweis eines Beitrags auf das kommentierte Quelldokument (akn:activeRef).
+      description_fr: >-
+        Chap. 7 "Markup of comments" : référence d'une contribution au document source commenté (akn:activeRef).
+      xml_element: akn:activeRef
+    exact_mappings:
+    - akn:activeRef
+
+  # --- Kap. 5.2 / 7 mainBody ------------------------------------------------
+
+  MainBody:
+    description: >-
+      Chapter 5.2 "mainBody" and Chapter 7.1 "mainBody": main part of an akn:doc. In the comment document it lists, as p and componentRef, the references to the contributions held in components (anchoring and navigation; Chapter 7.1). In a contribution it holds the comments as hcontainer (Chapter 7 "Markup of comments"). It must not be empty.
+    annotations:
+      description_de: >-
+        Kap. 5.2 "mainBody" und Kap. 7.1 "mainBody": Hauptteil eines akn:doc. Im Kommentardokument listet er als p und componentRef die Verweise auf die Beiträge in components (Verankerung und Navigation; Kap. 7.1). In einem Beitrag enthält er die Kommentare als hcontainer (Kap. 7 "Markup of comments"). Er darf nicht leer sein.
+      description_fr: >-
+        Chap. 5.2 "mainBody" et chap. 7.1 "mainBody" : partie principale d'un akn:doc. Dans le document de commentaires, il énumère, sous forme de p et de componentRef, les renvois aux contributions placées dans components (ancrage et navigation ; chap. 7.1). Dans une contribution, il contient les commentaires sous forme de hcontainer (chap. 7 "Markup of comments"). Il ne peut pas être vide.
+      xml_element: akn:mainBody
+      xsd_content_model: choice
+    slots:
+    - refers_to
+    - body_items
+    exact_mappings:
+    - akn:mainBody
+
+  MainBodyItem:
+    abstract: true
+    description: >-
+      Chapter 5.2 "mainBody": abstract base of the elements allowed in mainBody: p, componentRef and hcontainer.
+    annotations:
+      description_de: >-
+        Kap. 5.2 "mainBody": abstrakte Basis der in mainBody zulässigen Elemente: p, componentRef und hcontainer.
+      description_fr: >-
+        Chap. 5.2 "mainBody" : base abstraite des éléments admis dans mainBody : p, componentRef et hcontainer.
+    slots:
+    - element_type
+
+  Paragraph:
+    is_a: MainBodyItem
+    description: >-
+      Chapter 7 "Markup of comments" and Chapter 7.1 "mainBody": a paragraph of text (akn:p) with inline markup, e.g. a comment paragraph or 'Comments of <ref>'.
+    annotations:
+      description_de: >-
+        Kap. 7 "Markup of comments" und Kap. 7.1 "mainBody": ein Textabsatz (akn:p) mit Inline-Markup, z.B. ein Kommentarabsatz oder 'Comments of <ref>'.
+      description_fr: >-
+        Chap. 7 "Markup of comments" et chap. 7.1 "mainBody" : un paragraphe de texte (akn:p) avec balisage en ligne, p. ex. un paragraphe de commentaire ou 'Comments of <ref>'.
+      xml_element: akn:p
+    slots:
+    - inline_content
+    exact_mappings:
+    - akn:p
+
+  ComponentRef:
+    is_a: MainBodyItem
+    description: >-
+      Chapter 7.1 "mainBody": reference from the mainBody of the comment document to a contribution in components (akn:componentRef); @src is '#' + the eId of the component.
+    annotations:
+      description_de: >-
+        Kap. 7.1 "mainBody": Verweis aus dem mainBody des Kommentardokuments auf einen Beitrag in components (akn:componentRef); @src ist '#' + eId des component.
+      description_fr: >-
+        Chap. 7.1 "mainBody" : renvoi du mainBody du document de commentaires vers une contribution dans components (akn:componentRef) ; @src vaut '#' + eId du component.
+      xml_element: akn:componentRef
+    slots:
+    - optional_eId
+    - src
+    - show_as
+    exact_mappings:
+    - akn:componentRef
+
+  Comment:
+    is_a: MainBodyItem
+    description: >-
+      Chapter 7 "Markup of comments": one comment (akn:hcontainer with name 'comment'). Each comment has its own eId, so it can be addressed or cited; several comments may refer to the same source. The heading holds the target and, if different from FRBRauthor, the author and role; content holds the comment itself.
+    annotations:
+      description_de: >-
+        Kap. 7 "Markup of comments": ein Kommentar (akn:hcontainer mit name 'comment'). Jeder Kommentar hat eine eigene eId und lässt sich so adressieren oder zitieren; mehrere Kommentare dürfen dieselbe Quelle betreffen. Die Überschrift enthält das Ziel und, falls abweichend von FRBRauthor, Autorin oder Autor und Rolle; content enthält den Kommentar selbst.
+      description_fr: >-
+        Chap. 7 "Markup of comments" : un commentaire (akn:hcontainer de nom 'comment'). Chaque commentaire a son propre eId et peut ainsi être adressé ou cité ; plusieurs commentaires peuvent porter sur la même source. Le heading contient la cible et, s'ils diffèrent de FRBRauthor, l'auteur et son rôle ; content contient le commentaire.
+      xml_element: akn:hcontainer
+    slots:
+    - hcontainer_name
+    - eId
+    - heading
+    - content_ref
+    exact_mappings:
+    - akn:hcontainer
+
+  Content:
+    description: >-
+      Chapter 7 "Markup of comments": the text of a comment (akn:content), one or more paragraphs.
+    annotations:
+      description_de: >-
+        Kap. 7 "Markup of comments": der Text eines Kommentars (akn:content), ein oder mehrere Absätze.
+      description_fr: >-
+        Chap. 7 "Markup of comments" : le texte d'un commentaire (akn:content), un ou plusieurs paragraphes.
+      xml_element: akn:content
+    slots:
+    - paragraphs
+    exact_mappings:
+    - akn:content
+
+  # --- Kap. 6.4 Targeting / inline markup ------------------------------------
+
+  InlineElement:
+    abstract: true
+    description: >-
+      Chapter 6.4 "Targeting source documents" and Chapter 7 "Markup of comments": abstract base of the text and inline elements in mixed content (heading, p, block).
+    annotations:
+      description_de: >-
+        Kap. 6.4 "Targeting source documents" und Kap. 7 "Markup of comments": abstrakte Basis der Text- und Inline-Elemente in gemischtem Inhalt (heading, p, block).
+      description_fr: >-
+        Chap. 6.4 "Targeting source documents" et chap. 7 "Markup of comments" : base abstraite des textes et éléments en ligne dans un contenu mixte (heading, p, block).
+    slots:
+    - element_type
+
+  MixedText:
+    description: >-
+      Chapter 7 "Markup of comments": mixed content holder (text and inline elements); the element name comes from the referring slot, e.g. akn:heading.
+    annotations:
+      description_de: >-
+        Kap. 7 "Markup of comments": Halter für gemischten Inhalt (Text und Inline-Elemente); der Elementname kommt vom verweisenden Slot, z.B. akn:heading.
+      description_fr: >-
+        Chap. 7 "Markup of comments" : porteur de contenu mixte (texte et éléments en ligne) ; le nom d'élément vient du slot qui y renvoie, p. ex. akn:heading.
+    slots:
+    - inline_content
+
+  TextRun:
+    is_a: InlineElement
+    description: >-
+      Chapter 7 "Markup of comments": a run of plain text in mixed content; written as a text node, not as an element.
+    annotations:
+      description_de: >-
+        Kap. 7 "Markup of comments": ein Abschnitt reinen Texts in gemischtem Inhalt; als Textknoten geschrieben, nicht als Element.
+      description_fr: >-
+        Chap. 7 "Markup of comments" : un passage de texte simple dans un contenu mixte ; écrit comme nœud texte, pas comme élément.
+    slots:
+    - text
+
+  Ref:
+    is_a: InlineElement
+    description: >-
+      Chapter 6.4 "Targeting source documents": the target of a comment (akn:ref). @href identifies the complete source document (Chapter 6.4.2 "Targeting a complete document") or, with '#eId', a fragment of it (Chapter 6.4.3 "Targeting a fragment"); the source document must expose a stable, resolvable eId for it.
+    annotations:
+      description_de: >-
+        Kap. 6.4 "Targeting source documents": das Ziel eines Kommentars (akn:ref). @href bezeichnet das ganze Quelldokument (Kap. 6.4.2 "Targeting a complete document") oder mit '#eId' einen Teil davon (Kap. 6.4.3 "Targeting a fragment"); das Quelldokument muss dafür eine stabile, auflösbare eId bereitstellen.
+      description_fr: >-
+        Chap. 6.4 "Targeting source documents" : la cible d'un commentaire (akn:ref). @href identifie le document source complet (chap. 6.4.2 "Targeting a complete document") ou, avec '#eId', un fragment (chap. 6.4.3 "Targeting a fragment") ; le document source doit exposer pour cela un eId stable et résoluble.
+      xml_element: akn:ref
+    slots:
+    - optional_eId
+    - ref_href
+    - inline_content
+    exact_mappings:
+    - akn:ref
+
+  Mref:
+    is_a: InlineElement
+    description: >-
+      Chapter 6.4.4 "Multiple targets": a comment concerning several source documents or fragments must use akn:mref with one akn:ref per target.
+    annotations:
+      description_de: >-
+        Kap. 6.4.4 "Multiple targets": ein Kommentar zu mehreren Quelldokumenten oder Teilen muss akn:mref mit je einem akn:ref pro Ziel verwenden.
+      description_fr: >-
+        Chap. 6.4.4 "Multiple targets" : un commentaire portant sur plusieurs documents sources ou fragments doit utiliser akn:mref avec un akn:ref par cible.
+      xml_element: akn:mref
+    slots:
+    - inline_content
+    exact_mappings:
+    - akn:mref
+
+  Person:
+    is_a: InlineElement
+    description: >-
+      Chapter 6.2.2 "Person" › Reference to a person and Chapter 6.3 "Mapping roles and authors": inline author of a comment (akn:person). @refersTo points to the TLCPerson ('#eId'), @as to the TLCRole.
+    annotations:
+      description_de: >-
+        Kap. 6.2.2 "Person" › Reference to a person und Kap. 6.3 "Mapping roles and authors": Autorin oder Autor eines Kommentars im Text (akn:person). @refersTo zeigt auf die TLCPerson ('#eId'), @as auf die TLCRole.
+      description_fr: >-
+        Chap. 6.2.2 "Person" › Reference to a person et chap. 6.3 "Mapping roles and authors" : auteur d'un commentaire dans le texte (akn:person). @refersTo pointe vers la TLCPerson ('#eId'), @as vers le TLCRole.
+      xml_element: akn:person
+    slots:
+    - required_refers_to
+    - as_role
+    - inline_content
+    exact_mappings:
+    - akn:person
+
+  Organization:
+    is_a: InlineElement
+    description: >-
+      Chapter 6.2.3 "Organization" › Reference to an organization: inline organization of a comment (akn:organization). @refersTo points to the TLCOrganization. akn:organization has no @as; a particular role of an organization is given in FRBRauthor (Chapter 6.3 "Mapping roles and authors").
+    annotations:
+      description_de: >-
+        Kap. 6.2.3 "Organization" › Reference to an organization: Organisation eines Kommentars im Text (akn:organization). @refersTo zeigt auf die TLCOrganization. akn:organization kennt kein @as; eine besondere Rolle einer Organisation steht in FRBRauthor (Kap. 6.3 "Mapping roles and authors").
+      description_fr: >-
+        Chap. 6.2.3 "Organization" › Reference to an organization : organisation d'un commentaire dans le texte (akn:organization). @refersTo pointe vers la TLCOrganization. akn:organization n'a pas d'@as ; un rôle particulier d'une organisation est indiqué dans FRBRauthor (chap. 6.3 "Mapping roles and authors").
+      xml_element: akn:organization
+    slots:
+    - required_refers_to
+    - inline_content
+    exact_mappings:
+    - akn:organization
+
+  DateInline:
+    is_a: InlineElement
+    description: >-
+      Chapter 9.1 "Visible signature": a date in the signature block (akn:date), e.g. 'Lausanne, le <date>'.
+    annotations:
+      description_de: >-
+        Kap. 9.1 "Visible signature": ein Datum im Unterschriftenblock (akn:date), z.B. 'Lausanne, le <date>'.
+      description_fr: >-
+        Chap. 9.1 "Visible signature" : une date dans le bloc de signature (akn:date), p. ex. 'Lausanne, le <date>'.
+      xml_element: akn:date
+    slots:
+    - date_value
+    - inline_content
+    exact_mappings:
+    - akn:date
+
+  Signature:
+    is_a: InlineElement
+    description: >-
+      Chapter 9.1 "Visible signature": a visible signature (akn:signature); @refersTo points to the signing person or role.
+    annotations:
+      description_de: >-
+        Kap. 9.1 "Visible signature": eine sichtbare Unterschrift (akn:signature); @refersTo zeigt auf die unterzeichnende Person oder Rolle.
+      description_fr: >-
+        Chap. 9.1 "Visible signature" : une signature visible (akn:signature) ; @refersTo pointe vers la personne ou le rôle signataire.
+      xml_element: akn:signature
+    slots:
+    - refers_to
+    - inline_content
+    exact_mappings:
+    - akn:signature
+
+  # --- Kap. 5.3 components --------------------------------------------------
+
+  Components:
+    description: >-
+      Chapter 5.3 "components": the contributions of one or more participants (akn:components), each in an akn:component. A participant submitting to the federal administration should deliver at most two components (stance and/or comment).
+    annotations:
+      description_de: >-
+        Kap. 5.3 "components": die Beiträge einer oder mehrerer Teilnehmender (akn:components), je in einem akn:component. Wer bei der Bundesverwaltung einreicht, sollte höchstens zwei component liefern (stance und/oder comment).
+      description_fr: >-
+        Chap. 5.3 "components" : les contributions d'un ou de plusieurs participants (akn:components), chacune dans un akn:component. Un participant qui soumet à l'administration fédérale devrait livrer au plus deux component (stance et/ou comment).
+      xml_element: akn:components
+    slots:
+    - component_list
+    exact_mappings:
+    - akn:components
+
+  Component:
+    description: >-
+      Chapter 5.3 "components": one contribution of a participant (akn:component). @eId is required and unique in the comment document, @class is 'comment' or 'stance'. It holds an akn:doc with the comments and their own metadata, or (Chapter 8.2 "Attachment as file joined to the comments") a reference to an attached file. Deviation from the draft: Akoma Ntoso does not allow componentRef directly in component; a file is referenced with akn:documentRef.
+    annotations:
+      description_de: >-
+        Kap. 5.3 "components": ein Beitrag einer bzw. eines Teilnehmenden (akn:component). @eId ist Pflicht und im Kommentardokument eindeutig, @class ist 'comment' oder 'stance'. Er enthält ein akn:doc mit den Kommentaren und eigenen Metadaten oder (Kap. 8.2 "Attachment as file joined to the comments") einen Verweis auf eine beigefügte Datei. Abweichung vom Entwurf: Akoma Ntoso erlaubt componentRef nicht direkt in component; eine Datei wird mit akn:documentRef referenziert.
+      description_fr: >-
+        Chap. 5.3 "components" : une contribution d'un participant (akn:component). @eId est obligatoire et unique dans le document de commentaires, @class vaut 'comment' ou 'stance'. Il contient un akn:doc avec les commentaires et leurs propres métadonnées ou (chap. 8.2 "Attachment as file joined to the comments") un renvoi à un fichier joint. Écart par rapport au projet : Akoma Ntoso n'admet pas componentRef directement dans component ; un fichier est référencé avec akn:documentRef.
+      xml_element: akn:component
+      xsd_content_model: "(doc_ref | document_ref)"
+    slots:
+    - eId
+    - submission_class
+    - doc_ref
+    - document_ref
+    exact_mappings:
+    - akn:component
+
+  DocumentRef:
+    description: >-
+      Chapter 8 "Attachment": reference to an attached file, e.g. a PDF (akn:documentRef); @href is '#' + the eId of the TLCReference or the URI of the file.
+    annotations:
+      description_de: >-
+        Kap. 8 "Attachment": Verweis auf eine beigefügte Datei, z.B. ein PDF (akn:documentRef); @href ist '#' + eId der TLCReference oder der URI der Datei.
+      description_fr: >-
+        Chap. 8 "Attachment" : renvoi à un fichier joint, p. ex. un PDF (akn:documentRef) ; @href vaut '#' + eId de la TLCReference ou l'URI du fichier.
+      xml_element: akn:documentRef
+    slots:
+    - optional_eId
+    - ref_href
+    - show_as
+    exact_mappings:
+    - akn:documentRef
+
+  # --- Kap. 8 Attachment ----------------------------------------------------
+
+  Attachments:
+    description: >-
+      Chapter 8.1 "Attachment as original comment document": the original version of the submitted comment document (e.g. a PDF), bundled with the XML but not part of the main text (akn:attachments). Deviation from the draft: Akoma Ntoso places attachments in the akn:doc after mainBody and conclusions, not in meta.
+    annotations:
+      description_de: >-
+        Kap. 8.1 "Attachment as original comment document": die Originalfassung des eingereichten Kommentardokuments (z.B. ein PDF), mit dem XML gebündelt, aber nicht Teil des Haupttexts (akn:attachments). Abweichung vom Entwurf: Akoma Ntoso führt attachments im akn:doc nach mainBody und conclusions, nicht in meta.
+      description_fr: >-
+        Chap. 8.1 "Attachment as original comment document" : la version originale du document de commentaires soumis (p. ex. un PDF), jointe au XML mais hors du texte principal (akn:attachments). Écart par rapport au projet : Akoma Ntoso place attachments dans akn:doc après mainBody et conclusions, et non dans meta.
+      xml_element: akn:attachments
+    slots:
+    - attachment_list
+    exact_mappings:
+    - akn:attachments
+
+  Attachment:
+    description: >-
+      Chapter 8.1 "Attachment as original comment document": one original document (akn:attachment); @class is 'comment' or 'stance' after the class of the submitted document. Deviation from the draft: Akoma Ntoso does not allow componentRef in attachment; the file is referenced with akn:documentRef.
+    annotations:
+      description_de: >-
+        Kap. 8.1 "Attachment as original comment document": ein Originaldokument (akn:attachment); @class ist 'comment' oder 'stance' nach der Art des eingereichten Dokuments. Abweichung vom Entwurf: Akoma Ntoso erlaubt componentRef nicht in attachment; die Datei wird mit akn:documentRef referenziert.
+      description_fr: >-
+        Chap. 8.1 "Attachment as original comment document" : un document original (akn:attachment) ; @class vaut 'comment' ou 'stance' selon la classe du document soumis. Écart par rapport au projet : Akoma Ntoso n'admet pas componentRef dans attachment ; le fichier est référencé avec akn:documentRef.
+      xml_element: akn:attachment
+    slots:
+    - optional_eId
+    - submission_class
+    - document_ref
+    slot_usage:
+      document_ref:
+        required: true
+    exact_mappings:
+    - akn:attachment
+
+  # --- Kap. 9 Signature -----------------------------------------------------
+
+  Conclusions:
+    description: >-
+      Chapter 9.1 "Visible signature": the visible signature of a document (akn:conclusions), as one or more blocks.
+    annotations:
+      description_de: >-
+        Kap. 9.1 "Visible signature": die sichtbare Unterschrift eines Dokuments (akn:conclusions), als ein oder mehrere Blöcke.
+      description_fr: >-
+        Chap. 9.1 "Visible signature" : la signature visible d'un document (akn:conclusions), en un ou plusieurs blocs.
+      xml_element: akn:conclusions
+    slots:
+    - blocks
+    exact_mappings:
+    - akn:conclusions
+
+  Block:
+    description: >-
+      Chapter 9.1 "Visible signature": a block of the conclusions (akn:block), e.g. name 'signatureBloc', with place, date and signature.
+    annotations:
+      description_de: >-
+        Kap. 9.1 "Visible signature": ein Block der conclusions (akn:block), z.B. name 'signatureBloc', mit Ort, Datum und Unterschrift.
+      description_fr: >-
+        Chap. 9.1 "Visible signature" : un bloc des conclusions (akn:block), p. ex. name 'signatureBloc', avec lieu, date et signature.
+      xml_element: akn:block
+    slots:
+    - block_name
+    - inline_content
+    exact_mappings:
+    - akn:block
+
+# ----------------------------------------------------------------------------
+# SLOTS
+# ----------------------------------------------------------------------------
+
+slots:
+
+  akomaNtoso:
+    description: >-
+      Chapter 5 "General document structure": the only global element of the profile; a comment document starts with akn:akomaNtoso.
+    range: CommentDocument
+    annotations:
+      description_de: >-
+        Kap. 5 "General document structure": das einzige globale Element des Profils; ein Kommentardokument beginnt mit akn:akomaNtoso.
+      description_fr: >-
+        Chap. 5 "General document structure" : le seul élément global du profil ; un document de commentaires commence par akn:akomaNtoso.
+      xsd_global_element: true
+
+  # --- Struktur -------------------------------------------------------------
+
+  doc_ref:
+    description: >-
+      Chapter 5 "General document structure": the akn:doc holding the comments (in akomaNtoso and in a component).
+    range: CommentDoc
+    annotations:
+      description_de: >-
+        Kap. 5 "General document structure": das akn:doc mit den Kommentaren (in akomaNtoso und in einem component).
+      description_fr: >-
+        Chap. 5 "General document structure" : l'akn:doc contenant les commentaires (dans akomaNtoso et dans un component).
+      xml_element: akn:doc
+  doc_name:
+    description: >-
+      Chapter 5 "General document structure": kind of the akn:doc, fixed to 'comment' (@name).
+    range: string
+    required: true
+    equals_string: comment
+    annotations:
+      description_de: >-
+        Kap. 5 "General document structure": Art des akn:doc, fest 'comment' (@name).
+      description_fr: >-
+        Chap. 5 "General document structure" : type de l'akn:doc, fixé à 'comment' (@name).
+      xml_attribute: 'true'
+      xml_name: name
+  meta_ref:
+    description: >-
+      Chapter 5.1 "meta": metadata of the document (akn:meta).
+    range: Meta
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": Metadaten des Dokuments (akn:meta).
+      description_fr: >-
+        Chap. 5.1 "meta" : métadonnées du document (akn:meta).
+      xml_element: akn:meta
+  main_body_ref:
+    description: >-
+      Chapter 5.2 "mainBody": main part of the document (akn:mainBody).
+    range: MainBody
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 5.2 "mainBody": Hauptteil des Dokuments (akn:mainBody).
+      description_fr: >-
+        Chap. 5.2 "mainBody" : partie principale du document (akn:mainBody).
+      xml_element: akn:mainBody
+  conclusions_ref:
+    description: >-
+      Chapter 9.1 "Visible signature": visible signature (akn:conclusions).
+    range: Conclusions
+    annotations:
+      description_de: >-
+        Kap. 9.1 "Visible signature": sichtbare Unterschrift (akn:conclusions).
+      description_fr: >-
+        Chap. 9.1 "Visible signature" : signature visible (akn:conclusions).
+      xml_element: akn:conclusions
+  attachments_ref:
+    description: >-
+      Chapter 8.1 "Attachment as original comment document": original documents bundled with the XML (akn:attachments).
+    range: Attachments
+    annotations:
+      description_de: >-
+        Kap. 8.1 "Attachment as original comment document": mit dem XML gebündelte Originaldokumente (akn:attachments).
+      description_fr: >-
+        Chap. 8.1 "Attachment as original comment document" : documents originaux joints au XML (akn:attachments).
+      xml_element: akn:attachments
+  components_ref:
+    description: >-
+      Chapter 5.3 "components": the contributions (akn:components).
+    range: Components
+    annotations:
+      description_de: >-
+        Kap. 5.3 "components": die Beiträge (akn:components).
+      description_fr: >-
+        Chap. 5.3 "components" : les contributions (akn:components).
+      xml_element: akn:components
+  identification_ref:
+    description: >-
+      Chapter 5.1 "meta": FRBR identification (akn:identification).
+    range: Identification
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": FRBR-Identifikation (akn:identification).
+      description_fr: >-
+        Chap. 5.1 "meta" : identification FRBR (akn:identification).
+      xml_element: akn:identification
+  references_ref:
+    description: >-
+      Chapter 5.1 "meta": references (akn:references).
+    range: References
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": Referenzen (akn:references).
+      description_fr: >-
+        Chap. 5.1 "meta" : références (akn:references).
+      xml_element: akn:references
+  frbr_work:
+    description: >-
+      Chapter 5.1 "meta": FRBR Work level (akn:FRBRWork).
+    range: FRBRWork
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": FRBR-Work-Ebene (akn:FRBRWork).
+      description_fr: >-
+        Chap. 5.1 "meta" : niveau FRBR Work (akn:FRBRWork).
+      xml_element: akn:FRBRWork
+  frbr_expression:
+    description: >-
+      Chapter 5.1 "meta": FRBR Expression level (akn:FRBRExpression).
+    range: FRBRExpression
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": FRBR-Expression-Ebene (akn:FRBRExpression).
+      description_fr: >-
+        Chap. 5.1 "meta" : niveau FRBR Expression (akn:FRBRExpression).
+      xml_element: akn:FRBRExpression
+  frbr_manifestation:
+    description: >-
+      Chapter 5.1 "meta": FRBR Manifestation level (akn:FRBRManifestation).
+    range: FRBRManifestation
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": FRBR-Manifestations-Ebene (akn:FRBRManifestation).
+      description_fr: >-
+        Chap. 5.1 "meta" : niveau FRBR Manifestation (akn:FRBRManifestation).
+      xml_element: akn:FRBRManifestation
+  frbr_this:
+    description: >-
+      Chapter 5.1 "meta": URI of this FRBR level (akn:FRBRthis/@value).
+    range: FRBRValue
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": URI dieser FRBR-Ebene (akn:FRBRthis/@value).
+      description_fr: >-
+        Chap. 5.1 "meta" : URI de ce niveau FRBR (akn:FRBRthis/@value).
+      xml_element: akn:FRBRthis
+  frbr_uri:
+    description: >-
+      Chapter 5.1 "meta": URI of the submitted comment document (akn:FRBRuri/@value).
+    range: FRBRValue
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": URI des eingereichten Kommentardokuments (akn:FRBRuri/@value).
+      description_fr: >-
+        Chap. 5.1 "meta" : URI du document de commentaires soumis (akn:FRBRuri/@value).
+      xml_element: akn:FRBRuri
+  frbr_dates:
+    description: >-
+      Chapter 5.1 "meta": date(s) of the comment document (akn:FRBRdate).
+    range: FRBRDate
+    required: true
+    multivalued: true
+    inlined_as_list: true
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": Datum bzw. Daten des Kommentardokuments (akn:FRBRdate).
+      description_fr: >-
+        Chap. 5.1 "meta" : date(s) du document de commentaires (akn:FRBRdate).
+      xml_element: akn:FRBRdate
+  frbr_authors:
+    description: >-
+      Chapter 6.2.1 "General principle": the author(s) of the document; any comment must identify its primary author (akn:FRBRauthor).
+    range: FRBRAuthor
+    required: true
+    multivalued: true
+    inlined_as_list: true
+    annotations:
+      description_de: >-
+        Kap. 6.2.1 "General principle": Autorin(nen) bzw. Autor(en) des Dokuments; jeder Kommentar muss seine Hauptautorin oder seinen Hauptautor nennen (akn:FRBRauthor).
+      description_fr: >-
+        Chap. 6.2.1 "General principle" : le ou les auteurs du document ; tout commentaire doit identifier son auteur principal (akn:FRBRauthor).
+      xml_element: akn:FRBRauthor
+  preservation_ref:
+    description: >-
+      Chapter 9.2 "Digital signature": digital signature (akn:preservation).
+    range: Preservation
+    annotations:
+      description_de: >-
+        Kap. 9.2 "Digital signature": digitale Signatur (akn:preservation).
+      description_fr: >-
+        Chap. 9.2 "Digital signature" : signature numérique (akn:preservation).
+      xml_element: akn:preservation
+  frbr_country:
+    description: >-
+      Chapter 5.1 "meta": country of the comment document (akn:FRBRcountry/@value), e.g. 'ch'. Required by Akoma Ntoso.
+    range: FRBRValue
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": Land des Kommentardokuments (akn:FRBRcountry/@value), z.B. 'ch'. Von Akoma Ntoso verlangt.
+      description_fr: >-
+        Chap. 5.1 "meta" : pays du document de commentaires (akn:FRBRcountry/@value), p. ex. 'ch'. Exigé par Akoma Ntoso.
+      xml_element: akn:FRBRcountry
+  frbr_language:
+    description: >-
+      Chapter 5.1 "meta": language used to comment (akn:FRBRlanguage).
+    range: FRBRLanguage
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": Sprache der Kommentare (akn:FRBRlanguage).
+      description_fr: >-
+        Chap. 5.1 "meta" : langue des commentaires (akn:FRBRlanguage).
+      xml_element: akn:FRBRlanguage
+  signature_xml:
+    description: >-
+      Chapter 9.2 "Digital signature": the XML-DSig signature (ds:Signature) or other elements of a foreign namespace.
+    multivalued: true
+    annotations:
+      description_de: >-
+        Kap. 9.2 "Digital signature": die XML-DSig-Signatur (ds:Signature) oder andere Elemente eines fremden Namespace.
+      description_fr: >-
+        Chap. 9.2 "Digital signature" : la signature XML-DSig (ds:Signature) ou d'autres éléments d'un espace de noms étranger.
+      xsd_wildcard: "##other lax"
+
+  # --- References -----------------------------------------------------------
+
+  active_refs:
+    description: >-
+      Chapter 7 "Markup of comments": the source documents of the contribution (akn:activeRef).
+    range: ActiveRef
+    multivalued: true
+    inlined_as_list: true
+    annotations:
+      description_de: >-
+        Kap. 7 "Markup of comments": die Quelldokumente des Beitrags (akn:activeRef).
+      description_fr: >-
+        Chap. 7 "Markup of comments" : les documents sources de la contribution (akn:activeRef).
+      xml_element: akn:activeRef
+  tlc_processes:
+    description: >-
+      Chapter 5.1 "meta": the consultation procedure (akn:TLCProcess).
+    range: TLCProcess
+    multivalued: true
+    inlined_as_list: true
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": das Vernehmlassungsverfahren (akn:TLCProcess).
+      description_fr: >-
+        Chap. 5.1 "meta" : la procédure de consultation (akn:TLCProcess).
+      xml_element: akn:TLCProcess
+  tlc_organizations:
+    description: >-
+      Chapter 6.2.3 "Organization": organizations as participants or authors (akn:TLCOrganization).
+    range: TLCOrganization
+    multivalued: true
+    inlined_as_list: true
+    annotations:
+      description_de: >-
+        Kap. 6.2.3 "Organization": Organisationen als Teilnehmende oder Autorinnen (akn:TLCOrganization).
+      description_fr: >-
+        Chap. 6.2.3 "Organization" : organisations participantes ou auteurs (akn:TLCOrganization).
+      xml_element: akn:TLCOrganization
+  tlc_persons:
+    description: >-
+      Chapter 6.2.2 "Person": individuals as participants or authors (akn:TLCPerson).
+    range: TLCPerson
+    multivalued: true
+    inlined_as_list: true
+    annotations:
+      description_de: >-
+        Kap. 6.2.2 "Person": Einzelpersonen als Teilnehmende oder Autorinnen und Autoren (akn:TLCPerson).
+      description_fr: >-
+        Chap. 6.2.2 "Person" : personnes physiques participantes ou auteurs (akn:TLCPerson).
+      xml_element: akn:TLCPerson
+  tlc_roles:
+    description: >-
+      Chapter 6.1 "Markup of the role": roles of participants and authors (akn:TLCRole).
+    range: TLCRole
+    multivalued: true
+    inlined_as_list: true
+    annotations:
+      description_de: >-
+        Kap. 6.1 "Markup of the role": Rollen der Teilnehmenden und der Autorinnen und Autoren (akn:TLCRole).
+      description_fr: >-
+        Chap. 6.1 "Markup of the role" : rôles des participants et des auteurs (akn:TLCRole).
+      xml_element: akn:TLCRole
+  tlc_concepts:
+    description: >-
+      Chapter 6.5 "Author classification": author categories (akn:TLCConcept).
+    range: TLCConcept
+    multivalued: true
+    inlined_as_list: true
+    annotations:
+      description_de: >-
+        Kap. 6.5 "Author classification": Kategorien der Autorinnen und Autoren (akn:TLCConcept).
+      description_fr: >-
+        Chap. 6.5 "Author classification" : catégories d'auteurs (akn:TLCConcept).
+      xml_element: akn:TLCConcept
+  tlc_references:
+    description: >-
+      Chapter 8 "Attachment": attached files (akn:TLCReference).
+    range: TLCReference
+    multivalued: true
+    inlined_as_list: true
+    annotations:
+      description_de: >-
+        Kap. 8 "Attachment": beigefügte Dateien (akn:TLCReference).
+      description_fr: >-
+        Chap. 8 "Attachment" : fichiers joints (akn:TLCReference).
+      xml_element: akn:TLCReference
+
+  # --- Attribute ------------------------------------------------------------
+
+  eId:
+    description: >-
+      Chapter 4.7 "Normative references": local identifier of the element (@eId), unique in the comment document.
+    range: EIdType
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 4.7 "Normative references": lokaler Identifikator des Elements (@eId), eindeutig im Kommentardokument.
+      description_fr: >-
+        Chap. 4.7 "Normative references" : identifiant local de l'élément (@eId), unique dans le document de commentaires.
+      xml_attribute: 'true'
+  optional_eId:
+    description: >-
+      Chapter 4.7 "Normative references": optional local identifier of the element (@eId).
+    range: EIdType
+    annotations:
+      description_de: >-
+        Kap. 4.7 "Normative references": optionaler lokaler Identifikator des Elements (@eId).
+      description_fr: >-
+        Chap. 4.7 "Normative references" : identifiant local facultatif de l'élément (@eId).
+      xml_attribute: 'true'
+      xml_name: eId
+  source:
+    description: >-
+      Chapter 5.1 "meta": agent responsible for the metadata (@source), e.g. '#consultation'. Required by Akoma Ntoso.
+    range: AnchorRef
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": für die Metadaten verantwortliche Stelle (@source), z.B. '#consultation'. Von Akoma Ntoso verlangt.
+      description_fr: >-
+        Chap. 5.1 "meta" : agent responsable des métadonnées (@source), p. ex. '#consultation'. Exigé par Akoma Ntoso.
+      xml_attribute: 'true'
+  value:
+    description: >-
+      Chapter 5.1 "meta": value of an FRBR property (@value).
+    range: string
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": Wert einer FRBR-Eigenschaft (@value).
+      description_fr: >-
+        Chap. 5.1 "meta" : valeur d'une propriété FRBR (@value).
+      xml_attribute: 'true'
+  date_value:
+    description: >-
+      Chapter 5.1 "meta" and Chapter 9.1 "Visible signature": ISO 8601 date (@date).
+    range: date
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta" und Kap. 9.1 "Visible signature": Datum nach ISO 8601 (@date).
+      description_fr: >-
+        Chap. 5.1 "meta" et chap. 9.1 "Visible signature" : date ISO 8601 (@date).
+      xml_attribute: 'true'
+      xml_name: date
+  date_name:
+    description: >-
+      Chapter 5.1 "meta": kind of date (@name), e.g. 'dateDocument'.
+    range: string
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": Art des Datums (@name), z.B. 'dateDocument'.
+      description_fr: >-
+        Chap. 5.1 "meta" : type de date (@name), p. ex. 'dateDocument'.
+      xml_attribute: 'true'
+      xml_name: name
+  language:
+    description: >-
+      Chapter 5.1 "meta": language code (@language), e.g. 'FR'.
+    range: string
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 5.1 "meta": Sprachcode (@language), z.B. 'FR'.
+      description_fr: >-
+        Chap. 5.1 "meta" : code de langue (@language), p. ex. 'FR'.
+      xml_attribute: 'true'
+  author_href:
+    description: >-
+      Chapter 6.3 "Mapping roles and authors": who the author is, as '#eId' of a TLCPerson or TLCOrganization (@href).
+    range: AnchorRef
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 6.3 "Mapping roles and authors": wer die Autorin oder der Autor ist, als '#eId' einer TLCPerson oder TLCOrganization (@href).
+      description_fr: >-
+        Chap. 6.3 "Mapping roles and authors" : qui est l'auteur, sous forme de '#eId' d'une TLCPerson ou TLCOrganization (@href).
+      xml_attribute: 'true'
+      xml_name: href
+  as_role:
+    description: >-
+      Chapter 6.3 "Mapping roles and authors": in what role the author commented (@as); should reference a TLCRole local to the document, '#eId'.
+    range: AnchorRef
+    annotations:
+      description_de: >-
+        Kap. 6.3 "Mapping roles and authors": in welcher Rolle kommentiert wurde (@as); sollte auf eine TLCRole im Dokument verweisen, '#eId'.
+      description_fr: >-
+        Chap. 6.3 "Mapping roles and authors" : en quel rôle l'auteur a commenté (@as) ; devrait référencer un TLCRole local au document, '#eId'.
+      xml_attribute: 'true'
+      xml_name: as
+  tlc_href:
+    description: >-
+      Chapter 6.1.1 "General principle": URI of a stable, reusable ontology, vocabulary, thesaurus or identity resource; for ad hoc entries a URN (Chapter 6.1.2 "Ad hoc role") (@href).
+    range: AknURI
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 6.1.1 "General principle": URI einer stabilen, wiederverwendbaren Ontologie, eines Vokabulars, Thesaurus oder einer Identitätsressource; für Ad-hoc-Einträge ein URN (Kap. 6.1.2 "Ad hoc role") (@href).
+      description_fr: >-
+        Chap. 6.1.1 "General principle" : URI d'une ontologie, d'un vocabulaire, d'un thésaurus ou d'une ressource d'identité stable et réutilisable ; pour les entrées ad hoc un URN (chap. 6.1.2 "Ad hoc role") (@href).
+      xml_attribute: 'true'
+      xml_name: href
+  show_as:
+    description: >-
+      Chapter 6.1.1 "General principle": visible, human-understandable representation (@showAs).
+    range: string
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 6.1.1 "General principle": sichtbare, verständliche Darstellung (@showAs).
+      description_fr: >-
+        Chap. 6.1.1 "General principle" : représentation visible et compréhensible (@showAs).
+      xml_attribute: 'true'
+      xml_name: showAs
+  tlc_reference_name:
+    description: >-
+      Chapter 8 "Attachment": kind of the referenced file (@name), e.g. 'originalCommentDocument'. Deviation from the draft: Akoma Ntoso requires @name on TLCReference; the draft omits it.
+    range: string
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 8 "Attachment": Art der referenzierten Datei (@name), z.B. 'originalCommentDocument'. Abweichung vom Entwurf: Akoma Ntoso verlangt @name auf TLCReference; der Entwurf lässt es weg.
+      description_fr: >-
+        Chap. 8 "Attachment" : type du fichier référencé (@name), p. ex. 'originalCommentDocument'. Écart par rapport au projet : Akoma Ntoso exige @name sur TLCReference ; le projet l'omet.
+      xml_attribute: 'true'
+      xml_name: name
+  refers_to:
+    description: >-
+      Chapter 6.2.2 "Person" › Reference to a person: internal pointer '#eId' to what the element refers to (@refersTo).
+    range: AnchorRef
+    annotations:
+      description_de: >-
+        Kap. 6.2.2 "Person" › Reference to a person: interner Verweis '#eId' auf das, worauf sich das Element bezieht (@refersTo).
+      description_fr: >-
+        Chap. 6.2.2 "Person" › Reference to a person : pointeur interne '#eId' vers ce à quoi l'élément se rapporte (@refersTo).
+      xml_attribute: 'true'
+      xml_name: refersTo
+  required_refers_to:
+    description: >-
+      Chapter 6.2.2 "Person" › Reference to a person and Chapter 6.2.3 "Organization" › Reference to an organization: internal pointer '#eId' to the TLCPerson or TLCOrganization (@refersTo).
+    range: AnchorRef
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 6.2.2 "Person" › Reference to a person und Kap. 6.2.3 "Organization" › Reference to an organization: interner Verweis '#eId' auf die TLCPerson oder TLCOrganization (@refersTo).
+      description_fr: >-
+        Chap. 6.2.2 "Person" › Reference to a person et chap. 6.2.3 "Organization" › Reference to an organization : pointeur interne '#eId' vers la TLCPerson ou la TLCOrganization (@refersTo).
+      xml_attribute: 'true'
+      xml_name: refersTo
+  ref_href:
+    description: >-
+      Chapter 6.4 "Targeting source documents": URI of the targeted source document, with '#eId' for a fragment (@href).
+    range: AknURI
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 6.4 "Targeting source documents": URI des Quelldokuments, mit '#eId' für einen Teil davon (@href).
+      description_fr: >-
+        Chap. 6.4 "Targeting source documents" : URI du document source ciblé, avec '#eId' pour un fragment (@href).
+      xml_attribute: 'true'
+      xml_name: href
+  src:
+    description: >-
+      Chapter 7.1 "mainBody": '#' + eId of the referenced component (@src).
+    range: AnchorRef
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 7.1 "mainBody": '#' + eId des referenzierten component (@src).
+      description_fr: >-
+        Chap. 7.1 "mainBody" : '#' + eId du component référencé (@src).
+      xml_attribute: 'true'
+  submission_class:
+    description: >-
+      Chapter 5.3 "components" and Chapter 8.1 "Attachment as original comment document": class of the submission, 'comment' or 'stance' (@class).
+    range: SubmissionClassEnum
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 5.3 "components" und Kap. 8.1 "Attachment as original comment document": Art der Eingabe, 'comment' oder 'stance' (@class).
+      description_fr: >-
+        Chap. 5.3 "components" et chap. 8.1 "Attachment as original comment document" : classe de la soumission, 'comment' ou 'stance' (@class).
+      xml_attribute: 'true'
+      xml_name: class
+  hcontainer_name:
+    description: >-
+      Chapter 7 "Markup of comments": by convention 'comment' (@name of akn:hcontainer).
+    range: string
+    required: true
+    equals_string: comment
+    annotations:
+      description_de: >-
+        Kap. 7 "Markup of comments": nach Konvention 'comment' (@name von akn:hcontainer).
+      description_fr: >-
+        Chap. 7 "Markup of comments" : par convention 'comment' (@name de akn:hcontainer).
+      xml_attribute: 'true'
+      xml_name: name
+  block_name:
+    description: >-
+      Chapter 9.1 "Visible signature": purpose of the block (@name), e.g. 'signatureBloc'.
+    range: string
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 9.1 "Visible signature": Zweck des Blocks (@name), z.B. 'signatureBloc'.
+      description_fr: >-
+        Chap. 9.1 "Visible signature" : fonction du bloc (@name), p. ex. 'signatureBloc'.
+      xml_attribute: 'true'
+      xml_name: name
+
+  # --- akn4ch-Erweiterung (schema_kav_akn4ch.yaml) ---------------------------
+
+  person_firstname:
+    description: >-
+      Chapter 6.2.2 "Person" › Ad hoc person: first name (akn4ch:firstname).
+    range: string
+    annotations:
+      description_de: >-
+        Kap. 6.2.2 "Person" › Ad hoc person: Vorname (akn4ch:firstname).
+      description_fr: >-
+        Chap. 6.2.2 "Person" › Ad hoc person : prénom (akn4ch:firstname).
+      xml_attribute: 'true'
+      xsd_ref: firstname
+  person_lastname:
+    description: >-
+      Chapter 6.2.2 "Person" › Ad hoc person: last name (akn4ch:lastname).
+    range: string
+    annotations:
+      description_de: >-
+        Kap. 6.2.2 "Person" › Ad hoc person: Nachname (akn4ch:lastname).
+      description_fr: >-
+        Chap. 6.2.2 "Person" › Ad hoc person : nom de famille (akn4ch:lastname).
+      xml_attribute: 'true'
+      xsd_ref: lastname
+  person_email:
+    description: >-
+      Chapter 6.2.2 "Person" › Ad hoc person: e-mail address (akn4ch:email).
+    range: EmailAddress
+    annotations:
+      description_de: >-
+        Kap. 6.2.2 "Person" › Ad hoc person: E-Mail-Adresse (akn4ch:email).
+      description_fr: >-
+        Chap. 6.2.2 "Person" › Ad hoc person : adresse électronique (akn4ch:email).
+      xml_attribute: 'true'
+      xsd_ref: email
+  person_author_class:
+    description: >-
+      Chapter 6.5 "Author classification": category of the person (akn4ch:commentAuthorClass).
+    range: CommentAuthorClassEnum
+    annotations:
+      description_de: >-
+        Kap. 6.5 "Author classification": Kategorie der Person (akn4ch:commentAuthorClass).
+      description_fr: >-
+        Chap. 6.5 "Author classification" : catégorie de la personne (akn4ch:commentAuthorClass).
+      xml_attribute: 'true'
+      xsd_ref: commentAuthorClass
+  organization_name:
+    description: >-
+      Chapter 6.2.3 "Organization" › Ad hoc organisation: full name (akn4ch:name).
+    range: string
+    annotations:
+      description_de: >-
+        Kap. 6.2.3 "Organization" › Ad hoc organisation: vollständiger Name (akn4ch:name).
+      description_fr: >-
+        Chap. 6.2.3 "Organization" › Ad hoc organisation : nom complet (akn4ch:name).
+      xml_attribute: 'true'
+      xsd_ref: name
+  organization_contact:
+    description: >-
+      Chapter 6.2.3 "Organization" › Ad hoc organisation: contact person (akn4ch:contact).
+    range: string
+    annotations:
+      description_de: >-
+        Kap. 6.2.3 "Organization" › Ad hoc organisation: Kontaktperson (akn4ch:contact).
+      description_fr: >-
+        Chap. 6.2.3 "Organization" › Ad hoc organisation : personne de contact (akn4ch:contact).
+      xml_attribute: 'true'
+      xsd_ref: contact
+  organization_email:
+    description: >-
+      Chapter 6.2.3 "Organization" › Ad hoc organisation: e-mail address (akn4ch:email).
+    range: EmailAddress
+    annotations:
+      description_de: >-
+        Kap. 6.2.3 "Organization" › Ad hoc organisation: E-Mail-Adresse (akn4ch:email).
+      description_fr: >-
+        Chap. 6.2.3 "Organization" › Ad hoc organisation : adresse électronique (akn4ch:email).
+      xml_attribute: 'true'
+      xsd_ref: email
+  organization_author_class:
+    description: >-
+      Chapter 6.5 "Author classification": category of the organization (akn4ch:commentAuthorClass).
+    range: CommentAuthorClassEnum
+    annotations:
+      description_de: >-
+        Kap. 6.5 "Author classification": Kategorie der Organisation (akn4ch:commentAuthorClass).
+      description_fr: >-
+        Chap. 6.5 "Author classification" : catégorie de l'organisation (akn4ch:commentAuthorClass).
+      xml_attribute: 'true'
+      xsd_ref: commentAuthorClass
+
+  # --- Inhalt ---------------------------------------------------------------
+
+  body_items:
+    description: >-
+      Chapter 5.2 "mainBody": the elements of the mainBody in document order (p, componentRef, hcontainer); at least one.
+    range: MainBodyItem
+    required: true
+    multivalued: true
+    inlined_as_list: true
+    annotations:
+      description_de: >-
+        Kap. 5.2 "mainBody": die Elemente des mainBody in Dokumentreihenfolge (p, componentRef, hcontainer); mindestens eines.
+      description_fr: >-
+        Chap. 5.2 "mainBody" : les éléments du mainBody dans l'ordre du document (p, componentRef, hcontainer) ; au moins un.
+  element_type:
+    description: >-
+      Chapter 5.2 "mainBody" and Chapter 7 "Markup of comments": type designator naming the concrete subclass (Paragraph, ComponentRef, Comment; TextRun, Ref, Mref, Person, Organization, DateInline, Signature).
+    designates_type: true
+    range: string
+    annotations:
+      description_de: >-
+        Kap. 5.2 "mainBody" und Kap. 7 "Markup of comments": Typ-Diskriminator mit dem Namen der konkreten Unterklasse.
+      description_fr: >-
+        Chap. 5.2 "mainBody" et chap. 7 "Markup of comments" : désignateur de type nommant la sous-classe concrète.
+  heading:
+    description: >-
+      Chapter 7 "Markup of comments": heading of a comment (akn:heading) with the target (ref / mref) and, if different from FRBRauthor, the author and role (person / organization).
+    range: MixedText
+    annotations:
+      description_de: >-
+        Kap. 7 "Markup of comments": Überschrift eines Kommentars (akn:heading) mit dem Ziel (ref / mref) und, falls abweichend von FRBRauthor, Autorin oder Autor und Rolle (person / organization).
+      description_fr: >-
+        Chap. 7 "Markup of comments" : titre d'un commentaire (akn:heading) avec la cible (ref / mref) et, s'ils diffèrent de FRBRauthor, l'auteur et son rôle (person / organization).
+      xml_element: akn:heading
+      xsd_mixed: 'true'
+  content_ref:
+    description: >-
+      Chapter 7 "Markup of comments": the comment itself (akn:content).
+    range: Content
+    required: true
+    annotations:
+      description_de: >-
+        Kap. 7 "Markup of comments": der Kommentar selbst (akn:content).
+      description_fr: >-
+        Chap. 7 "Markup of comments" : le commentaire lui-même (akn:content).
+      xml_element: akn:content
+  paragraphs:
+    description: >-
+      Chapter 7 "Markup of comments": paragraphs of the comment (akn:p).
+    range: Paragraph
+    required: true
+    multivalued: true
+    inlined_as_list: true
+    annotations:
+      description_de: >-
+        Kap. 7 "Markup of comments": Absätze des Kommentars (akn:p).
+      description_fr: >-
+        Chap. 7 "Markup of comments" : paragraphes du commentaire (akn:p).
+      xml_element: akn:p
+  inline_content:
+    description: >-
+      Chapter 7 "Markup of comments": mixed content in document order: text runs and inline elements (ref, mref, person, organization, date, signature).
+    range: InlineElement
+    multivalued: true
+    inlined_as_list: true
+    annotations:
+      description_de: >-
+        Kap. 7 "Markup of comments": gemischter Inhalt in Dokumentreihenfolge: Textabschnitte und Inline-Elemente (ref, mref, person, organization, date, signature).
+      description_fr: >-
+        Chap. 7 "Markup of comments" : contenu mixte dans l'ordre du document : passages de texte et éléments en ligne (ref, mref, person, organization, date, signature).
+      xsd_mixed: 'true'
+  text:
+    description: >-
+      Chapter 7 "Markup of comments": the characters of a text run, written as a text node.
+    range: string
+    annotations:
+      description_de: >-
+        Kap. 7 "Markup of comments": die Zeichen eines Textabschnitts, als Textknoten geschrieben.
+      description_fr: >-
+        Chap. 7 "Markup of comments" : les caractères d'un passage de texte, écrits comme nœud texte.
+      xsd_text: 'true'
+  component_list:
+    description: >-
+      Chapter 5.3 "components": the contributions (akn:component).
+    range: Component
+    required: true
+    multivalued: true
+    inlined_as_list: true
+    annotations:
+      description_de: >-
+        Kap. 5.3 "components": die Beiträge (akn:component).
+      description_fr: >-
+        Chap. 5.3 "components" : les contributions (akn:component).
+      xml_element: akn:component
+  document_ref:
+    description: >-
+      Chapter 8 "Attachment": reference to an attached file (akn:documentRef).
+    range: DocumentRef
+    annotations:
+      description_de: >-
+        Kap. 8 "Attachment": Verweis auf eine beigefügte Datei (akn:documentRef).
+      description_fr: >-
+        Chap. 8 "Attachment" : renvoi à un fichier joint (akn:documentRef).
+      xml_element: akn:documentRef
+  attachment_list:
+    description: >-
+      Chapter 8.1 "Attachment as original comment document": the original documents (akn:attachment).
+    range: Attachment
+    required: true
+    multivalued: true
+    inlined_as_list: true
+    annotations:
+      description_de: >-
+        Kap. 8.1 "Attachment as original comment document": die Originaldokumente (akn:attachment).
+      description_fr: >-
+        Chap. 8.1 "Attachment as original comment document" : les documents originaux (akn:attachment).
+      xml_element: akn:attachment
+  blocks:
+    description: >-
+      Chapter 9.1 "Visible signature": blocks of the conclusions (akn:block).
+    range: Block
+    required: true
+    multivalued: true
+    inlined_as_list: true
+    annotations:
+      description_de: >-
+        Kap. 9.1 "Visible signature": Blöcke der conclusions (akn:block).
+      description_fr: >-
+        Chap. 9.1 "Visible signature" : blocs des conclusions (akn:block).
+      xml_element: akn:block

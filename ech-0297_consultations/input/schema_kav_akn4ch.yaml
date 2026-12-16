@@ -1,0 +1,195 @@
+#
+# eCH-0297 / AKN4CH-consultation – Erweiterungsattribute im Namespace akn4ch
+#
+# Zusatzschema zu schema_kav.yaml. Quelle: Entwurf "AKN4CH for consultation
+# procedure" v0.82 vom 30.10.2026 (misc/20261030 AKN4CH for consultation
+# procedure v.0.82-MJL-test.docx). Jede Beschreibung beginnt mit Kapitelnummer
+# und Kapiteltitel des Entwurfs.
+#
+# Akoma Ntoso 3.0 lässt auf den TLC*-Elementen fremde Attribute zu
+# (<xsd:anyAttribute namespace="##other" processContents="lax"/>). Dieses
+# Schema deklariert sie als globale Attribute; schema_kav.xsd importiert das
+# daraus erzeugte schema_kav_akn4ch.xsd und referenziert sie.
+#
+# XSD:  gen-xsd schema_kav_akn4ch.yaml --profile xml -o ../output/schema_kav_akn4ch.xsd
+#
+
+id: http://fedlex.admin.ch/akn4ch-consultation
+name: schema_kav_akn4ch
+title: AKN4CH-consultation – Erweiterungsattribute (akn4ch)
+description: |
+  Chapter 6.2 "Markup of the author" and Chapter 6.5 "Author classification": attributes of the AKN4CH-consultation extension namespace, added to TLCPerson and TLCOrganization for ad hoc authors and for the author classification. Only attributes, no elements (Chapter 6.2.2 "Person").
+license: CC-BY
+version: 0.82
+prefixes:
+  linkml: https://w3id.org/linkml/
+  akn4ch: http://fedlex.admin.ch/akn4ch-consultation/
+default_prefix: akn4ch
+default_range: string
+imports:
+- linkml:types
+annotations:
+  description_de: |
+    Kap. 6.2 "Markup of the author" und Kap. 6.5 "Author classification": Attribute des Erweiterungs-Namespace von AKN4CH-consultation, die TLCPerson und TLCOrganization für Ad-hoc-Autorinnen und -Autoren und für die Klassierung ergänzen. Nur Attribute, keine Elemente (Kap. 6.2.2 "Person").
+  description_fr: |
+    Chap. 6.2 "Markup of the author" et chap. 6.5 "Author classification" : attributs de l'espace de noms d'extension d'AKN4CH-consultation, ajoutés à TLCPerson et TLCOrganization pour les auteurs ad hoc et pour la classification des auteurs. Uniquement des attributs, pas d'éléments (chap. 6.2.2 "Person").
+  xsd_target_namespace: http://fedlex.admin.ch/akn4ch-consultation
+  xsd_schema_location: schema_kav_akn4ch.xsd
+  xsd_global_elements: declared
+
+types:
+  EmailAddress:
+    typeof: string
+    pattern: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+    description: >-
+      Chapter 6.2.2 "Person" / Chapter 6.2.3 "Organization": an e-mail address (local-part@domain).
+    annotations:
+      description_de: >-
+        Kap. 6.2.2 "Person" / Kap. 6.2.3 "Organization": eine E-Mail-Adresse (lokaler-Teil@Domain).
+      description_fr: >-
+        Chap. 6.2.2 "Person" / chap. 6.2.3 "Organization" : une adresse électronique (partie-locale@domaine).
+
+enums:
+  CommentAuthorClassEnum:
+    description: |
+      Chapter 6.5 "Author classification": categories supported by the akn4ch XML schema. The draft marks the list as TBD (definitive list supported by the federal administration still to be defined); the values are taken over unchanged, including the spelling "departement".
+    annotations:
+      description_de: |
+        Kap. 6.5 "Author classification": vom akn4ch-XML-Schema unterstützte Kategorien. Der Entwurf markiert die Liste als TBD (die von der Bundesverwaltung unterstützte endgültige Liste ist noch festzulegen); die Werte sind unverändert übernommen, auch die Schreibweise "departement".
+      description_fr: |
+        Chap. 6.5 "Author classification" : catégories prises en charge par le schéma XML akn4ch. Le projet marque la liste comme TBD (liste définitive de l'administration fédérale encore à définir) ; les valeurs sont reprises telles quelles, y compris l'orthographe "departement".
+    permissible_values:
+      departement:
+        description: >-
+          Chapter 6.5 "Author classification": a federal department.
+        annotations:
+          description_de: >-
+            Kap. 6.5 "Author classification": ein Departement.
+          description_fr: >-
+            Chap. 6.5 "Author classification" : un département.
+      office:
+        description: >-
+          Chapter 6.5 "Author classification": a federal office.
+        annotations:
+          description_de: >-
+            Kap. 6.5 "Author classification": ein Amt.
+          description_fr: >-
+            Chap. 6.5 "Author classification" : un office.
+      canton:
+        description: >-
+          Chapter 6.5 "Author classification": a canton.
+        annotations:
+          description_de: >-
+            Kap. 6.5 "Author classification": ein Kanton.
+          description_fr: >-
+            Chap. 6.5 "Author classification" : un canton.
+      commune:
+        description: >-
+          Chapter 6.5 "Author classification": a commune.
+        annotations:
+          description_de: >-
+            Kap. 6.5 "Author classification": eine Gemeinde.
+          description_fr: >-
+            Chap. 6.5 "Author classification" : une commune.
+      citizen:
+        description: >-
+          Chapter 6.5 "Author classification": a citizen.
+        annotations:
+          description_de: >-
+            Kap. 6.5 "Author classification": eine Bürgerin oder ein Bürger.
+          description_fr: >-
+            Chap. 6.5 "Author classification" : une citoyenne ou un citoyen.
+      parliament:
+        description: >-
+          Chapter 6.5 "Author classification": a parliament.
+        annotations:
+          description_de: >-
+            Kap. 6.5 "Author classification": ein Parlament.
+          description_fr: >-
+            Chap. 6.5 "Author classification" : un parlement.
+      politicalParty:
+        description: >-
+          Chapter 6.5 "Author classification": a political party.
+        annotations:
+          description_de: >-
+            Kap. 6.5 "Author classification": eine politische Partei.
+          description_fr: >-
+            Chap. 6.5 "Author classification" : un parti politique.
+      firm:
+        description: >-
+          Chapter 6.5 "Author classification": a company.
+        annotations:
+          description_de: >-
+            Kap. 6.5 "Author classification": ein Unternehmen.
+          description_fr: >-
+            Chap. 6.5 "Author classification" : une entreprise.
+      other:
+        description: >-
+          Chapter 6.5 "Author classification": any other category.
+        annotations:
+          description_de: >-
+            Kap. 6.5 "Author classification": eine andere Kategorie.
+          description_fr: >-
+            Chap. 6.5 "Author classification" : une autre catégorie.
+
+slots:
+  firstname:
+    description: >-
+      Chapter 6.2.2 "Person" › Ad hoc person: first name of an author who is not registered in a stable identity resource (akn4ch:firstname on TLCPerson).
+    range: string
+    annotations:
+      description_de: >-
+        Kap. 6.2.2 "Person" › Ad hoc person: Vorname einer Autorin oder eines Autors, die oder der in keiner stabilen Identitätsressource erfasst ist (akn4ch:firstname auf TLCPerson).
+      description_fr: >-
+        Chap. 6.2.2 "Person" › Ad hoc person : prénom d'un auteur qui n'est pas enregistré dans une ressource d'identité stable (akn4ch:firstname sur TLCPerson).
+      xsd_global_attribute: true
+  lastname:
+    description: >-
+      Chapter 6.2.2 "Person" › Ad hoc person: last name of an author who is not registered in a stable identity resource (akn4ch:lastname on TLCPerson).
+    range: string
+    annotations:
+      description_de: >-
+        Kap. 6.2.2 "Person" › Ad hoc person: Nachname einer Autorin oder eines Autors ohne Eintrag in einer stabilen Identitätsressource (akn4ch:lastname auf TLCPerson).
+      description_fr: >-
+        Chap. 6.2.2 "Person" › Ad hoc person : nom de famille d'un auteur non enregistré dans une ressource d'identité stable (akn4ch:lastname sur TLCPerson).
+      xsd_global_attribute: true
+  email:
+    description: >-
+      Chapter 6.2.2 "Person" › Ad hoc person and Chapter 6.2.3 "Organization" › Ad hoc organisation: e-mail address of the ad hoc person or organization (akn4ch:email on TLCPerson and TLCOrganization).
+    range: EmailAddress
+    annotations:
+      description_de: >-
+        Kap. 6.2.2 "Person" › Ad hoc person und Kap. 6.2.3 "Organization" › Ad hoc organisation: E-Mail-Adresse der Ad-hoc-Person oder -Organisation (akn4ch:email auf TLCPerson und TLCOrganization).
+      description_fr: >-
+        Chap. 6.2.2 "Person" › Ad hoc person et chap. 6.2.3 "Organization" › Ad hoc organisation : adresse électronique de la personne ou de l'organisation ad hoc (akn4ch:email sur TLCPerson et TLCOrganization).
+      xsd_global_attribute: true
+  name:
+    description: >-
+      Chapter 6.2.3 "Organization" › Ad hoc organisation: full name of the organization; showAs may hold an abbreviation (akn4ch:name on TLCOrganization).
+    range: string
+    annotations:
+      description_de: >-
+        Kap. 6.2.3 "Organization" › Ad hoc organisation: vollständiger Name der Organisation; showAs kann eine Abkürzung enthalten (akn4ch:name auf TLCOrganization).
+      description_fr: >-
+        Chap. 6.2.3 "Organization" › Ad hoc organisation : nom complet de l'organisation ; showAs peut contenir une abréviation (akn4ch:name sur TLCOrganization).
+      xsd_global_attribute: true
+  contact:
+    description: >-
+      Chapter 6.2.3 "Organization" › Ad hoc organisation: contact person in the organization (akn4ch:contact on TLCOrganization).
+    range: string
+    annotations:
+      description_de: >-
+        Kap. 6.2.3 "Organization" › Ad hoc organisation: Kontaktperson in der Organisation (akn4ch:contact auf TLCOrganization).
+      description_fr: >-
+        Chap. 6.2.3 "Organization" › Ad hoc organisation : personne de contact dans l'organisation (akn4ch:contact sur TLCOrganization).
+      xsd_global_attribute: true
+  commentAuthorClass:
+    description: >-
+      Chapter 6.5 "Author classification": category of the author, used instead of the AKN classification element (Annexe V "AKN classification element") to simplify data processing (akn4ch:commentAuthorClass on TLCPerson and TLCOrganization).
+    range: CommentAuthorClassEnum
+    annotations:
+      description_de: >-
+        Kap. 6.5 "Author classification": Kategorie der Autorin oder des Autors; ersetzt zur einfacheren Verarbeitung das AKN-Element classification (Annexe V "AKN classification element") (akn4ch:commentAuthorClass auf TLCPerson und TLCOrganization).
+      description_fr: >-
+        Chap. 6.5 "Author classification" : catégorie de l'auteur, utilisée à la place de l'élément AKN classification (Annexe V "AKN classification element") pour simplifier le traitement (akn4ch:commentAuthorClass sur TLCPerson et TLCOrganization).
+      xsd_global_attribute: true
