@@ -7,7 +7,13 @@ Element ein Slot schreibt, steht in `annotations.xml_element`, welches Attribut
 in `xml_attribute`/`xml_name`. Zusammen erlauben die beiden Richtungen den
 Rundlauf -- eine echte Fedlex-Datei einlesen, als YAML halten, wieder
 ausschreiben und mit dem Original vergleichen.
+
+Ein Attribut-Slot mit `xsd_ref` verweist auf ein globales Attribut eines
+importierten Schemas (z.B. eCH-0297 schema_kav_akn4ch.yaml); es wird im
+Namespace dieses Schemas (`xsd_target_namespace`, Praefix `default_prefix`)
+geschrieben.
 """
+import os
 import sys
 import xml.etree.ElementTree as ET
 
@@ -19,9 +25,25 @@ XML_NS = "http://www.w3.org/XML/1998/namespace"
 
 
 class Writer:
-    def __init__(self, schema):
+    def __init__(self, schema, base_dir="."):
         self.classes = schema["classes"]
         self.slots = schema["slots"]
+        self.namespaces = {"akn": AKN, "fedlex": FEDLEX, "xml": XML_NS}
+        self.global_attributes = {}
+        for imp in schema.get("imports", []):
+            if ":" in imp:
+                continue
+            with open(os.path.join(base_dir, imp + ".yaml"), encoding="utf-8") as fh:
+                imported = yaml.safe_load(fh)
+            prefix = imported.get("default_prefix")
+            namespace = (imported.get("annotations") or {}).get("xsd_target_namespace")
+            if not prefix or not namespace:
+                continue
+            self.namespaces[prefix] = namespace
+            for name, defn in (imported.get("slots") or {}).items():
+                if self._ann(defn).get("xsd_global_attribute"):
+                    local = self._ann(defn).get("xsd_name", name)
+                    self.global_attributes[name] = f"{prefix}:{local}"
 
     # -- Schema-Auskuenfte ---------------------------------------------------
 
@@ -52,6 +74,8 @@ class Writer:
         ann = self._ann(self.slots.get(slot, {}))
         if not ann.get("xml_attribute"):
             return None
+        if ann.get("xsd_ref") in self.global_attributes:
+            return self.global_attributes[ann["xsd_ref"]]
         return ann.get("xml_name", slot)
 
     # -- Schreiben -----------------------------------------------------------
@@ -59,7 +83,7 @@ class Writer:
     def qname(self, name):
         """'akn:act' -> '{namespace}act'."""
         prefix, _, local = name.partition(":")
-        ns = {"akn": AKN, "fedlex": FEDLEX, "xml": XML_NS}.get(prefix, AKN)
+        ns = self.namespaces.get(prefix, AKN)
         return f"{{{ns}}}{local}"
 
     def write(self, parent, tag, value, cls):
@@ -139,12 +163,15 @@ def main(schema_path, data_path, out_path):
     with open(data_path, encoding="utf-8") as fh:
         data = yaml.safe_load(fh)
 
-    writer = Writer(schema)
+    writer = Writer(schema, os.path.dirname(os.path.abspath(schema_path)))
     root_cls = next(n for n, d in schema["classes"].items() if d.get("tree_root"))
     root_tag = Writer._ann(schema["classes"][root_cls]).get("xml_element")
 
     ET.register_namespace("", AKN)
     ET.register_namespace("fedlex", FEDLEX)
+    for prefix, namespace in writer.namespaces.items():
+        if prefix not in ("akn", "fedlex", "xml"):
+            ET.register_namespace(prefix, namespace)
     root = writer.write(None, root_tag, data, root_cls)
 
     ET.ElementTree(root).write(out_path, encoding="UTF-8", xml_declaration=True)
