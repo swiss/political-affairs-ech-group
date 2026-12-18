@@ -1,7 +1,7 @@
 # USAGE — pipeline/uri
 
 How to actually run `uri.ipynb`, what it does, and the ELI/AKN conventions it's built on. Originally
-extracted from the ELI Annotation Tool's own manual (`spec/misc/sources/ELI/ELI/eli-annotation-tool/
+extracted from the ELI Annotation Tool's own manual (`spec/misc/sources/ELI/ELI-Core v1.5/eli-annotation-tool/
 doc/user_manual/*.rst`) — moved here since it's this pipeline's own operating notes, not something
 specific to that vendored tool.
 
@@ -20,7 +20,7 @@ at the infra root. That server's root is `web/legaldocml.ch/`, so it shows every
 **editable** from its vendored location:
 
 ```bash
-.venv/bin/pip install -e ../../spec/misc/sources/ELI/ELI/eli-annotation-tool pandas jupyter jupyterlab pytest pyyaml
+.venv/bin/pip install -e "../../spec/misc/sources/ELI/ELI-Core v1.5/eli-annotation-tool" pandas jupyter jupyterlab pytest pyyaml
 ```
 
 ## What `uri.ipynb` does, section by section
